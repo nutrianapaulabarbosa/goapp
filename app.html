@@ -1172,6 +1172,8 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .stcolors{display:flex;gap:10px}.stcolors label{cursor:pointer}.stcolors input{display:none}.stcolors i{display:block;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.stcolors input:checked+i{box-shadow:0 0 0 2px var(--ink)}
 .stman{margin-top:16px}.stman summary{font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:10px}
 .sthome{display:flex;align-items:center;gap:12px;padding:12px 14px}.sthome .sthb{flex-direction:column;align-items:flex-start;gap:0;min-width:0}.sthome.run{width:100%;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border:1px solid var(--rose-d)}.sthome.run>svg:first-child{color:var(--rose-d)}
+
+.gstale{border:1px solid var(--hair,var(--line))!important}.gstale b{font-weight:500}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2631,7 +2633,7 @@ function gChart(pts){if(pts.length<2)return `<div class="small muted" style="pad
   return `<svg class="gchart" viewBox="0 0 ${W_} ${H_}" preserveAspectRatio="none"><defs><linearGradient id="gcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ringg)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ringg)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${X(pts.length-1)} ${H_-P} L${X(0)} ${H_-P}Z" fill="url(#gcg)"/><path d="${d}" fill="none" stroke="var(--deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.6" fill="${i===pts.length-1?'var(--deep)':'#fff'}" stroke="var(--deep)" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('')}</svg><div class="gcx"><span>${fmtD(pts[0].d)}</span><span>${fmtD(pts[pts.length-1].d)}</span></div>`}
 function fmtD(d){return d.slice(8,10)+'/'+d.slice(5,7)}
 S.treinos=()=>{
-  const g=gym(),act=gActive(),tab=ui.gymTab||'hoje',t=today();
+  const g=gym(),t=today(),act0=gActive(),act=act0&&act0.date===t?act0:null,stale=act0&&!act?act0:null,tab=ui.gymTab||'hoje';
   let b=`<div class="seg" style="margin:4px 0 16px">${[['hoje','Hoje'],['treinos','Meus treinos'],['progresso','Evolução']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="gymTab" data-v="${k}">${l}</button>`).join('')}</div>`;
   if(tab==='hoje'){
     if(act){
@@ -2650,6 +2652,7 @@ S.treinos=()=>{
         <div class="card gcard2"><label class="gcar">${ic('heart',15)} <span class="grow">cardio hoje?</span><input data-gc="1" inputmode="numeric" value="${act.cardio||''}" placeholder="0"><span>min</span></label></div>
         <button class="btn primary full" style="margin-top:16px" data-a="gymFinish">${ic('check',16)} Finalizar treino</button><button class="btn ghost full" style="margin-top:8px" data-a="gymCancel">Descartar treino</button>`;
     }else{
+      if(stale){const ok=stale.ex.reduce((a,e)=>a+e.sets.filter(x=>x.ok).length,0);b+=`<div class="card gstale"><div class="grow"><b>Ficou um treino aberto</b><div class="small muted" style="margin-top:2px">${esc(stale.name)} · ${fmtD(stale.date)}${ok?` · ${ok} ${ok===1?'série feita':'séries feitas'}`:' · nenhuma série marcada'}</div></div><div class="btnrow" style="margin-top:10px">${ok?`<button class="btn soft sm" data-a="gymStaleSave">Salvar em ${fmtD(stale.date)}</button>`:''}<button class="btn ghost sm" data-a="gymCancel">Descartar</button></div></div>`}
       const td=gToday(),dn=gDoneToday();
       const nx=(()=>{for(let k=1;k<=7;k++){const d=addDays(t,k),w_=parseISO(d).getDay(),pp=gPlans().filter(p=>(p.days||[]).includes(w_));if(pp.length)return {k,w_,pp}}return null})();
       const nxT=nx?`<div class="small muted" style="margin-top:6px">próximo: <b style="color:var(--rose-d);font-weight:500">${nx.k===1?'amanhã':WDL[nx.w_].toLowerCase()}</b> · ${nx.pp.map(p=>esc(p.name)).join(', ')}</div>`:'';
@@ -3045,7 +3048,7 @@ function breatheRun(){clearTimeout(mBT);const o=document.getElementById('mbo');i
 
 /* ---------- tela acesa no treino ---------- */
 let gWL=null,gWLBusy=false;
-function gAwakeWant(){try{const g=gym();if(g.awakeOff||document.visibilityState!=='visible')return false;return !!gRT||(ui.screen==='treinos'&&!!gActive())}catch(e){return false}}
+function gAwakeWant(){try{const g=gym();if(g.awakeOff||document.visibilityState!=='visible')return false;return !!gRT||(ui.screen==='treinos'&&!!gActive()&&gActive().date===today())}catch(e){return false}}
 async function gAwakeSync(){if(!('wakeLock' in navigator)||gWLBusy)return;const want=gAwakeWant();
   if(want&&!gWL){gWLBusy=true;try{gWL=await navigator.wakeLock.request('screen');gWL.addEventListener('release',()=>{gWL=null})}catch(e){gWL=null}gWLBusy=false}
   else if(!want&&gWL){try{await gWL.release()}catch(e){}gWL=null}}
@@ -4231,6 +4234,10 @@ function stHomeCard(){if(!on('estudos'))return '';const s=stu();if(!s.tr.length&
 {const _ms=S.menu;S.menu=()=>{const r=_ms();const it=`<button class="mitem" data-a="go" data-to="estudos"><div class="tic" style="background:${C.lav};width:40px;height:40px">${ic('cap',19)}</div><div class="grow"><b style="font-weight:500">Estudos</b><div class="small muted">Trilhas, foco, revisões e mentoria</div></div>${ic('chevR',18)}</button>`;r.b=r.b.replace(/(<h2 class="sec">para você<\/h2><div class="card"[^>]*>)/,'$1'+it);return r}}
 {const _mg=migrate;migrate=function(s){s=_mg(s);try{if(s.settings&&Array.isArray(s.settings.mods)&&!s.settings._stOn){if(!s.settings.mods.includes('estudos'))s.settings.mods.push('estudos');s.settings._stOn=1}}catch(e){}return s}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&stRun()){if(stLeft()<=0)stFinish(true);else stTickOn()}});
+
+/* treino esquecido aberto de outro dia: salvar no dia dele */
+A.gymStaleSave=()=>{gRestStop();const g=gym(),l=gActive();if(!l)return;l.ex.forEach(e=>e.sets=e.sets.filter(x=>x.ok));l.ex=l.ex.filter(e=>e.sets.length);if(!l.ex.length){A.gymCancel();return}l.end=l.start+60*60000;g.active=null;save();render();toast('Treino salvo no dia '+fmtD(l.date))};
+{const _gs=A.gymStart;A.gymStart=d=>{const g=gym(),a=gActive();if(a&&a.date!==today()){const ok=a.ex.some(e=>e.sets.some(x=>x.ok));if(ok){a.ex.forEach(e=>e.sets=e.sets.filter(x=>x.ok));a.ex=a.ex.filter(e=>e.sets.length);a.end=a.start+60*60000}else g.logs=g.logs.filter(x=>x.id!==a.id);g.active=null}return _gs(d)}}
 </script>
 </body>
 </html>
