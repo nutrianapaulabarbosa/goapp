@@ -1196,6 +1196,17 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .bv.bhl{background:linear-gradient(transparent 14%,#ddd0f0 14%,#ddd0f0 90%,transparent 90%)}
 .bv.sel{text-decoration:underline dotted var(--rose-d);text-decoration-thickness:2px;text-underline-offset:5px}
 .bv.flash{animation:bflash 1.8s ease}@keyframes bflash{0%,60%{background-color:var(--rose-l)}100%{background-color:transparent}}
+.bbtext{position:relative}
+.bbttl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bbttl span{margin-right:auto}
+.bbtog{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font:500 11px Poppins,sans-serif;color:var(--muted);display:inline-flex;align-items:center;gap:4px;align-self:center}
+.bbtog.on{color:var(--rose-d);border-color:var(--rose-l);background:var(--rose-l)}
+.bbtext.bbmg .bbbody{margin-left:36%}
+@media (min-width:600px){.bbtext.bbmg .bbbody{margin-left:230px}}
+.bmg{position:absolute;left:14px;width:calc(36% - 18px);border:0;background:none;padding:0;text-align:right;color:#a3824a;display:block}
+@media (min-width:600px){.bmg{width:200px;left:18px}}
+.bmt{display:block;font-family:var(--script);font-size:max(15px,.86em);line-height:1.25;white-space:pre-wrap;padding-right:26px}
+.bma{position:absolute;right:-6px;top:4px;width:28px;height:14px;color:#a3824a}
+.bnmk{border:0;background:var(--rose-l);color:var(--rose-d);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;vertical-align:2px;margin-left:2px}
 .bnote{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;margin:2px 0 12px;padding:2px 0 2px 12px;border-left:2px solid var(--rose);color:var(--rose-d)}
 .bnr{font-family:Poppins,sans-serif;font-size:10px;font-weight:600;background:var(--rose-l);border-radius:8px;padding:1px 6px;margin-top:6px;flex:none}
 .bnt{font-family:var(--script);font-size:1.2em;line-height:1.35;white-space:pre-wrap}
@@ -4335,16 +4346,24 @@ function fmtBR(d){const x=parseISO(d);return String(x.getDate()).padStart(2,'0')
 function bChapterHTML(){
   const p=bPos(),data=BCACHE[p.b];
   if(!data){bLoad(p.b).then(()=>bPaint()).catch(()=>{const el=document.getElementById('bbText');if(el)el.innerHTML=`<div class="empty">Não consegui abrir agora. Confira a internet e <button class="lnk" style="font-size:14px" data-a="bRetry">tente de novo</button>.</div>`});return `<div class="empty">abrindo ${esc(bRefTxt(p.b,p.c))}…</div>`}
-  const vs=data[p.c-1]||[],b=bib(),key=bKey(p),hl=b.hl[key]||{},sel=ui.bSel||[];
-  const notesAt={};(b.notes[key]||[]).forEach(n=>{const at=Math.min(vs.length,n.to||n.v);(notesAt[at]=notesAt[at]||[]).push(n)});
-  let h=`<div class="bbttl">${esc(bBook(p.b)[1])} <span>${p.c}</span></div><p>`;
+  const vs=data[p.c-1]||[],b=bib(),key=bKey(p),hl=b.hl[key]||{},sel=ui.bSel||[],nts=(b.notes[key]||[]).filter(n=>n.v<=vs.length),show=!b.notesOff;
+  const has={};nts.forEach(n=>has[n.v]=1);
+  const el=document.getElementById('bbText');if(el)el.classList.toggle('bbmg',!!(nts.length&&show));
+  let h=`<div class="bbttl">${esc(bBook(p.b)[1])} <span>${p.c}</span>${nts.length?`<button class="bbtog${show?' on':''}" data-a="bNotesTog">${ic(show?'edit':'eyeOff',12)} ${show?'esconder anotações':'mostrar anotações'}</button>`:''}</div><div class="bbbody"><p>`;
   vs.forEach((t,i)=>{const v=i+1,c=hl[v];
-    h+=`<span class="bv${c?' bh'+c:''}${sel.includes(v)?' sel':''}" id="bv${v}" data-a="bVerse" data-v="${v}"><sup>${v}</sup>${esc(t)}</span> `;
-    if(notesAt[v])h+='</p>'+notesAt[v].map(n=>`<button class="bnote" data-a="bNoteEdit" data-id="${n.id}"><span class="bnr">${n.to&&n.to>n.v?n.v+'-'+n.to:n.v}</span><span class="bnt">${esc(n.text)}</span></button>`).join('')+'<p>';
-  });
-  return h+'</p>';
+    h+=`<span class="bv${c?' bh'+c:''}${sel.includes(v)?' sel':''}" id="bv${v}" data-a="bVerse" data-v="${v}"><sup>${v}</sup>${esc(t)}</span>${has[v]&&!show?`<button class="bnmk" data-a="bNotesTog" aria-label="Mostrar anotação">${ic('edit',11)}</button>`:''} `});
+  h+='</p></div>';
+  if(show&&nts.length)h+=nts.map(n=>`<button class="bmg" data-a="bNoteEdit" data-id="${n.id}" data-v="${n.v}"><span class="bmt">${esc(n.text)}</span><svg class="bma" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 C24 13, 12 12, 3 8"/><path d="M8 4.5 L3 8 L8.5 11"/></svg></button>`).join('');
+  return h;
 }
-function bPaint(){const el=document.getElementById('bbText');if(!el)return;el.innerHTML=bChapterHTML();if(ui.bJump){const v=ui.bJump;ui.bJump=0;requestAnimationFrame(()=>{const e=document.getElementById('bv'+v);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}})}}
+function bLayoutNotes(){
+  const box=document.getElementById('bbText');if(!box)return;const L=[...box.querySelectorAll('.bmg')];if(!L.length){box.style.minHeight='';return}
+  const top0=box.getBoundingClientRect().top;let last=0;
+  L.sort((a,z)=>a.dataset.v-z.dataset.v).forEach(n=>{const sp=document.getElementById('bv'+n.dataset.v);if(!sp)return;const r=sp.getClientRects()[0]||sp.getBoundingClientRect();
+    let t=Math.max(r.top-top0-2,last);n.style.top=t+'px';last=t+n.offsetHeight+10});
+  box.style.minHeight=(last+16)+'px';
+}
+function bPaint(){const el=document.getElementById('bbText');if(!el)return;el.innerHTML=bChapterHTML();bLayoutNotes();if(ui.bJump){const v=ui.bJump;ui.bJump=0;requestAnimationFrame(()=>{const e=document.getElementById('bv'+v);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}})}}
 function bGoTo(id,c,v){const b=bib();b.last={b:id,c:+c};ui.bSel=[];ui.bView='ler';ui.screen='devocional';ui.devoTab='biblia';ui.devoDate=null;ui.bJump=v?+v:0;writeLocal();clearTimeout(saveT);saveT=setTimeout(pushRemote,1500);closeSheet();render();if(v&&BCACHE[id])bPaint();else if(!v)window.scrollTo(0,0)}
 
 /* ---------- barra de ações (aparece ao tocar nos versículos) ---------- */
@@ -4361,7 +4380,8 @@ function bBarSync(){
 }
 function bSyncSel(){document.querySelectorAll('#bbText .bv').forEach(e=>e.classList.toggle('sel',(ui.bSel||[]).includes(+e.dataset.v)));bBarSync()}
 function bSelText(){const p=bPos(),vs=(BCACHE[p.b]||[])[p.c-1]||[];return [...ui.bSel].sort((a,b)=>a-b).map(v=>vs[v-1]||'').join(' ').trim()}
-{const _rB=render;render=function(){const r=_rB.apply(this,arguments);try{bBarSync()}catch(e){}return r}}
+{const _rB=render;render=function(){const r=_rB.apply(this,arguments);try{bBarSync();if(document.getElementById('bbText')){const el=document.getElementById('bbText');el.classList.toggle('bbmg',!!el.querySelector('.bmg'));bLayoutNotes()}}catch(e){}return r}}
+window.addEventListener('resize',()=>{try{bLayoutNotes()}catch(e){}});try{document.fonts.ready.then(()=>{try{bLayoutNotes()}catch(e){}})}catch(e){}
 
 /* ---------- marcações ---------- */
 function bMarksView(){
@@ -4413,7 +4433,8 @@ Object.assign(A,{
   bOpen:d=>bGoTo(d.b,d.c||1,d.v),
   bOpenRef:d=>{const r=bRefParse(d.r);if(r)bGoTo(r.b,r.c,r.v)},
   bRetry:()=>bPaint(),
-  bFs:d=>{const b=bib();b.fs=Math.max(14,Math.min(28,(b.fs||18)+2*(+d.d)));const el=document.getElementById('bbText');if(el)el.style.fontSize=b.fs+'px';saveQuiet()},
+  bFs:d=>{const b=bib();b.fs=Math.max(14,Math.min(28,(b.fs||18)+2*(+d.d)));const el=document.getElementById('bbText');if(el)el.style.fontSize=b.fs+'px';bLayoutNotes();saveQuiet()},
+  bNotesTog:()=>{const b=bib();b.notesOff=!b.notesOff;saveQuiet();bPaint()},
   bView:d=>{ui.bView=d.v;ui.bSel=[];render();window.scrollTo(0,0)},
   bMf:d=>{ui.bMf=d.v;render()},
   bTipOk:()=>{bib().tip=1;save(true)},
