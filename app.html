@@ -9,7 +9,7 @@
 <title>GO!</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" id="appleIcon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -203,6 +203,9 @@ nav.bar .fab{width:56px;height:56px;border-radius:50%;background:var(--rose);col
 .bnhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 0 10px}.bnhd span{font-family:'Kalam',var(--script);font-size:17px;color:#a3824a}.bnsv{display:none}
 .ov.tiny .sheet>h3,.ov.tiny .bnbig,.ov.tiny .xclose{display:none}.ov.tiny .bnsv{display:inline-flex}.ov.tiny .bnhd{margin:0 0 6px}.ov.tiny .sheet{padding-top:8px}
 .ov.tiny #bNoteF textarea{height:calc(var(--vvh,200px) - 64px);min-height:44px;resize:none}
+.bshpv{border-radius:18px;overflow:hidden;background:#eee;display:flex;justify-content:center;padding:10px;max-height:46vh}.bshpv img{max-height:calc(46vh - 20px);max-width:100%;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.bshpv.q{background:repeating-conic-gradient(#eee 0 25%,#fafafa 0 50%) 0 0/20px 20px}
+.bshtt{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
 .ov.kb{bottom:auto}.ov.kb .sheet{border-radius:22px 22px 0 0;padding-bottom:12px}.ov.kb .sheet .grab{display:none}.ov.kb .sheet>h3{margin-top:2px}
 
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .22s ease;position:relative;overscroll-behavior:contain}
@@ -1234,7 +1237,7 @@ body.bbon .fab{opacity:0;pointer-events:none}
 .bbcols{display:flex;gap:10px;margin:8px 0 10px;align-items:center}
 .bbc{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
 .bbc.on{box-shadow:0 0 0 2px var(--ink)}.bbx{background:#fff;display:grid;place-items:center;color:var(--muted)}
-.bbacts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.bbacts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .bbacts button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink);padding:4px 0}
 .bbbooks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
 .bbbooks button{position:relative;overflow:hidden;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
@@ -4391,7 +4394,7 @@ function bBarSync(){
   const p=bPos(),hl=bib().hl[bKey(p)]||{},s=ui.bSel,same=s.every(v=>hl[v]&&hl[v]===hl[s[0]])?hl[s[0]]:null,any=s.some(v=>hl[v]);
   bar.innerHTML=`<div class="bbr1"><b>${esc(bSelTxt())}</b><button class="ib sm" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button></div>
   <div class="bbcols">${BCOL.map(([k,c,n])=>`<button class="bbc${same===k?' on':''}" style="background:${c}" data-a="bColor" data-c="${k}" aria-label="${n}"></button>`).join('')}${any?`<button class="bbc bbx" data-a="bColor" data-c="" aria-label="Tirar cor">${ic('x',14)}</button>`:''}</div>
-  <div class="bbacts"><button data-a="bNote">${ic('edit',17)}<span>Anotar</span></button><button data-a="bCopy">${ic('copy',17)}<span>Copiar</span></button><button data-a="bUseDay">${ic('devo',17)}<span>Versículo do dia</span></button></div><button class="ib sm bbx2" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button>`;
+  <div class="bbacts"><button data-a="bNote">${ic('edit',17)}<span>Anotar</span></button><button data-a="bCopy">${ic('copy',17)}<span>Copiar</span></button><button data-a="bUseDay">${ic('devo',17)}<span>Versículo do dia</span></button><button data-a="bShare">${ic('send',17)}<span>Compartilhar</span></button></div><button class="ib sm bbx2" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button>`;
   bar.classList.add('show');document.body.classList.add('bbon');
 }
 function bSyncSel(){document.querySelectorAll('#bbText .bv').forEach(e=>e.classList.toggle('sel',(ui.bSel||[]).includes(+e.dataset.v)));bBarSync()}
@@ -4480,6 +4483,71 @@ Object.assign(F,{
   document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName))setTimeout(()=>{fit();try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},320)});
   document.addEventListener('focusout',()=>setTimeout(fit,120));
 })();
+
+/* ---------- compartilhar versículo como imagem (story / post / só o quadro) ---------- */
+var BSH_TH={
+  rosa:{n:'Rosinha',bg:['#fbeeec','#f3d9d6'],box:'#ffffff',bx:'rgba(155,92,99,.10)',ref:'#8e3b4a',tx:'#4a3337',mu:'#b48a90',dot:'#c9848f'},
+  creme:{n:'Creme',bg:['#fbf6ee','#efe4d3'],box:'#fffdf9',bx:'rgba(120,96,60,.10)',ref:'#8a6a3c',tx:'#3f3a33',mu:'#a8977c',dot:'#c3a46f'},
+  rose:{n:'Rosé',bg:['#e9c9c6','#d8a9a8'],box:'#fbf3f1',bx:'rgba(110,50,60,.14)',ref:'#7c2f3f',tx:'#3f2a2e',mu:'#a06b72',dot:'#b56e7a'}
+};
+var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1080,h:0}};
+function bShWrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
+function bShRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function bShDraw(o){
+  const th=BSH_TH[o.th]||BSH_TH.rosa,F=BSH_FMT[o.fmt]||BSH_FMT.story,W=F.w;
+  const m=document.createElement('canvas').getContext('2d');
+  const len=o.text.length,fs=len>420?40:len>260?46:len>140?52:58,lh=Math.round(fs*1.5);
+  const boxW=W-(o.fmt==='quadro'?60:150),pad=70,inner=boxW-pad*2-34;
+  m.font=`600 ${fs}px Poppins`;const refTxt=o.ref+':';const refW=m.measureText(refTxt+' ').width;
+  m.font=`italic 300 ${fs}px Poppins`;
+  // primeira linha divide espaço com a referência
+  const full='“'+o.text+'”';let lines=[];{const words=full.split(/\s+/);let l='',first=true;for(const w of words){const t=l?l+' '+w:w;const lim=first?inner-refW:inner;if(m.measureText(t).width>lim&&l){lines.push(l);l=w;first=false}else l=t}if(l)lines.push(l)}
+  const textH=lines.length*lh,srcH=46,boxH=pad*2+textH+srcH;
+  const H=F.h||boxH+60;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  if(o.fmt!=='quadro'){const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+    // textura leve
+    x.globalAlpha=.05;for(let i=0;i<2600;i++){x.fillStyle=Math.random()<.5?'#fff':'#000';x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.globalAlpha=1}
+  const bx=(W-boxW)/2,by=o.fmt==='quadro'?30:Math.round((H-boxH)/2+(o.title?50:0));
+  if(o.fmt!=='quadro'&&o.title){x.fillStyle=th.tx;x.textAlign='center';x.font=`400 ${o.fmt==='story'?96:80}px Gazpacho, 'Playfair Display', serif`;const tl=bShWrap(x,o.title,boxW);tl.forEach((t,i)=>x.fillText(t,W/2,by-60-(tl.length-1-i)*(o.fmt==='story'?104:88)));x.textAlign='left'}
+  x.save();x.shadowColor=th.bx;x.shadowBlur=60;x.shadowOffsetY=18;x.fillStyle=th.box;bShRR(x,bx,by,boxW,boxH,44);x.fill();x.restore();
+  x.textBaseline='alphabetic';const tx0=bx+pad+34;let y=by+pad+fs;
+  x.fillStyle=th.dot;x.beginPath();x.arc(bx+pad+8,y-fs*.33,8,0,Math.PI*2);x.fill();
+  x.fillStyle=th.ref;x.font=`600 ${fs}px Poppins`;x.fillText(refTxt,tx0,y);
+  x.fillStyle=th.tx;x.font=`italic 300 ${fs}px Poppins`;
+  lines.forEach((l,i)=>{x.fillText(l,i===0?tx0+refW:tx0,y);y+=lh});
+  x.fillStyle=th.mu;x.font=`400 28px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+10);
+  return c;
+}
+function bShCanvas(){const s=ui.bSh;return bShDraw(s)}
+Object.assign(SH,{
+  bShare:()=>{const s=ui.bSh;let src='';try{src=bShCanvas().toDataURL('image/png')}catch(e){}
+    const chip=(a,k,l,on,sw)=>`<button class="chip${on?' on':''}" data-a="${a}" data-v="${k}">${sw?`<i class="bbdot" style="background:${sw}"></i>`:''}${l}</button>`;
+    return `<h3>compartilhar</h3>
+    <div class="bshpv ${s.fmt==='quadro'?'q':''}"><img src="${src}" alt="Prévia da imagem"></div>
+    <div class="small muted" style="margin:12px 0 6px">Cor</div><div class="chips">${Object.entries(BSH_TH).map(([k,t])=>chip('bShTh',k,t.n,s.th===k,t.bg[1])).join('')}</div>
+    <div class="small muted" style="margin:12px 0 6px">Formato</div><div class="chips">${Object.entries(BSH_FMT).map(([k,f])=>chip('bShFmt',k,f.n,s.fmt===k)).join('')}</div>
+    ${s.fmt!=='quadro'?`<input class="bshtt" placeholder="Título (opcional), ex.: CONFIA" value="${esc(s.title||'')}" data-bsh="title" maxlength="40">`:`<div class="small muted" style="margin-top:10px">Fundo transparente: copie e cole por cima da sua foto no story, como figurinha.</div>`}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="btn primary" data-a="bShGo">${ic('send',15)} Compartilhar</button><button class="btn soft" data-a="bShCopy">${ic('copy',15)} Copiar imagem</button></div>
+    <button class="btn ghost full" style="margin-top:8px" data-a="bShSave">${ic('download',15)} Salvar no celular</button>`}
+});
+function bShBlob(){return new Promise(r=>bShCanvas().toBlob(b=>r(b),'image/png'))}
+function bShName(){return 'versiculo-'+norm(ui.bSh.ref).replace(/[^a-z0-9]+/g,'-')+'.png'}
+function bShDownload(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=bShName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+Object.assign(A,{
+  bShare:async()=>{const s=[...(ui.bSel||[])].sort((a,z)=>a-z);if(!s.length)return;const p=bPos(),contig=s.at(-1)-s[0]+1===s.length;
+    const prev=ui.bSh||{};ui.bSh={ref:contig?bRefTxt(p.b,p.c,s[0],s.at(-1)):bSelTxt(),text:bSelText(),th:prev.th||'rosa',fmt:prev.fmt||'story',title:''};
+    try{await Promise.all([document.fonts.load('600 40px Poppins'),document.fonts.load('italic 300 40px Poppins'),document.fonts.load('400 80px Gazpacho')])}catch(e){}
+    openSheet('bShare')},
+  bShTh:d=>{ui.bSh.th=d.v;openSheet('bShare')},
+  bShFmt:d=>{ui.bSh.fmt=d.v;openSheet('bShare')},
+  bShGo:async()=>{const b=await bShBlob();const f=new File([b],bShName(),{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{bShDownload(b);toast('Imagem salva')}},
+  bShCopy:async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':bShBlob()})]);toast('Imagem copiada ✓ é só colar no story')}catch(e){toast('Não deu pra copiar aqui, use Salvar')}},
+  bShSave:async()=>{const b=await bShBlob();const f=new File([b],bShName(),{type:'image/png'});
+    if(/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+    bShDownload(b);toast('Imagem salva')}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.bsh==='title'&&ui.bSh){ui.bSh.title=t.value;clearTimeout(window._bshT);window._bshT=setTimeout(()=>{const im=document.querySelector('.bshpv img');if(im)im.src=bShCanvas().toDataURL('image/png')},250)}});
 </script>
 </body>
 </html>
