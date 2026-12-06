@@ -1174,6 +1174,54 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .sthome{display:flex;align-items:center;gap:12px;padding:12px 14px}.sthome .sthb{flex-direction:column;align-items:flex-start;gap:0;min-width:0}.sthome.run{width:100%;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border:1px solid var(--rose-d)}.sthome.run>svg:first-child{color:var(--rose-d)}
 
 .gstale{border:1px solid var(--hair,var(--line))!important}.gstale b{font-weight:500}
+
+/* ===== Bíblia no devocional ===== */
+.bbhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:16px}
+.bbsel{border:0;background:none;font-family:var(--serif);font-size:24px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:4px 8px}
+.bbtools{display:flex;align-items:center;gap:6px;margin-top:8px}
+.bbgo{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 12px;color:var(--muted)}
+.bbgo input{border:0!important;background:none!important;padding:9px 0!important;font-size:13.5px!important;min-width:0;flex:1;outline:none;box-shadow:none!important;margin:0!important}
+.bbfs{font-family:Georgia,serif;font-size:15px;color:var(--ink)!important;background:#fff!important;border:1px solid var(--line)!important}.bbfs small{font-size:10px;margin-left:1px}
+.bbn{background:var(--rose-l);color:var(--rose-d);border-radius:10px;padding:0 6px;font-size:11px;font-weight:600}
+.bbtip{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin-top:10px}
+.bbtext{padding:22px 20px 18px;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;line-height:1.75;color:var(--ink)}
+.bbttl{font-family:var(--serif);font-size:1.45em;line-height:1.2;margin-bottom:12px;color:var(--ink)}.bbttl span{color:var(--rose-d)}
+.bbtext p{margin:0 0 6px}
+.bv{cursor:pointer;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+.bv sup{font-family:Poppins,sans-serif;font-size:.58em;color:var(--rose-d);font-weight:500;margin-right:3px;vertical-align:.5em;line-height:0}
+.bv.bhy{background:linear-gradient(transparent 14%,#fbec9c 14%,#fbec9c 90%,transparent 90%)}
+.bv.bhr{background:linear-gradient(transparent 14%,#f6c9d3 14%,#f6c9d3 90%,transparent 90%)}
+.bv.bhg{background:linear-gradient(transparent 14%,#cde6cb 14%,#cde6cb 90%,transparent 90%)}
+.bv.bhb{background:linear-gradient(transparent 14%,#cadff0 14%,#cadff0 90%,transparent 90%)}
+.bv.bhl{background:linear-gradient(transparent 14%,#ddd0f0 14%,#ddd0f0 90%,transparent 90%)}
+.bv.sel{text-decoration:underline dotted var(--rose-d);text-decoration-thickness:2px;text-underline-offset:5px}
+.bv.flash{animation:bflash 1.8s ease}@keyframes bflash{0%,60%{background-color:var(--rose-l)}100%{background-color:transparent}}
+.bnote{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;margin:2px 0 12px;padding:2px 0 2px 12px;border-left:2px solid var(--rose);color:var(--rose-d)}
+.bnr{font-family:Poppins,sans-serif;font-size:10px;font-weight:600;background:var(--rose-l);border-radius:8px;padding:1px 6px;margin-top:6px;flex:none}
+.bnt{font-family:var(--script);font-size:1.2em;line-height:1.35;white-space:pre-wrap}
+.bbfoot{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#bbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:calc(100% - 24px);max-width:460px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 34px rgba(58,42,46,.16);padding:12px 14px 10px;z-index:30;opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s}
+#bbar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+@media (min-width:900px){#bbar{left:calc(50% + 118px);bottom:24px}}
+.bbr1{display:flex;align-items:center;justify-content:space-between;gap:8px}.bbr1 b{font-family:var(--script);font-size:21px;color:var(--rose-d);font-weight:600}
+.bbcols{display:flex;gap:10px;margin:8px 0 10px;align-items:center}
+.bbc{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
+.bbc.on{box-shadow:0 0 0 2px var(--ink)}.bbx{background:#fff;display:grid;place-items:center;color:var(--muted)}
+.bbacts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.bbacts button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink);padding:4px 0}
+.bbbooks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.bbbooks button{position:relative;overflow:hidden;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
+.bbbooks button.on{border-color:var(--rose-d);color:var(--rose-d)}
+.bbbooks button i{position:absolute;left:0;bottom:0;height:3px;background:var(--rose)}
+.bbgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.bbgrid button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink)}
+.bbgrid button.rd{background:var(--rose-l);border-color:var(--rose-l);color:var(--rose-d)}
+.bbgrid button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.bbdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bmk{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink)}
+.bmk:last-child{border-bottom:0}.bmk i{width:4px;border-radius:3px;flex:none}.bmk b{color:var(--rose-d);font-weight:500;font-size:12px}
+.bmk span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bmn em{font-family:var(--script);font-style:normal;font-size:19px;color:var(--rose-d)}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2110,7 +2158,7 @@ const dayOfYear=d=>{const x=parseISO(d);return Math.floor((x-new Date(x.getFullY
 const vSug=d=>VREFS[dayOfYear(d)%VREFS.length];
 const devo=()=>{state.devo=state.devo||{entries:{}};state.devo.entries=state.devo.entries||{};return state.devo};
 const dEntry=d=>{const e=devo().entries;if(!e[d])e[d]={ref:'',verse:'',understood:'',wins:[]};return e[d]};
-const hasDevo=d=>{const e=(state.devo&&state.devo.entries||{})[d];return !!(e&&(e.understood||e.verse||e.ref||e.matDay||e.matTheme||e.highlight||e.apply||e.prayer||(e.wins||[]).length))};
+const hasDevo=d=>{const e=(state.devo&&state.devo.entries||{})[d];return !!(e&&(e.understood||e.verse||e.ref||e.matDay||e.matTheme||e.highlight||e.apply||e.prayer||(e.wins||[]).length||(e.read||[]).length))};
 const DEVOF=[['material','Meu devocional (livro ou plano)'],['verse','Versículo do dia'],['highlight','Frase que marcou'],['apply','Como vou viver isso hoje'],['prayer','Minha conversa com Deus'],['wins','Conquistas']];
 const devoFields=()=>Object.assign({material:true,verse:true,highlight:true,apply:true,prayer:true,wins:true},devo().fields||{});
 function devoStreak(){let d=today(),n=0;if(!hasDevo(d))d=addDays(d,-1);while(hasDevo(d)){n++;d=addDays(d,-1)}return n}
@@ -2120,7 +2168,7 @@ const allWins=()=>Object.entries(devo().entries).flatMap(([d,e])=>(e.wins||[]).m
 S.devocional=()=>{
   const t=today(),d=ui.devoDate||t,e=dEntry(d),dv=devo();
   const mStart=t.slice(0,8)+'01',mDays=daysIn(mStart,t),mDone=mDays.filter(hasDevo).length,wins=allWins();
-  const tabs=[['hoje',d===t?'Hoje':dateLabel(d)],['diario','Diário'],['conquistas','Conquistas']];
+  const tabs=[['hoje',d===t?'Hoje':dateLabel(d)],['biblia','Bíblia'],['diario','Diário'],['conquistas','Conquistas']];
   const vRef=(e.ref&&e.ref.trim())||vSug(d),vTxt=(e.ref&&e.ref.trim()?e.verse:'')||VTXT[vRef]||'';
   const vBox=vTxt?`<div class="vday"><div class="hk s" style="margin-bottom:8px">versículo do dia</div><div class="vtx">“${esc(vTxt.trim())}”</div><div class="vref">${esc(vRef)}</div></div>`:'';
   let b=`<div class="hero">${vBox}<div class="hmain">${ring(mDone/mDays.length,'#e6cf94',`${mDone}<sup style="font-size:12px">/${mDays.length}</sup>`,'no mês')}<div><div class="hk s">Seu tempo com Deus</div><div class="hT">${plural(devoStreak(),'dia seguido','dias seguidos')}</div><div class="hS">${mDone} ${mDone===1?'devocional':'devocionais'} em ${MES[parseISO(t).getMonth()]}</div></div></div>${stats([[Object.keys(dv.entries).filter(hasDevo).length,'no total'],[wins.length,'conquistas'],[wins.filter(w=>w.d>=mStart).length,'no mês']])}</div>
@@ -2136,7 +2184,7 @@ S.devocional=()=>{
       <div class="two">${fld('Dia ou página',`<input data-devo="matDay" inputmode="numeric" value="${esc(e.matDay||'')}" placeholder="${lastDay?'sugestão: '+(lastDay+1):'Ex.: 12'}">`)}${fld('Tema do dia',`<input data-devo="matTheme" value="${esc(e.matTheme||'')}" placeholder="Opcional">`)}</div>
       ${!e.matDay&&lastDay?`<button class="btn sm soft" style="margin-top:-2px" data-a="devoNextDay" data-n="${lastDay+1}">Hoje é o dia ${lastDay+1}</button>`:''}</div>`;
     b+=`<div class="card"><h4>o que Deus falou comigo</h4><div class="small muted" style="margin:2px 0 10px">O que você entendeu da leitura de hoje, do devocional e do versículo. Escreva do seu jeito.</div>${ta('understood','Hoje eu entendi que…',7)}</div>`;
-    if(F_.verse)b+=`<div class="card"><div class="cardHead"><h4>versículo do dia</h4><span class="small muted">${bn?'o do devocional ou a sugestão':''}</span></div>
+    if(F_.verse)b+=`<div class="card"><div class="cardHead"><h4>versículo do dia</h4>${bRefParse(e.ref||sug)?`<button class="lnk" style="font-size:12px;display:inline-flex;align-items:center;gap:3px" data-a="bOpenRef" data-r="${esc(e.ref||sug)}">${ic('book',13)} ler na Bíblia</button>`:''}</div>
       ${!e.ref?`<div class="subcard" style="margin:6px 0 14px"><div class="small muted">Sugestão pra hoje</div><div style="font-family:var(--script);font-size:24px;color:var(--rose-d)">${sug}</div>${VTXT[sug]?`<div style="font-size:14px;line-height:1.6;margin-top:4px">“${esc(VTXT[sug])}”</div>`:''}<button class="btn sm primary" style="margin-top:10px" data-a="useVerse" data-v="${esc(sug)}">Usar este versículo</button></div>`:''}
       ${fld('Referência',`<input data-devo="ref" value="${esc(e.ref)}" placeholder="Ex.: Salmos 46:10">`)}
       ${fld('Texto do versículo',ta('verse','Escreva ou cole o texto do versículo',3))}<div class="small muted" style="font-size:10.5px;margin-top:-4px">Textos sugeridos: ${BLIVRE}</div></div>`;
@@ -2147,9 +2195,11 @@ S.devocional=()=>{
       ${(e.wins||[]).map(w=>`<div class="row"><span style="color:#d9a54a">✦</span><div class="grow rt">${esc(w.text)}</div><button class="ib sm" data-a="delWin" data-id="${w.id}">${ic('x',15)}</button></div>`).join('')}
       <form class="addrow" data-f="win"><input name="t" placeholder="Adicionar conquista" autocomplete="off" enterkeyhint="done"><button class="btn primary">${ic('plus',16)}</button></form></div>`;
     b+=`<div class="note" style="text-align:center;margin-top:12px">${ic('check',13)} Salvo automaticamente enquanto você escreve.</div>`;
+  }else if(ui.devoTab==='biblia'){
+    b+=bibleTab();
   }else if(ui.devoTab==='diario'){
     const ds=Object.keys(dv.entries).filter(hasDevo).sort().reverse();
-    b+=ds.map(x=>{const en=dv.entries[x];return `<button class="lcard" data-a="devoOpen" data-d="${x}"><div class="cardHead" style="margin:0"><span class="small" style="color:var(--rose-d);font-weight:500">${cap(dateLabel(x))}</span>${(en.wins||[]).length?`<span class="small" style="color:#b8913a">✦ ${(en.wins||[]).length}</span>`:''}</div>${(en.matDay||en.matTheme)?`<div class="small" style="margin-top:4px;color:var(--muted)">${esc(dv.bookName||'Devocional')}${en.matDay?' · dia '+esc(en.matDay):''}${en.matTheme?' · '+esc(en.matTheme):''}</div>`:''}${en.ref?`<div style="font-family:var(--script);font-size:22px;color:var(--rose-d);margin-top:4px">${esc(en.ref)}</div>`:''}${en.highlight?`<div class="small" style="margin-top:6px;font-style:italic;color:var(--rose-d)">“${esc(en.highlight)}”</div>`:''}${en.understood?`<div class="small" style="margin-top:6px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(en.understood)}</div>`:''}</button>`}).join('')||'<div class="card empty">Seus devocionais vão aparecer aqui.</div>';
+    b+=ds.map(x=>{const en=dv.entries[x];return `<button class="lcard" data-a="devoOpen" data-d="${x}"><div class="cardHead" style="margin:0"><span class="small" style="color:var(--rose-d);font-weight:500">${cap(dateLabel(x))}</span>${(en.wins||[]).length?`<span class="small" style="color:#b8913a">✦ ${(en.wins||[]).length}</span>`:''}</div>${(en.matDay||en.matTheme)?`<div class="small" style="margin-top:4px;color:var(--muted)">${esc(dv.bookName||'Devocional')}${en.matDay?' · dia '+esc(en.matDay):''}${en.matTheme?' · '+esc(en.matTheme):''}</div>`:''}${(en.read||[]).length?`<div class="small" style="margin-top:4px;color:var(--muted);display:flex;gap:5px;align-items:center">${ic('book',12)} ${esc(en.read.join(' · '))}</div>`:''}${en.ref?`<div style="font-family:var(--script);font-size:22px;color:var(--rose-d);margin-top:4px">${esc(en.ref)}</div>`:''}${en.highlight?`<div class="small" style="margin-top:6px;font-style:italic;color:var(--rose-d)">“${esc(en.highlight)}”</div>`:''}${en.understood?`<div class="small" style="margin-top:6px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(en.understood)}</div>`:''}</button>`}).join('')||'<div class="card empty">Seus devocionais vão aparecer aqui.</div>';
   }else{
     const byM={};wins.forEach(w=>{const k=ym(w.d);(byM[k]=byM[k]||[]).push(w)});
     b+=Object.keys(byM).length?Object.entries(byM).map(([m,ws])=>`<div class="dayhead">${monthLabel(m)} · ${ws.length}</div><div class="card" style="margin-top:6px;padding-top:6px;padding-bottom:6px">${ws.map(w=>`<div class="row"><span style="color:#d9a54a">✦</span><div class="grow"><div class="rt">${esc(w.text)}</div><div class="small muted">${dateLabel(w.d)}</div></div></div>`).join('')}</div>`).join(''):'<div class="card empty">Cada conquista que você anotar fica guardada aqui, pra você lembrar do quanto já avançou.</div>';
@@ -4238,6 +4288,150 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* treino esquecido aberto de outro dia: salvar no dia dele */
 A.gymStaleSave=()=>{gRestStop();const g=gym(),l=gActive();if(!l)return;l.ex.forEach(e=>e.sets=e.sets.filter(x=>x.ok));l.ex=l.ex.filter(e=>e.sets.length);if(!l.ex.length){A.gymCancel();return}l.end=l.start+60*60000;g.active=null;save();render();toast('Treino salvo no dia '+fmtD(l.date))};
 {const _gs=A.gymStart;A.gymStart=d=>{const g=gym(),a=gActive();if(a&&a.date!==today()){const ok=a.ex.some(e=>e.sets.some(x=>x.ok));if(ok){a.ex.forEach(e=>e.sets=e.sets.filter(x=>x.ok));a.ex=a.ex.filter(e=>e.sets.length);a.end=a.start+60*60000}else g.logs=g.logs.filter(x=>x.id!==a.id);g.active=null}return _gs(d)}}
+
+/* ====================== BÍBLIA no devocional: leitura, marca-texto e anotações ====================== */
+var BB=[['gn','Gênesis',50],['ex','Êxodo',40],['lv','Levítico',27],['nm','Números',36],['dt','Deuteronômio',34],['js','Josué',24],['jz','Juízes',21],['rt','Rute',4],['1sm','1 Samuel',31],['2sm','2 Samuel',24],['1rs','1 Reis',22],['2rs','2 Reis',25],['1cr','1 Crônicas',29],['2cr','2 Crônicas',36],['ed','Esdras',10],['ne','Neemias',13],['et','Ester',10],['job','Jó',42],['sl','Salmos',150],['pv','Provérbios',31],['ec','Eclesiastes',12],['ct','Cânticos',8],['is','Isaías',66],['jr','Jeremias',52],['lm','Lamentações',5],['ez','Ezequiel',48],['dn','Daniel',12],['os','Oseias',14],['jl','Joel',3],['am','Amós',9],['ob','Obadias',1],['jn','Jonas',4],['mq','Miqueias',7],['na','Naum',3],['hc','Habacuque',3],['sf','Sofonias',3],['ag','Ageu',2],['zc','Zacarias',14],['ml','Malaquias',4],['mt','Mateus',28],['mc','Marcos',16],['lc','Lucas',24],['jo','João',21],['at','Atos',28],['rm','Romanos',16],['1co','1 Coríntios',16],['2co','2 Coríntios',13],['gl','Gálatas',6],['ef','Efésios',6],['fp','Filipenses',4],['cl','Colossenses',4],['1ts','1 Tessalonicenses',5],['2ts','2 Tessalonicenses',3],['1tm','1 Timóteo',6],['2tm','2 Timóteo',4],['tt','Tito',3],['fm','Filemom',1],['hb','Hebreus',13],['tg','Tiago',5],['1pe','1 Pedro',5],['2pe','2 Pedro',3],['1jo','1 João',5],['2jo','2 João',1],['3jo','3 João',1],['jd','Judas',1],['ap','Apocalipse',22]];
+var BCOL=[['y','#fbec9c','amarelo'],['r','#f6c9d3','rosa'],['g','#cde6cb','verde'],['b','#cadff0','azul'],['l','#ddd0f0','lilás']];
+var BCACHE={},BLOAD={};
+function bib(){const d=devo();d.bible=d.bible||{};const b=d.bible;b.hl=b.hl||{};b.notes=b.notes||{};b.read=b.read||{};return b}
+function bBook(id){return BB.find(x=>x[0]===id)}
+function bPos(){const b=bib(),p=b.last;return p&&bBook(p.b)?p:{b:'gn',c:1}}
+function bKey(p){return p.b+'.'+p.c}
+function bLoad(id){if(BCACHE[id])return Promise.resolve(BCACHE[id]);if(!BLOAD[id])BLOAD[id]=fetch('/biblia/'+id+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{BCACHE[id]=j;return j}).catch(e=>{delete BLOAD[id];throw e});return BLOAD[id]}
+function bRefTxt(id,c,v,to){const k=bBook(id);return `${k[1]} ${c}${v?':'+v+(to&&to>v?'-'+to:''):''}`}
+function bSelTxt(){const s=[...(ui.bSel||[])].sort((a,b)=>a-b);if(!s.length)return '';const p=bPos(),k=bBook(p.b);const parts=[];let a=s[0],z=s[0];for(const v of s.slice(1)){if(v===z+1)z=v;else{parts.push(a===z?a:a+'-'+z);a=z=v}}parts.push(a===z?a:a+'-'+z);return `${k[1]} ${p.c}:${parts.join(', ')}`}
+function bRefParse(s){
+  const m=String(s||'').trim().replace(/\s+/g,' ').match(/^(.+?)\.?\s*(\d+)(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);if(!m)return null;
+  let n=norm(m[1]).replace(/^(iii|ii|i)\s+/,x=>({'i ':'1 ','ii ':'2 ','iii ':'3 '}[x])).replace(/^(\d)\s*/,'$1 ').trim();
+  const al={'cantico dos canticos':'ct','canticos dos canticos':'ct','cantares':'ct','cantico':'ct','apocalipse de joao':'ap','atos dos apostolos':'at','salmo':'sl','sal':'sl','prov':'pv','gen':'gn','mat':'mt','jo':'jo','job':'job'};
+  const nn=n.replace(/ /g,'');
+  const raw=m[1].trim().toLowerCase().replace(/\s+/g,' ');
+  let k=BB.find(x=>x[1].toLowerCase()===raw)||BB.find(x=>x[0]===nn)||BB.find(x=>norm(x[1])===n)||(al[n]&&bBook(al[n]))||(n.length>=3&&BB.find(x=>norm(x[1]).replace(/ /g,'').startsWith(nn)));
+  if(!k)return null;const c=+m[2];if(c<1||c>k[2])return null;
+  return {b:k[0],c,v:m[3]?+m[3]:0,to:m[4]?+m[4]:0}}
+
+/* ---------- tela ---------- */
+function bibleTab(){
+  if(ui.bView==='marcas')return bMarksView();
+  const b=bib(),p=bPos(),k=bBook(p.b),fs=b.fs||18,i=BB.indexOf(k);
+  const hasPrev=p.c>1||i>0,hasNext=p.c<k[2]||i<BB.length-1;
+  const nMarks=Object.values(b.hl).reduce((s,o)=>s+Object.keys(o).length,0)+Object.values(b.notes).reduce((s,a)=>s+a.length,0);
+  const rd=b.read[bKey(p)];
+  return `<div class="bbhead">
+    <button class="ib" data-a="bChap" data-d="-1" ${hasPrev?'':'disabled style="opacity:.3"'} aria-label="Capítulo anterior">${ic('chevL',19)}</button>
+    <button class="bbsel" data-a="sheet" data-s="bBooks">${esc(k[1])} ${p.c} ${ic('chevD',14)}</button>
+    <button class="ib" data-a="bChap" data-d="1" ${hasNext?'':'disabled style="opacity:.3"'} aria-label="Próximo capítulo">${ic('chevR',19)}</button></div>
+  <div class="bbtools"><form data-f="bGo" class="bbgo">${ic('search',15)}<input name="r" placeholder="Ir para… Jo 3:16" autocomplete="off" enterkeyhint="go"></form>
+    <button class="ib sm bbfs" data-a="bFs" data-d="-1" aria-label="Diminuir letra">A<small>−</small></button><button class="ib sm bbfs" data-a="bFs" data-d="1" aria-label="Aumentar letra">A<small>+</small></button>
+    <button class="btn sm ghost" data-a="bView" data-v="marcas">${ic('edit',13)} Marcações${nMarks?` <b class="bbn">${nMarks}</b>`:''}</button></div>
+  ${b.tip?'':`<div class="note bbtip">Toque nos versículos para marcar com cor, anotar, copiar ou usar como versículo do dia. <button class="lnk" data-a="bTipOk">entendi</button></div>`}
+  <div class="card bbtext" id="bbText" style="font-size:${fs}px">${bChapterHTML()}</div>
+  <div class="bbfoot">
+    <button class="btn ${rd?'soft':'primary'}" data-a="bRead">${ic('check',15)} ${rd?(rd===today()?'Lido hoje':'Lido em '+fmtBR(rd)):'Concluí a leitura'}</button>
+    ${hasNext?`<button class="btn ghost" data-a="bChap" data-d="1">Próximo ${ic('chevR',14)}</button>`:''}</div>
+  <div class="small muted" style="font-size:10.5px;text-align:center;margin-top:12px">${esc(BLIVRE)}</div>`;
+}
+function fmtBR(d){const x=parseISO(d);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')}
+function bChapterHTML(){
+  const p=bPos(),data=BCACHE[p.b];
+  if(!data){bLoad(p.b).then(()=>bPaint()).catch(()=>{const el=document.getElementById('bbText');if(el)el.innerHTML=`<div class="empty">Não consegui abrir agora. Confira a internet e <button class="lnk" style="font-size:14px" data-a="bRetry">tente de novo</button>.</div>`});return `<div class="empty">abrindo ${esc(bRefTxt(p.b,p.c))}…</div>`}
+  const vs=data[p.c-1]||[],b=bib(),key=bKey(p),hl=b.hl[key]||{},sel=ui.bSel||[];
+  const notesAt={};(b.notes[key]||[]).forEach(n=>{const at=Math.min(vs.length,n.to||n.v);(notesAt[at]=notesAt[at]||[]).push(n)});
+  let h=`<div class="bbttl">${esc(bBook(p.b)[1])} <span>${p.c}</span></div><p>`;
+  vs.forEach((t,i)=>{const v=i+1,c=hl[v];
+    h+=`<span class="bv${c?' bh'+c:''}${sel.includes(v)?' sel':''}" id="bv${v}" data-a="bVerse" data-v="${v}"><sup>${v}</sup>${esc(t)}</span> `;
+    if(notesAt[v])h+='</p>'+notesAt[v].map(n=>`<button class="bnote" data-a="bNoteEdit" data-id="${n.id}"><span class="bnr">${n.to&&n.to>n.v?n.v+'-'+n.to:n.v}</span><span class="bnt">${esc(n.text)}</span></button>`).join('')+'<p>';
+  });
+  return h+'</p>';
+}
+function bPaint(){const el=document.getElementById('bbText');if(!el)return;el.innerHTML=bChapterHTML();if(ui.bJump){const v=ui.bJump;ui.bJump=0;requestAnimationFrame(()=>{const e=document.getElementById('bv'+v);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}})}}
+function bGoTo(id,c,v){const b=bib();b.last={b:id,c:+c};ui.bSel=[];ui.bView='ler';ui.screen='devocional';ui.devoTab='biblia';ui.devoDate=null;ui.bJump=v?+v:0;writeLocal();clearTimeout(saveT);saveT=setTimeout(pushRemote,1500);closeSheet();render();if(v&&BCACHE[id])bPaint();else if(!v)window.scrollTo(0,0)}
+
+/* ---------- barra de ações (aparece ao tocar nos versículos) ---------- */
+function bBarSync(){
+  let bar=document.getElementById('bbar');
+  const live=ui.screen==='devocional'&&ui.devoTab==='biblia'&&ui.bView!=='marcas'&&(ui.bSel||[]).length;
+  if(!live){if(ui.screen!=='devocional'||ui.devoTab!=='biblia')ui.bSel=[];if(bar)bar.classList.remove('show');return}
+  if(!bar){bar=document.createElement('div');bar.id='bbar';document.body.appendChild(bar)}
+  const p=bPos(),hl=bib().hl[bKey(p)]||{},s=ui.bSel,same=s.every(v=>hl[v]&&hl[v]===hl[s[0]])?hl[s[0]]:null,any=s.some(v=>hl[v]);
+  bar.innerHTML=`<div class="bbr1"><b>${esc(bSelTxt())}</b><button class="ib sm" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button></div>
+  <div class="bbcols">${BCOL.map(([k,c,n])=>`<button class="bbc${same===k?' on':''}" style="background:${c}" data-a="bColor" data-c="${k}" aria-label="${n}"></button>`).join('')}${any?`<button class="bbc bbx" data-a="bColor" data-c="" aria-label="Tirar cor">${ic('x',14)}</button>`:''}</div>
+  <div class="bbacts"><button data-a="bNote">${ic('edit',17)}<span>Anotar</span></button><button data-a="bCopy">${ic('copy',17)}<span>Copiar</span></button><button data-a="bUseDay">${ic('devo',17)}<span>Versículo do dia</span></button></div>`;
+  bar.classList.add('show');
+}
+function bSyncSel(){document.querySelectorAll('#bbText .bv').forEach(e=>e.classList.toggle('sel',(ui.bSel||[]).includes(+e.dataset.v)));bBarSync()}
+function bSelText(){const p=bPos(),vs=(BCACHE[p.b]||[])[p.c-1]||[];return [...ui.bSel].sort((a,b)=>a-b).map(v=>vs[v-1]||'').join(' ').trim()}
+{const _rB=render;render=function(){const r=_rB.apply(this,arguments);try{bBarSync()}catch(e){}return r}}
+
+/* ---------- marcações ---------- */
+function bMarksView(){
+  const b=bib(),f=ui.bMf||'tudo';
+  const keys=[...new Set([...Object.keys(b.hl).filter(k=>Object.keys(b.hl[k]).length),...Object.keys(b.notes).filter(k=>b.notes[k].length)])];
+  const ord=k=>{const [id,c]=k.split('.');return BB.findIndex(x=>x[0]===id)*1000+(+c)};keys.sort((a,z)=>ord(a)-ord(z));
+  const need=[...new Set(keys.map(k=>k.split('.')[0]))].filter(id=>!BCACHE[id]);
+  if(need.length)Promise.all(need.map(id=>bLoad(id).catch(()=>null))).then(()=>{if(ui.bView==='marcas'&&ui.devoTab==='biblia')render()});
+  const chips=[['tudo','Tudo'],['notas','Anotações'],...BCOL.map(([k,c,n])=>[k,n,c])];
+  let h=`<div class="bbhead" style="justify-content:flex-start;gap:8px"><button class="ib" data-a="bView" data-v="ler" aria-label="Voltar">${ic('chevL',19)}</button><div class="bbsel" style="pointer-events:none">Minhas marcações</div></div>
+  <div class="chips" style="margin-top:4px">${chips.map(([k,l,c])=>`<button class="chip${f===k?' on':''}" data-a="bMf" data-v="${k}">${c?`<i class="bbdot" style="background:${c}"></i>`:''}${l}</button>`).join('')}</div>`;
+  let n=0;
+  keys.forEach(key=>{const [id,c]=key.split('.'),vs=(BCACHE[id]||[])[c-1]||[],hl=b.hl[key]||{},nts=b.notes[key]||[];
+    const items=[];
+    if(f!=='notas')Object.keys(hl).map(Number).sort((a,z)=>a-z).filter(v=>f==='tudo'||hl[v]===f).forEach(v=>items.push(`<button class="bmk" data-a="bOpen" data-b="${id}" data-c="${c}" data-v="${v}"><i style="background:${(BCOL.find(x=>x[0]===hl[v])||[])[1]}"></i><span><b>${v}</b> ${esc(vs[v-1]||'…')}</span></button>`));
+    if(f==='tudo'||f==='notas')nts.forEach(x=>items.push(`<button class="bmk bmn" data-a="bOpen" data-b="${id}" data-c="${c}" data-v="${x.v}"><span><b>${x.to&&x.to>x.v?x.v+'-'+x.to:x.v}</b> <em>${esc(x.text)}</em></span></button>`));
+    if(!items.length)return;n+=items.length;
+    h+=`<div class="dayhead">${esc(bRefTxt(id,+c))}</div><div class="card" style="margin-top:6px;padding:6px 14px">${items.join('')}</div>`});
+  if(!n)h+=`<div class="card empty">${f==='tudo'?'Quando você marcar ou anotar um versículo, ele aparece aqui.':'Nada com esse filtro ainda.'}</div>`;
+  return h;
+}
+
+/* ---------- escolher livro e capítulo ---------- */
+Object.assign(SH,{
+  bBooks:d=>{const b=bib(),p=bPos();
+    if(d&&d.b&&bBook(d.b)){const k=bBook(d.b);return `<h3>${esc(k[1])}</h3><div class="bbgrid">${Array.from({length:k[2]},(_,i)=>i+1).map(c=>`<button class="${b.read[k[0]+'.'+c]?'rd':''}${p.b===k[0]&&p.c===c?' on':''}" data-a="bOpen" data-b="${k[0]}" data-c="${c}">${c}</button>`).join('')}</div><div class="small muted" style="margin:12px 0">${ic('check',12)} capítulos que você já concluiu ficam marcados</div><button class="btn ghost full" data-a="sheet" data-s="bBooks">${ic('chevL',14)} Todos os livros</button>`}
+    const sec=(t,L)=>`<div class="dayhead">${t}</div><div class="bbbooks">${L.map(k=>{let r=0;for(let c=1;c<=k[2];c++)if(b.read[k[0]+'.'+c])r++;return `<button class="${p.b===k[0]?'on':''}" ${k[2]===1?`data-a="bOpen" data-c="1"`:`data-a="sheet" data-s="bBooks"`} data-b="${k[0]}"><span>${esc(k[1])}</span>${r?`<i style="width:${Math.round(r/k[2]*100)}%"></i>`:''}</button>`}).join('')}</div>`;
+    return `<h3>livros</h3>`+sec('Antigo Testamento',BB.slice(0,39))+sec('Novo Testamento',BB.slice(39))},
+  bNote:d=>{const b=bib(),p=bPos(),key=bKey(p);let n=d&&d.id?(b.notes[key]||[]).find(x=>x.id===d.id):null;
+    let ref;if(n)ref=bRefTxt(p.b,p.c,n.v,n.to);else{const s=[...ui.bSel].sort((a,z)=>a-z);ref=bRefTxt(p.b,p.c,s[0],s.at(-1));n=(b.notes[key]||[]).find(x=>x.v===s[0]&&(x.to||x.v)===s.at(-1))}
+    return `<h3>anotação</h3><div style="font-family:var(--script);font-size:24px;color:var(--rose-d);margin:-8px 0 10px">${esc(ref)}</div><form data-f="bNote"><input type="hidden" name="id" value="${n?n.id:''}"><textarea name="t" rows="6" placeholder="O que esse versículo fala com você?">${esc(n?n.text:'')}</textarea><button class="btn primary full" style="margin-top:12px">Salvar anotação</button></form>${n?`<button class="btn ghost full" style="margin-top:8px" data-a="bNoteDel" data-id="${n.id}">${ic('trash',14)} Apagar anotação</button>`:''}`}
+});
+
+/* ---------- ações ---------- */
+Object.assign(A,{
+  bVerse:d=>{const v=+d.v,s=ui.bSel=ui.bSel||[];const i=s.indexOf(v);if(i>=0)s.splice(i,1);else s.push(v);bSyncSel()},
+  bUnsel:()=>{ui.bSel=[];bSyncSel()},
+  bColor:d=>{const b=bib(),key=bKey(bPos()),hl=b.hl[key]=b.hl[key]||{},s=ui.bSel||[];
+    const off=!d.c||s.every(v=>hl[v]===d.c);s.forEach(v=>{if(off)delete hl[v];else hl[v]=d.c});if(!Object.keys(hl).length)delete b.hl[key];
+    ui.bSel=[];saveQuiet();bPaint();bBarSync()},
+  bNote:()=>{if(!(ui.bSel||[]).length)return;openSheet('bNote',{})},
+  bNoteEdit:d=>openSheet('bNote',{id:d.id}),
+  bNoteDel:d=>{const b=bib(),key=bKey(bPos()),s_=snap();b.notes[key]=(b.notes[key]||[]).filter(x=>x.id!==d.id);if(!b.notes[key].length)delete b.notes[key];closeSheet();ui.bSel=[];save();toast('Anotação apagada',s_)},
+  bCopy:async()=>{const t=`“${bSelText()}” ${bSelTxt()} (BLIVRE)`;try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('Não deu pra copiar aqui')}ui.bSel=[];bSyncSel()},
+  bUseDay:()=>{const s=[...ui.bSel].sort((a,z)=>a-z),p=bPos(),e=dEntry(today()),contig=s.at(-1)-s[0]+1===s.length;e.ref=contig?bRefTxt(p.b,p.c,s[0],s.at(-1)):bSelTxt();e.verse=bSelText();devoMarkHabit(today());ui.bSel=[];save();toast('Virou o versículo do dia ✓')},
+  bChap:d=>{const p=bPos(),k=bBook(p.b),i=BB.indexOf(k);let b_=p.b,c=p.c+(+d.d);
+    if(c<1){if(i===0)return;const pk=BB[i-1];b_=pk[0];c=pk[2]}else if(c>k[2]){if(i===BB.length-1)return;b_=BB[i+1][0];c=1}
+    bGoTo(b_,c)},
+  bOpen:d=>bGoTo(d.b,d.c||1,d.v),
+  bOpenRef:d=>{const r=bRefParse(d.r);if(r)bGoTo(r.b,r.c,r.v)},
+  bRetry:()=>bPaint(),
+  bFs:d=>{const b=bib();b.fs=Math.max(14,Math.min(28,(b.fs||18)+2*(+d.d)));const el=document.getElementById('bbText');if(el)el.style.fontSize=b.fs+'px';saveQuiet()},
+  bView:d=>{ui.bView=d.v;ui.bSel=[];render();window.scrollTo(0,0)},
+  bMf:d=>{ui.bMf=d.v;render()},
+  bTipOk:()=>{bib().tip=1;save(true)},
+  bRead:()=>{const b=bib(),p=bPos(),key=bKey(p),t=today(),e=dEntry(t),nm=bRefTxt(p.b,p.c);e.read=e.read||[];
+    if(b.read[key]===t){delete b.read[key];e.read=e.read.filter(x=>x!==nm);save();toast('Leitura desmarcada');return}
+    b.read[key]=t;if(!e.read.includes(nm))e.read.push(nm);devoMarkHabit(t);save();toast('Leitura registrada no devocional de hoje ✓')}
+});
+Object.assign(F,{
+  bGo:v=>{const r=bRefParse(v.r);if(!r){toast('Não encontrei essa referência');return}bGoTo(r.b,r.c,r.v)},
+  bNote:v=>{const b=bib(),p=bPos(),key=bKey(p),t_=(v.t||'').trim();const L=b.notes[key]=b.notes[key]||[];
+    let n=v.id?L.find(x=>x.id===v.id):null;
+    if(!n&&t_){const s=[...(ui.bSel||[])].sort((a,z)=>a-z);if(!s.length){closeSheet();return}n={id:uid(),v:s[0],to:s.at(-1)>s[0]?s.at(-1):0,text:'',at:today()};L.push(n);L.sort((a,z)=>a.v-z.v)}
+    if(n){if(t_)n.text=t_;else b.notes[key]=L.filter(x=>x!==n)}
+    if(!b.notes[key].length)delete b.notes[key];
+    closeSheet();ui.bSel=[];save();if(t_)toast('Anotação salva ✓')}
+});
+
+{const _dvB=S.devocional;S.devocional=()=>{const r=_dvB();if(ui.devoTab==='biblia'){const i=r.b.indexOf('<div class="seg"');if(i>0)r.b=r.b.slice(i)}return r}}
 </script>
 </body>
 </html>
