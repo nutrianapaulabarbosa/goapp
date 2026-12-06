@@ -4486,9 +4486,10 @@ Object.assign(F,{
 
 /* ---------- compartilhar versículo como imagem (story / post / só o quadro) ---------- */
 var BSH_TH={
-  rosa:{n:'Rosinha',bg:['#fbeeec','#f3d9d6'],box:'#ffffff',bx:'rgba(155,92,99,.10)',ref:'#8e3b4a',tx:'#4a3337',mu:'#b48a90',dot:'#c9848f'},
-  creme:{n:'Creme',bg:['#fbf6ee','#efe4d3'],box:'#fffdf9',bx:'rgba(120,96,60,.10)',ref:'#8a6a3c',tx:'#3f3a33',mu:'#a8977c',dot:'#c3a46f'},
-  rose:{n:'Rosé',bg:['#e9c9c6','#d8a9a8'],box:'#fbf3f1',bx:'rgba(110,50,60,.14)',ref:'#7c2f3f',tx:'#3f2a2e',mu:'#a06b72',dot:'#b56e7a'}
+  rosa:{n:'Rosinha',bg:['#fbeeec','#f3d9d6'],box:'#f9e5e3',bx:'rgba(155,92,99,.10)',ref:'#8e3b4a',tx:'#4a3337',mu:'#b48a90',dot:'#c9848f'},
+  creme:{n:'Creme',bg:['#fbf6ee','#efe4d3'],box:'#f7efe2',bx:'rgba(120,96,60,.10)',ref:'#8a6a3c',tx:'#3f3a33',mu:'#a8977c',dot:'#c3a46f'},
+  branco:{n:'Branco',bg:['#ffffff','#f4f4f4'],box:'#ffffff',bx:'rgba(0,0,0,.08)',ref:'#8e3b4a',tx:'#3a2a2e',mu:'#b48a90',dot:'#c9848f'},
+  rose:{n:'Rosé',bg:['#e9c9c6','#d8a9a8'],box:'#e8c6c4',bx:'rgba(110,50,60,.14)',ref:'#7c2f3f',tx:'#3f2a2e',mu:'#a06b72',dot:'#b56e7a'}
 };
 var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1080,h:0}};
 function bShWrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
@@ -4497,19 +4498,19 @@ function bShDraw(o){
   const th=BSH_TH[o.th]||BSH_TH.rosa,F=BSH_FMT[o.fmt]||BSH_FMT.story,W=F.w;
   const m=document.createElement('canvas').getContext('2d');
   const len=o.text.length,fs=len>420?40:len>260?46:len>140?52:58,lh=Math.round(fs*1.5);
-  const boxW=W-(o.fmt==='quadro'?60:150),pad=70,inner=boxW-pad*2-34;
+  const boxW=W-(o.fmt==='quadro'?0:150),pad=70,inner=boxW-pad*2-34;
   m.font=`600 ${fs}px Poppins`;const refTxt=o.ref+':';const refW=m.measureText(refTxt+' ').width;
   m.font=`italic 300 ${fs}px Poppins`;
   // primeira linha divide espaço com a referência
   const full='“'+o.text+'”';let lines=[];{const words=full.split(/\s+/);let l='',first=true;for(const w of words){const t=l?l+' '+w:w;const lim=first?inner-refW:inner;if(m.measureText(t).width>lim&&l){lines.push(l);l=w;first=false}else l=t}if(l)lines.push(l)}
   const textH=lines.length*lh,srcH=46,boxH=pad*2+textH+srcH;
-  const H=F.h||boxH+60;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const H=F.h||boxH+(o.fmt==='quadro'?0:60);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   if(o.fmt!=='quadro'){const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
     // textura leve
     x.globalAlpha=.05;for(let i=0;i<2600;i++){x.fillStyle=Math.random()<.5?'#fff':'#000';x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.globalAlpha=1}
-  const bx=(W-boxW)/2,by=o.fmt==='quadro'?30:Math.round((H-boxH)/2+(o.title?50:0));
+  const bx=(W-boxW)/2,by=o.fmt==='quadro'?0:Math.round((H-boxH)/2+(o.title?50:0));
   if(o.fmt!=='quadro'&&o.title){x.fillStyle=th.tx;x.textAlign='center';x.font=`400 ${o.fmt==='story'?96:80}px Gazpacho, 'Playfair Display', serif`;const tl=bShWrap(x,o.title,boxW);tl.forEach((t,i)=>x.fillText(t,W/2,by-60-(tl.length-1-i)*(o.fmt==='story'?104:88)));x.textAlign='left'}
-  x.save();x.shadowColor=th.bx;x.shadowBlur=60;x.shadowOffsetY=18;x.fillStyle=th.box;bShRR(x,bx,by,boxW,boxH,44);x.fill();x.restore();
+  x.fillStyle=th.box;bShRR(x,bx,by,boxW,boxH,o.fmt==='quadro'?16:44);x.fill();if(o.th==='branco'){x.strokeStyle='rgba(0,0,0,.08)';x.lineWidth=2;x.stroke()}
   x.textBaseline='alphabetic';const tx0=bx+pad+34;let y=by+pad+fs;
   x.fillStyle=th.dot;x.beginPath();x.arc(bx+pad+8,y-fs*.33,8,0,Math.PI*2);x.fill();
   x.fillStyle=th.ref;x.font=`600 ${fs}px Poppins`;x.fillText(refTxt,tx0,y);
@@ -4518,15 +4519,14 @@ function bShDraw(o){
   x.fillStyle=th.mu;x.font=`400 28px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+10);
   return c;
 }
-function bShCanvas(){const s=ui.bSh;return bShDraw(s)}
+function bShCanvas(){const s=ui.bSh;return bShDraw(Object.assign({},s,{fmt:'quadro',title:''}))}
 Object.assign(SH,{
   bShare:()=>{const s=ui.bSh;let src='';try{src=bShCanvas().toDataURL('image/png')}catch(e){}
     const chip=(a,k,l,on,sw)=>`<button class="chip${on?' on':''}" data-a="${a}" data-v="${k}">${sw?`<i class="bbdot" style="background:${sw}"></i>`:''}${l}</button>`;
     return `<h3>compartilhar</h3>
-    <div class="bshpv ${s.fmt==='quadro'?'q':''}"><img src="${src}" alt="Prévia da imagem"></div>
+    <div class="bshpv q"><img src="${src}" alt="Prévia da imagem"></div>
     <div class="small muted" style="margin:12px 0 6px">Cor</div><div class="chips">${Object.entries(BSH_TH).map(([k,t])=>chip('bShTh',k,t.n,s.th===k,t.bg[1])).join('')}</div>
-    <div class="small muted" style="margin:12px 0 6px">Formato</div><div class="chips">${Object.entries(BSH_FMT).map(([k,f])=>chip('bShFmt',k,f.n,s.fmt===k)).join('')}</div>
-    ${s.fmt!=='quadro'?`<input class="bshtt" placeholder="Título (opcional), ex.: CONFIA" value="${esc(s.title||'')}" data-bsh="title" maxlength="40">`:`<div class="small muted" style="margin-top:10px">Fundo transparente: copie e cole por cima da sua foto no story, como figurinha.</div>`}
+    <div class="small muted" style="margin-top:10px">Fundo transparente: cole por cima da sua foto no story, como figurinha.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="btn primary" data-a="bShGo">${ic('send',15)} Compartilhar</button><button class="btn soft" data-a="bShCopy">${ic('copy',15)} Copiar imagem</button></div>
     <button class="btn ghost full" style="margin-top:8px" data-a="bShSave">${ic('download',15)} Salvar no celular</button>`}
 });
