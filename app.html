@@ -200,6 +200,8 @@ nav.bar button.on svg{color:var(--rose-d)}
 nav.bar .fab{width:56px;height:56px;border-radius:50%;background:var(--rose);color:#fff;margin:-30px auto 0;box-shadow:0 6px 18px color-mix(in srgb,var(--rose) 60%,transparent);justify-content:center}
 .ov{position:fixed;inset:0;background:rgba(43,32,35,.38);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .ov.show{display:flex}
+.ov.kb{bottom:auto}.ov.kb .sheet{border-radius:22px 22px 0 0;padding-bottom:12px}.ov.kb .sheet .grab{display:none}.ov.kb .sheet>h3{margin-top:2px}
+
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .22s ease;position:relative;overscroll-behavior:contain}
 .sheet .xclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;color:var(--muted);z-index:2}
 .sheet .grab{width:44px;height:5px;margin:2px auto 16px;cursor:grab}
@@ -4464,6 +4466,17 @@ Object.assign(F,{
 });
 
 {const _dvB=S.devocional;S.devocional=()=>{const r=_dvB();if(ui.devoTab==='biblia'){const i=r.b.indexOf('<div class="seg"');if(i>0)r.b=r.b.slice(i)}return r}}
+
+/* teclado do iPhone: a gaveta (sheet) sobe junto com o teclado em vez de ficar escondida atrás dele */
+(function(){const vv=window.visualViewport;if(!vv)return;
+  function fit(){const ov=document.getElementById('ov'),sh=document.getElementById('sheet');if(!ov||!sh)return;
+    const kb=window.innerHeight-vv.height>120;
+    if(kb&&ov.classList.contains('show')){ov.classList.add('kb');ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';sh.style.maxHeight=(vv.height-8)+'px'}
+    else{ov.classList.remove('kb');ov.style.top='';ov.style.height='';sh.style.maxHeight=''}}
+  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);
+  document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName))setTimeout(()=>{fit();try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},320)});
+  document.addEventListener('focusout',()=>setTimeout(fit,120));
+})();
 </script>
 </body>
 </html>
