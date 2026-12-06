@@ -200,6 +200,9 @@ nav.bar button.on svg{color:var(--rose-d)}
 nav.bar .fab{width:56px;height:56px;border-radius:50%;background:var(--rose);color:#fff;margin:-30px auto 0;box-shadow:0 6px 18px color-mix(in srgb,var(--rose) 60%,transparent);justify-content:center}
 .ov{position:fixed;inset:0;background:rgba(43,32,35,.38);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .ov.show{display:flex}
+.bnhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 0 10px}.bnhd span{font-family:'Kalam',var(--script);font-size:17px;color:#a3824a}.bnsv{display:none}
+.ov.tiny .sheet>h3,.ov.tiny .bnbig,.ov.tiny .xclose{display:none}.ov.tiny .bnsv{display:inline-flex}.ov.tiny .bnhd{margin:0 0 6px}.ov.tiny .sheet{padding-top:8px}
+.ov.tiny #bNoteF textarea{height:calc(var(--vvh,200px) - 64px);min-height:44px;resize:none}
 .ov.kb{bottom:auto}.ov.kb .sheet{border-radius:22px 22px 0 0;padding-bottom:12px}.ov.kb .sheet .grab{display:none}.ov.kb .sheet>h3{margin-top:2px}
 
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .22s ease;position:relative;overscroll-behavior:contain}
@@ -4425,7 +4428,7 @@ Object.assign(SH,{
     return `<h3>livros</h3>`+sec('Antigo Testamento',BB.slice(0,39))+sec('Novo Testamento',BB.slice(39))},
   bNote:d=>{const b=bib(),p=bPos(),key=bKey(p);let n=d&&d.id?(b.notes[key]||[]).find(x=>x.id===d.id):null;
     let ref;if(n)ref=bRefTxt(p.b,p.c,n.v,n.to);else{const s=[...ui.bSel].sort((a,z)=>a-z);ref=bRefTxt(p.b,p.c,s[0],s.at(-1));n=(b.notes[key]||[]).find(x=>x.v===s[0]&&(x.to||x.v)===s.at(-1))}
-    return `<h3>anotação</h3><div style="font-family:'Kalam',var(--script);font-size:17px;color:#a3824a;margin:-6px 0 10px">${esc(ref)}</div><form data-f="bNote"><input type="hidden" name="id" value="${n?n.id:''}"><textarea name="t" rows="6" placeholder="O que esse versículo fala com você?">${esc(n?n.text:'')}</textarea><button class="btn primary full" style="margin-top:12px">Salvar anotação</button></form>${n?`<button class="btn ghost full" style="margin-top:8px" data-a="bNoteDel" data-id="${n.id}">${ic('trash',14)} Apagar anotação</button>`:''}`}
+    return `<h3>anotação</h3><div class="bnhd"><span>${esc(ref)}</span><button class="btn sm primary bnsv" form="bNoteF">Salvar</button></div><form data-f="bNote" id="bNoteF"><input type="hidden" name="id" value="${n?n.id:''}"><textarea name="t" rows="6" placeholder="O que esse versículo fala com você?">${esc(n?n.text:'')}</textarea><button class="btn primary full bnbig" style="margin-top:12px">Salvar anotação</button></form>${n?`<button class="btn ghost full" style="margin-top:8px" data-a="bNoteDel" data-id="${n.id}">${ic('trash',14)} Apagar anotação</button>`:''}`}
 });
 
 /* ---------- ações ---------- */
@@ -4471,7 +4474,7 @@ Object.assign(F,{
 (function(){const vv=window.visualViewport;if(!vv)return;
   function fit(){const ov=document.getElementById('ov'),sh=document.getElementById('sheet');if(!ov||!sh)return;
     const kb=window.innerHeight-vv.height>120;
-    if(kb&&ov.classList.contains('show')){ov.classList.add('kb');ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';sh.style.maxHeight=(vv.height-8)+'px'}
+    ov.classList.toggle('tiny',kb&&vv.height<330);ov.style.setProperty('--vvh',vv.height+'px');if(kb&&ov.classList.contains('show')){ov.classList.add('kb');ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';sh.style.maxHeight=(vv.height-8)+'px'}
     else{ov.classList.remove('kb');ov.style.top='';ov.style.height='';sh.style.maxHeight=''}}
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);
   document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName))setTimeout(()=>{fit();try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},320)});
