@@ -1211,6 +1211,7 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .bnt{font-family:var(--script);font-size:1.2em;line-height:1.35;white-space:pre-wrap}
 .bbfoot{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 #bbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:calc(100% - 24px);max-width:460px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 34px rgba(58,42,46,.16);padding:12px 14px 10px;z-index:30;opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s}
+@media (orientation:landscape) and (max-height:540px){body.bbwide .wrap{max-width:none;padding-left:calc(26px + env(safe-area-inset-left));padding-right:calc(26px + env(safe-area-inset-right))}}
 body.bbon .fab{opacity:0;pointer-events:none}
 #bbar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 @media (min-width:900px){#bbar{left:calc(50% + 118px);bottom:24px}}
@@ -4390,7 +4391,7 @@ function bBarSync(){
 }
 function bSyncSel(){document.querySelectorAll('#bbText .bv').forEach(e=>e.classList.toggle('sel',(ui.bSel||[]).includes(+e.dataset.v)));bBarSync()}
 function bSelText(){const p=bPos(),vs=(BCACHE[p.b]||[])[p.c-1]||[];return [...ui.bSel].sort((a,b)=>a-b).map(v=>vs[v-1]||'').join(' ').trim()}
-{const _rB=render;render=function(){const r=_rB.apply(this,arguments);try{bBarSync();if(document.getElementById('bbText')){const el=document.getElementById('bbText');el.classList.toggle('bbmg',!!el.querySelector('.bmg'));bLayoutNotes()}}catch(e){}return r}}
+{const _rB=render;render=function(){const r=_rB.apply(this,arguments);try{document.body.classList.toggle('bbwide',ui.screen==='devocional'&&ui.devoTab==='biblia');bBarSync();if(document.getElementById('bbText')){const el=document.getElementById('bbText');el.classList.toggle('bbmg',!!el.querySelector('.bmg'));bLayoutNotes()}}catch(e){}return r}}
 window.addEventListener('resize',()=>{try{bLayoutNotes()}catch(e){}});try{document.fonts.ready.then(()=>{try{bLayoutNotes()}catch(e){}})}catch(e){}
 
 /* ---------- marcações ---------- */
