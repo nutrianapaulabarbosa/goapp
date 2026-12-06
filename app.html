@@ -15,7 +15,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <style>
-@font-face{font-family:'Gazpacho';src:url('fonts/Gazpacho-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Kalam';src:url('fonts/Kalam-Regular.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Gazpacho';src:url('fonts/Gazpacho-Regular.otf') format('opentype');font-weight:400;font-display:swap}
 :root{--serif:'Gazpacho','Playfair Display',Georgia,serif;--script:'Dancing Script',cursive;
   --bg:#faf5f3;--card:#fff;--ink:#2b2023;--plum:#3a2a2e;--plum2:#4a3639;
   --rose:#d89aa8;--rose-d:#bf7486;--rose-l:#f7e5e9;
@@ -1204,7 +1204,7 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 @media (min-width:600px){.bbtext.bbmg .bbbody{margin-left:230px}}
 .bmg{position:absolute;left:14px;width:calc(36% - 18px);border:0;background:none;padding:0;text-align:right;color:#a3824a;display:block}
 @media (min-width:600px){.bmg{width:200px;left:18px}}
-.bmt{display:block;font-family:var(--script);font-size:max(15px,.86em);line-height:1.25;white-space:pre-wrap;padding-right:26px}
+.bmt{display:block;font-family:'Kalam',var(--script);font-size:max(12px,.8em);line-height:1.3;white-space:pre-wrap;padding-right:26px}
 .bma{position:absolute;right:-6px;top:4px;width:28px;height:14px;color:#a3824a}
 .bnmk{border:0;background:var(--rose-l);color:var(--rose-d);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;vertical-align:2px;margin-left:2px}
 .bnote{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;margin:2px 0 12px;padding:2px 0 2px 12px;border-left:2px solid var(--rose);color:var(--rose-d)}
@@ -1232,7 +1232,7 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .bmk{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink)}
 .bmk:last-child{border-bottom:0}.bmk i{width:4px;border-radius:3px;flex:none}.bmk b{color:var(--rose-d);font-weight:500;font-size:12px}
 .bmk span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.bmn em{font-family:var(--script);font-style:normal;font-size:19px;color:var(--rose-d)}
+.bmn em{font-family:'Kalam',var(--script);font-style:normal;font-size:14px;color:var(--rose-d)}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -4324,7 +4324,7 @@ function bRefParse(s){
 /* ---------- tela ---------- */
 function bibleTab(){
   if(ui.bView==='marcas')return bMarksView();
-  const b=bib(),p=bPos(),k=bBook(p.b),fs=b.fs||18,i=BB.indexOf(k);
+  const b=bib();if(!b.fsV2){if(b.fs)b.fs=Math.max(14,b.fs-2);b.fsV2=1}const p=bPos(),k=bBook(p.b),fs=b.fs||16,i=BB.indexOf(k);
   const hasPrev=p.c>1||i>0,hasNext=p.c<k[2]||i<BB.length-1;
   const nMarks=Object.values(b.hl).reduce((s,o)=>s+Object.keys(o).length,0)+Object.values(b.notes).reduce((s,a)=>s+a.length,0);
   const rd=b.read[bKey(p)];
@@ -4412,7 +4412,7 @@ Object.assign(SH,{
     return `<h3>livros</h3>`+sec('Antigo Testamento',BB.slice(0,39))+sec('Novo Testamento',BB.slice(39))},
   bNote:d=>{const b=bib(),p=bPos(),key=bKey(p);let n=d&&d.id?(b.notes[key]||[]).find(x=>x.id===d.id):null;
     let ref;if(n)ref=bRefTxt(p.b,p.c,n.v,n.to);else{const s=[...ui.bSel].sort((a,z)=>a-z);ref=bRefTxt(p.b,p.c,s[0],s.at(-1));n=(b.notes[key]||[]).find(x=>x.v===s[0]&&(x.to||x.v)===s.at(-1))}
-    return `<h3>anotação</h3><div style="font-family:var(--script);font-size:24px;color:var(--rose-d);margin:-8px 0 10px">${esc(ref)}</div><form data-f="bNote"><input type="hidden" name="id" value="${n?n.id:''}"><textarea name="t" rows="6" placeholder="O que esse versículo fala com você?">${esc(n?n.text:'')}</textarea><button class="btn primary full" style="margin-top:12px">Salvar anotação</button></form>${n?`<button class="btn ghost full" style="margin-top:8px" data-a="bNoteDel" data-id="${n.id}">${ic('trash',14)} Apagar anotação</button>`:''}`}
+    return `<h3>anotação</h3><div style="font-family:'Kalam',var(--script);font-size:17px;color:#a3824a;margin:-6px 0 10px">${esc(ref)}</div><form data-f="bNote"><input type="hidden" name="id" value="${n?n.id:''}"><textarea name="t" rows="6" placeholder="O que esse versículo fala com você?">${esc(n?n.text:'')}</textarea><button class="btn primary full" style="margin-top:12px">Salvar anotação</button></form>${n?`<button class="btn ghost full" style="margin-top:8px" data-a="bNoteDel" data-id="${n.id}">${ic('trash',14)} Apagar anotação</button>`:''}`}
 });
 
 /* ---------- ações ---------- */
@@ -4433,7 +4433,7 @@ Object.assign(A,{
   bOpen:d=>bGoTo(d.b,d.c||1,d.v),
   bOpenRef:d=>{const r=bRefParse(d.r);if(r)bGoTo(r.b,r.c,r.v)},
   bRetry:()=>bPaint(),
-  bFs:d=>{const b=bib();b.fs=Math.max(14,Math.min(28,(b.fs||18)+2*(+d.d)));const el=document.getElementById('bbText');if(el)el.style.fontSize=b.fs+'px';bLayoutNotes();saveQuiet()},
+  bFs:d=>{const b=bib();b.fs=Math.max(13,Math.min(26,(b.fs||16)+(+d.d)));const el=document.getElementById('bbText');if(el)el.style.fontSize=b.fs+'px';bLayoutNotes();saveQuiet()},
   bNotesTog:()=>{const b=bib();b.notesOff=!b.notesOff;saveQuiet();bPaint()},
   bView:d=>{ui.bView=d.v;ui.bSel=[];render();window.scrollTo(0,0)},
   bMf:d=>{ui.bMf=d.v;render()},
