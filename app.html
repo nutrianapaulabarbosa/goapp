@@ -1200,10 +1200,9 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .bbttl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bbttl span{margin-right:auto}
 .bbtog{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font:500 11px Poppins,sans-serif;color:var(--muted);display:inline-flex;align-items:center;gap:4px;align-self:center}
 .bbtog.on{color:var(--rose-d);border-color:var(--rose-l);background:var(--rose-l)}
-.bbtext.bbmg .bbbody{margin-left:36%}
-@media (min-width:600px){.bbtext.bbmg .bbbody{margin-left:230px}}
+.bbtext.bbmg .bbbody{margin-left:min(36%,230px)}
 .bmg{position:absolute;left:14px;width:calc(36% - 18px);border:0;background:none;padding:0;text-align:right;color:#a3824a;display:block}
-@media (min-width:600px){.bmg{width:200px;left:18px}}
+@media (min-width:600px){.bmg{width:calc(min(36%,230px) - 30px);left:18px}}
 .bmt{display:block;font-family:'Kalam',var(--script);font-size:max(12px,.8em);line-height:1.3;white-space:pre-wrap;padding-right:26px}
 .bma{position:absolute;right:-6px;top:4px;width:28px;height:14px;color:#a3824a}
 .bnmk{border:0;background:var(--rose-l);color:var(--rose-d);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;vertical-align:2px;margin-left:2px}
@@ -1212,8 +1211,19 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .bnt{font-family:var(--script);font-size:1.2em;line-height:1.35;white-space:pre-wrap}
 .bbfoot{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 #bbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:calc(100% - 24px);max-width:460px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 34px rgba(58,42,46,.16);padding:12px 14px 10px;z-index:30;opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s}
+body.bbon .fab{opacity:0;pointer-events:none}
 #bbar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 @media (min-width:900px){#bbar{left:calc(50% + 118px);bottom:24px}}
+@media (max-height:540px),(min-width:900px){
+#bbar{display:flex;align-items:center;gap:14px;max-width:780px;width:calc(100% - 32px);padding:8px 10px 8px 16px;border-radius:18px;bottom:calc(64px + env(safe-area-inset-bottom))}
+#bbar .bbr1{order:0;flex:none}#bbar .bbr1 b{font-size:17px;white-space:nowrap}#bbar .bbr1 .ib{display:none}
+#bbar .bbcols{margin:0;gap:7px;flex:none}#bbar .bbc{width:26px;height:26px}
+#bbar .bbacts{border:0;padding:0;margin-left:auto;display:flex;gap:4px}
+#bbar .bbacts button{flex-direction:row;gap:5px;font-size:12px;padding:6px 8px;border-radius:12px;white-space:nowrap}
+#bbar .bbacts button:hover{background:var(--rose-l)}
+#bbar .bbx2{display:grid!important;order:9}
+}
+#bbar .bbx2{display:none}
 .bbr1{display:flex;align-items:center;justify-content:space-between;gap:8px}.bbr1 b{font-family:var(--script);font-size:21px;color:var(--rose-d);font-weight:600}
 .bbcols{display:flex;gap:10px;margin:8px 0 10px;align-items:center}
 .bbc{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
@@ -4370,13 +4380,13 @@ function bGoTo(id,c,v){const b=bib();b.last={b:id,c:+c};ui.bSel=[];ui.bView='ler
 function bBarSync(){
   let bar=document.getElementById('bbar');
   const live=ui.screen==='devocional'&&ui.devoTab==='biblia'&&ui.bView!=='marcas'&&(ui.bSel||[]).length;
-  if(!live){if(ui.screen!=='devocional'||ui.devoTab!=='biblia')ui.bSel=[];if(bar)bar.classList.remove('show');return}
+  if(!live){if(ui.screen!=='devocional'||ui.devoTab!=='biblia')ui.bSel=[];if(bar)bar.classList.remove('show');document.body.classList.remove('bbon');return}
   if(!bar){bar=document.createElement('div');bar.id='bbar';document.body.appendChild(bar)}
   const p=bPos(),hl=bib().hl[bKey(p)]||{},s=ui.bSel,same=s.every(v=>hl[v]&&hl[v]===hl[s[0]])?hl[s[0]]:null,any=s.some(v=>hl[v]);
   bar.innerHTML=`<div class="bbr1"><b>${esc(bSelTxt())}</b><button class="ib sm" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button></div>
   <div class="bbcols">${BCOL.map(([k,c,n])=>`<button class="bbc${same===k?' on':''}" style="background:${c}" data-a="bColor" data-c="${k}" aria-label="${n}"></button>`).join('')}${any?`<button class="bbc bbx" data-a="bColor" data-c="" aria-label="Tirar cor">${ic('x',14)}</button>`:''}</div>
-  <div class="bbacts"><button data-a="bNote">${ic('edit',17)}<span>Anotar</span></button><button data-a="bCopy">${ic('copy',17)}<span>Copiar</span></button><button data-a="bUseDay">${ic('devo',17)}<span>Versículo do dia</span></button></div>`;
-  bar.classList.add('show');
+  <div class="bbacts"><button data-a="bNote">${ic('edit',17)}<span>Anotar</span></button><button data-a="bCopy">${ic('copy',17)}<span>Copiar</span></button><button data-a="bUseDay">${ic('devo',17)}<span>Versículo do dia</span></button></div><button class="ib sm bbx2" data-a="bUnsel" aria-label="Fechar">${ic('x',16)}</button>`;
+  bar.classList.add('show');document.body.classList.add('bbon');
 }
 function bSyncSel(){document.querySelectorAll('#bbText .bv').forEach(e=>e.classList.toggle('sel',(ui.bSel||[]).includes(+e.dataset.v)));bBarSync()}
 function bSelText(){const p=bPos(),vs=(BCACHE[p.b]||[])[p.c-1]||[];return [...ui.bSel].sort((a,b)=>a-b).map(v=>vs[v-1]||'').join(' ').trim()}
