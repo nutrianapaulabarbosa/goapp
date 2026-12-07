@@ -9,7 +9,7 @@
 <title>GO!</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" id="appleIcon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -4491,19 +4491,20 @@ var BSH_TH={
   branco:{n:'Branco',bg:['#ffffff','#f4f4f4'],box:'#ffffff',bx:'rgba(0,0,0,.08)',ref:'#8e3b4a',tx:'#3a2a2e',mu:'#b48a90',dot:'#c9848f'},
   rose:{n:'Rosé',bg:['#e9c9c6','#d8a9a8'],box:'#e8c6c4',bx:'rgba(110,50,60,.14)',ref:'#7c2f3f',tx:'#3f2a2e',mu:'#a06b72',dot:'#b56e7a'}
 };
-var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1080,h:0}};
+var BSH_FONT={classica:{n:'Clássica',ref:'600 {s}px "Playfair Display", Georgia, serif',tx:'italic 400 {s}px "Playfair Display", Georgia, serif',k:1.05},moderna:{n:'Moderna',ref:'600 {s}px Poppins',tx:'italic 300 {s}px Poppins',k:1},mao:{n:'Manuscrita',ref:'400 {s}px Kalam',tx:'400 {s}px Kalam',k:1.08}};
+var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1700,h:0}};
 function bShWrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
 function bShRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function bShDraw(o){
-  const th=BSH_TH[o.th]||BSH_TH.rosa,F=BSH_FMT[o.fmt]||BSH_FMT.story,W=F.w;
+  const th=BSH_TH[o.th]||BSH_TH.rosa,F=BSH_FMT[o.fmt]||BSH_FMT.story,W=F.w,FN=BSH_FONT[o.font]||BSH_FONT.classica,fR=z=>FN.ref.replace('{s}',z),fT=z=>FN.tx.replace('{s}',z);
   const m=document.createElement('canvas').getContext('2d');
-  const len=o.text.length,fs=len>420?40:len>260?46:len>140?52:58,lh=Math.round(fs*1.5);
-  const boxW=W-(o.fmt==='quadro'?0:150),pad=70,inner=boxW-pad*2-34;
-  m.font=`600 ${fs}px Poppins`;const refTxt=o.ref+':';const refW=m.measureText(refTxt+' ').width;
-  m.font=`italic 300 ${fs}px Poppins`;
+  const len=o.text.length,fs=Math.round((len>420?44:len>260?50:len>140?56:62)*FN.k),lh=Math.round(fs*1.42);
+  const boxW=W-(o.fmt==='quadro'?0:150),pad=o.fmt==='quadro'?56:70,inner=boxW-pad*2-34;
+  m.font=fR(fs);const refTxt=o.ref+':';const refW=m.measureText(refTxt+' ').width;
+  m.font=fT(fs);
   // primeira linha divide espaço com a referência
   const full='“'+o.text+'”';let lines=[];{const words=full.split(/\s+/);let l='',first=true;for(const w of words){const t=l?l+' '+w:w;const lim=first?inner-refW:inner;if(m.measureText(t).width>lim&&l){lines.push(l);l=w;first=false}else l=t}if(l)lines.push(l)}
-  const textH=lines.length*lh,srcH=46,boxH=pad*2+textH+srcH;
+  const textH=lines.length*lh,srcH=40,boxH=pad*2+textH+srcH;
   const H=F.h||boxH+(o.fmt==='quadro'?0:60);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   if(o.fmt!=='quadro'){const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
     // textura leve
@@ -4513,10 +4514,10 @@ function bShDraw(o){
   x.fillStyle=th.box;bShRR(x,bx,by,boxW,boxH,o.fmt==='quadro'?16:44);x.fill();if(o.th==='branco'){x.strokeStyle='rgba(0,0,0,.08)';x.lineWidth=2;x.stroke()}
   x.textBaseline='alphabetic';const tx0=bx+pad+34;let y=by+pad+fs;
   x.fillStyle=th.dot;x.beginPath();x.arc(bx+pad+8,y-fs*.33,8,0,Math.PI*2);x.fill();
-  x.fillStyle=th.ref;x.font=`600 ${fs}px Poppins`;x.fillText(refTxt,tx0,y);
-  x.fillStyle=th.tx;x.font=`italic 300 ${fs}px Poppins`;
+  x.fillStyle=th.ref;x.font=fR(fs);x.fillText(refTxt,tx0,y);
+  x.fillStyle=th.tx;x.font=fT(fs);
   lines.forEach((l,i)=>{x.fillText(l,i===0?tx0+refW:tx0,y);y+=lh});
-  x.fillStyle=th.mu;x.font=`400 28px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+10);
+  x.fillStyle=th.mu;x.font=`400 26px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+4);
   return c;
 }
 function bShCanvas(){const s=ui.bSh;return bShDraw(Object.assign({},s,{fmt:'quadro',title:''}))}
@@ -4526,6 +4527,7 @@ Object.assign(SH,{
     return `<h3>compartilhar</h3>
     <div class="bshpv q"><img src="${src}" alt="Prévia da imagem"></div>
     <div class="small muted" style="margin:12px 0 6px">Cor</div><div class="chips">${Object.entries(BSH_TH).map(([k,t])=>chip('bShTh',k,t.n,s.th===k,t.bg[1])).join('')}</div>
+    <div class="small muted" style="margin:12px 0 6px">Letra</div><div class="chips">${Object.entries(BSH_FONT).map(([k,f])=>chip('bShFont',k,f.n,(s.font||'classica')===k)).join('')}</div>
     <div class="small muted" style="margin-top:10px">Fundo transparente: cole por cima da sua foto no story, como figurinha.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="btn primary" data-a="bShGo">${ic('send',15)} Compartilhar</button><button class="btn soft" data-a="bShCopy">${ic('copy',15)} Copiar imagem</button></div>
     <button class="btn ghost full" style="margin-top:8px" data-a="bShSave">${ic('download',15)} Salvar no celular</button>`}
@@ -4535,11 +4537,12 @@ function bShName(){return 'versiculo-'+norm(ui.bSh.ref).replace(/[^a-z0-9]+/g,'-
 function bShDownload(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=bShName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 Object.assign(A,{
   bShare:async()=>{const s=[...(ui.bSel||[])].sort((a,z)=>a-z);if(!s.length)return;const p=bPos(),contig=s.at(-1)-s[0]+1===s.length;
-    const prev=ui.bSh||{};ui.bSh={ref:contig?bRefTxt(p.b,p.c,s[0],s.at(-1)):bSelTxt(),text:bSelText(),th:prev.th||'rosa',fmt:prev.fmt||'story',title:''};
-    try{await Promise.all([document.fonts.load('600 40px Poppins'),document.fonts.load('italic 300 40px Poppins'),document.fonts.load('400 80px Gazpacho')])}catch(e){}
+    const prev=ui.bSh||{};ui.bSh={ref:contig?bRefTxt(p.b,p.c,s[0],s.at(-1)):bSelTxt(),text:bSelText(),th:prev.th||'rosa',fmt:'quadro',font:prev.font||bib().shFont||'classica',title:''};
+    try{await Promise.all([document.fonts.load('600 40px Poppins'),document.fonts.load('italic 300 40px Poppins'),document.fonts.load('400 80px Gazpacho'),document.fonts.load('italic 400 40px "Playfair Display"'),document.fonts.load('600 40px "Playfair Display"'),document.fonts.load('400 40px Kalam')])}catch(e){}
     openSheet('bShare')},
   bShTh:d=>{ui.bSh.th=d.v;openSheet('bShare')},
   bShFmt:d=>{ui.bSh.fmt=d.v;openSheet('bShare')},
+  bShFont:d=>{ui.bSh.font=d.v;bib().shFont=d.v;saveQuiet();openSheet('bShare')},
   bShGo:async()=>{const b=await bShBlob();const f=new File([b],bShName(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{bShDownload(b);toast('Imagem salva')}},
   bShCopy:async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':bShBlob()})]);toast('Imagem copiada ✓ é só colar no story')}catch(e){toast('Não deu pra copiar aqui, use Salvar')}},
