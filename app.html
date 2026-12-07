@@ -4508,19 +4508,19 @@ var BSH_TH={
   rose:{n:'Rosé',bg:['#e9c9c6','#d8a9a8'],box:'#e8c6c4',bx:'rgba(110,50,60,.14)',ref:'#7c2f3f',tx:'#3f2a2e',mu:'#a06b72',dot:'#b56e7a'}
 };
 var BSH_FONT={classica:{n:'Clássica',ref:'600 {s}px "Playfair Display", Georgia, serif',tx:'italic 400 {s}px "Playfair Display", Georgia, serif',k:1.05},moderna:{n:'Moderna',ref:'600 {s}px Poppins',tx:'italic 300 {s}px Poppins',k:1},mao:{n:'Manuscrita',ref:'400 {s}px Kalam',tx:'400 {s}px Kalam',k:1.08}};
-var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1700,h:0}};
+var BSH_FMT={story:{n:'Story',w:1080,h:1920},post:{n:'Post',w:1080,h:1350},quadro:{n:'Só o quadro',w:1200,h:0}};
 function bShWrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
 function bShRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function bShDraw(o){
   const th=BSH_TH[o.th]||BSH_TH.rosa,F=BSH_FMT[o.fmt]||BSH_FMT.story,W=F.w,FN=BSH_FONT[o.font]||BSH_FONT.classica,fR=z=>FN.ref.replace('{s}',z),fT=z=>FN.tx.replace('{s}',z);
   const m=document.createElement('canvas').getContext('2d');
-  const len=o.text.length,fs=Math.round((len>420?44:len>260?50:len>140?56:62)*FN.k),lh=Math.round(fs*1.42);
+  const len=o.text.length,fs=Math.round((len>420?50:len>260?56:len>140?62:68)*FN.k),lh=Math.round(fs*1.42);
   const boxW=W-(o.fmt==='quadro'?0:150),pad=o.fmt==='quadro'?56:70,inner=boxW-pad*2-34;
   m.font=fR(fs);const refTxt=o.ref+':';const refW=m.measureText(refTxt+' ').width;
   m.font=fT(fs);
   // primeira linha divide espaço com a referência
   const full='“'+o.text+'”';let lines=[];{const words=full.split(/\s+/);let l='',first=true;for(const w of words){const t=l?l+' '+w:w;const lim=first?inner-refW:inner;if(m.measureText(t).width>lim&&l){lines.push(l);l=w;first=false}else l=t}if(l)lines.push(l)}
-  const textH=lines.length*lh,srcH=40,boxH=pad*2+textH+srcH;
+  const textH=lines.length*lh,srcH=44,boxH=pad*2+textH+srcH;
   const H=F.h||boxH+(o.fmt==='quadro'?0:60);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   if(o.fmt!=='quadro'){const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
     // textura leve
@@ -4533,7 +4533,7 @@ function bShDraw(o){
   x.fillStyle=th.ref;x.font=fR(fs);x.fillText(refTxt,tx0,y);
   x.fillStyle=th.tx;x.font=fT(fs);
   lines.forEach((l,i)=>{x.fillText(l,i===0?tx0+refW:tx0,y);y+=lh});
-  x.fillStyle=th.mu;x.font=`400 26px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+4);
+  x.fillStyle=th.mu;x.font=`400 30px Poppins`;x.fillText('Bíblia Livre (BLIVRE)',tx0,by+boxH-pad+4);
   return c;
 }
 function bShCanvas(){const s=ui.bSh;return bShDraw(Object.assign({},s,{fmt:'quadro',title:''}))}
