@@ -4373,7 +4373,7 @@ function bChapterHTML(){
   vs.forEach((t,i)=>{const v=i+1,c=hl[v];
     h+=`<span class="bv${c?' bh'+c:''}${sel.includes(v)?' sel':''}" id="bv${v}" data-a="bVerse" data-v="${v}"><sup>${v}</sup>${esc(t)}</span>${has[v]&&!show?`<button class="bnmk" data-a="bNotesTog" aria-label="Mostrar anotação">${ic('edit',11)}</button>`:''} `});
   h+='</p></div>';
-  if(show&&nts.length)h+=nts.map(n=>`<button class="bmg" data-a="bNoteEdit" data-id="${n.id}" data-v="${n.v}"><span class="bmt">${esc(n.text)}</span><svg class="bma" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 C24 13, 12 12, 3 8"/><path d="M8 4.5 L3 8 L8.5 11"/></svg></button>`).join('');
+  if(show&&nts.length)h+=nts.map(n=>`<button class="bmg" data-a="bNoteEdit" data-id="${n.id}" data-v="${n.v}"><span class="bmt">${esc(n.text)}</span><svg class="bma" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M31 8 H3"/><path d="M7 5 L3 8 L7 11"/></svg></button>`).join('');
   return h;
 }
 function bLayoutNotes(){
@@ -4387,15 +4387,12 @@ function bLayoutNotes(){
     const ar=n.querySelector('.bma');
     if(t-vt>8){// anotação desceu: a setinha sai do versículo e vem até ela
       if(ar)ar.style.visibility='hidden';
-      const nr=n.getBoundingClientRect(),nx=nr.right-left0-22,ny=t+12;
-      const sup=sp.querySelector('sup'),sr=sup?sup.getBoundingClientRect():r;
-      const vx=Math.max(colL-6,Math.min(sr.left-left0-4,colL+40)),vy=r.top-top0+r.height*.45;
-      const sx=sr.left-left0-3>colL+40?colL-6:vx;// versículo no meio da linha: sai da beirada da linha dele
-      const gx=(nx+6+colL-6)/2;
-      paths+=`<path d="M${sx} ${vy} C ${gx-2} ${vy}, ${gx+4} ${ny}, ${nx+6} ${ny}"/><path d="M${nx+11} ${ny-4.5} L${nx+6} ${ny} L${nx+11.5} ${ny+3.5}"/><circle cx="${sx}" cy="${vy}" r="2.2" fill="currentColor" stroke="none"/>`;
+      const nr=n.getBoundingClientRect(),nx=nr.right-left0-22,ny=t+11;
+      const vy=r.top-top0+r.height*.5,gx=colL-12,sx=colL-4,rr=6;
+      paths+=`<path d="M${sx} ${vy} H${gx+rr} Q${gx} ${vy} ${gx} ${vy+rr} V${ny-rr} Q${gx} ${ny} ${gx-rr} ${ny} H${nx}"/><path d="M${nx+4} ${ny-3} L${nx} ${ny} L${nx+4} ${ny+3}"/>`;
     }else if(ar)ar.style.visibility='';
   });
-  if(paths){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bmline');sv.setAttribute('fill','none');sv.setAttribute('stroke','currentColor');sv.setAttribute('stroke-width','1.4');sv.setAttribute('stroke-linecap','round');sv.setAttribute('stroke-linejoin','round');sv.innerHTML=paths;box.appendChild(sv)}
+  if(paths){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bmline');sv.setAttribute('fill','none');sv.setAttribute('stroke','currentColor');sv.setAttribute('stroke-width','1');sv.setAttribute('stroke-linecap','round');sv.setAttribute('stroke-linejoin','round');sv.innerHTML=paths;box.appendChild(sv)}
   box.style.minHeight=(last+16)+'px';
 }
 function bPaint(){const el=document.getElementById('bbText');if(!el)return;el.innerHTML=bChapterHTML();bLayoutNotes();if(ui.bJump){const v=ui.bJump;ui.bJump=0;requestAnimationFrame(()=>{const e=document.getElementById('bv'+v);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}})}}
