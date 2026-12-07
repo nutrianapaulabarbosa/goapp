@@ -4376,10 +4376,16 @@ function bChapterHTML(){
   return h;
 }
 function bLayoutNotes(){
-  const box=document.getElementById('bbText');if(!box)return;const L=[...box.querySelectorAll('.bmg')];if(!L.length){box.style.minHeight='';return}
+  const box=document.getElementById('bbText');if(!box)return;box.querySelectorAll('.bsp').forEach(e=>e.remove());
+  const L=[...box.querySelectorAll('.bmg')];if(!L.length){box.style.minHeight='';return}
   const top0=box.getBoundingClientRect().top;let last=0;
-  L.sort((a,z)=>a.dataset.v-z.dataset.v).forEach(n=>{const sp=document.getElementById('bv'+n.dataset.v);if(!sp)return;const r=sp.getClientRects()[0]||sp.getBoundingClientRect();
-    let t=Math.max(r.top-top0-2,last);n.style.top=t+'px';last=t+n.offsetHeight+10});
+  L.sort((a,z)=>a.dataset.v-z.dataset.v).forEach(n=>{const sp=document.getElementById('bv'+n.dataset.v);if(!sp)return;
+    const tp=()=>{const r=sp.getClientRects()[0]||sp.getBoundingClientRect();return r.top-top0-2};
+    let t=tp();
+    if(t<last){// a anotação anterior é longa: empurra o versículo pra baixo, pra ficar alinhado com a sua anotação
+      const g=document.createElement('span');g.className='bsp';g.style.display='block';g.style.height='0px';sp.parentNode.insertBefore(g,sp);
+      for(let i=0;i<3;i++){t=tp();if(t>=last)break;g.style.height=(parseFloat(g.style.height)+last-t)+'px'}t=tp()}
+    n.style.top=t+'px';last=t+n.offsetHeight+12});
   box.style.minHeight=(last+16)+'px';
 }
 function bPaint(){const el=document.getElementById('bbText');if(!el)return;el.innerHTML=bChapterHTML();bLayoutNotes();if(ui.bJump){const v=ui.bJump;ui.bJump=0;requestAnimationFrame(()=>{const e=document.getElementById('bv'+v);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}})}}
