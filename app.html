@@ -1169,6 +1169,32 @@ html:not([data-theme=dark]) .chip.on{background:var(--plum)!important;border-col
 .stclockw{position:relative;width:150px;height:150px;margin:10px auto}.stclock{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:38px;color:var(--ink);font-variant-numeric:tabular-nums}
 .stafter{margin-top:14px;border:1px solid var(--hair,var(--line))}
 .stsel{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+/* e-books nos Estudos */
+.ebsrch{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 6px 0 12px;color:var(--muted);margin-top:14px}
+.ebsrch input{border:0!important;background:none!important;padding:10px 0!important;font-size:13.5px!important;min-width:0;flex:1;outline:none;box-shadow:none!important;margin:0!important}
+.ebbook{padding:12px 14px}.ebbh{display:flex;align-items:flex-start;gap:12px;width:100%;background:none;border:0;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;--stc:var(--rose)}
+.ebbh b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.2}.ebbh small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.ebbh .stbar{display:block}
+.ebnx{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}.ebnx small{display:block;color:var(--muted);font-size:11.5px}
+.ebcov{flex:none;display:block;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--rbg);box-shadow:0 2px 8px rgba(60,30,40,.12)}.ebcov img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}.ebcov img.on{opacity:1}
+.ebhero .hmain{align-items:center}
+.ebres{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;font-size:13.5px;line-height:1.5}.ebres:last-child{border-bottom:0}.ebres small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}.ebres mark{background:#fbec9c;color:inherit;border-radius:3px;padding:0 1px}
+.ebres.ebhl-y span,.ebres.ebhl-r span,.ebres.ebhl-g span,.ebres.ebhl-b span{padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ebres.ebhl-y span{background:#fbec9c}.ebres.ebhl-r span{background:#f6c9d3}.ebres.ebhl-g span{background:#cde6cb}.ebres.ebhl-b span{background:#cadff0}
+.ebtools{align-items:center;flex-wrap:nowrap;gap:6px}.ebtools .btn{white-space:nowrap}.ebcols{display:flex;gap:6px}.ebcol{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.ebcol.on{box-shadow:0 0 0 2px var(--rose-d)}
+.ebtext{padding:22px 20px 18px;line-height:1.7;color:var(--ink)}
+.ebttl{font-family:var(--serif);font-size:1.4em;line-height:1.2;margin-bottom:10px}
+.ebtext p{margin:0 0 .85em;text-align:left}
+.ebtext .ebh{font-weight:600;font-size:.98em;line-height:1.4;margin:1.4em 0 .6em;letter-spacing:.01em}.ebtext .ebh b{font-weight:600}
+.ebtext .ebli{position:relative;padding-left:1.1em;margin-bottom:.45em}.ebtext .ebli:before{content:'•';position:absolute;left:.2em;color:var(--rose-d)}
+.ebtext .ebcap{font-size:.82em;color:var(--muted);text-align:center;font-style:italic;margin-top:-.3em}
+.ebfig{margin:1em -6px}.ebfig button{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in}.ebfig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--rbg);opacity:.35;transition:opacity .25s}.ebfig img.on{opacity:1;background:#fff}
+.ebtext .ebhl-y{background:#fbec9c}.ebtext .ebhl-r{background:#f6c9d3}.ebtext .ebhl-g{background:#cde6cb}.ebtext .ebhl-b{background:#cadff0}
+.ebtext [class*=ebhl-]{border-radius:6px;box-shadow:0 0 0 4px var(--hlc,transparent)}.ebtext .ebhl-y{--hlc:#fbec9c}.ebtext .ebhl-r{--hlc:#f6c9d3}.ebtext .ebhl-g{--hlc:#cde6cb}.ebtext .ebhl-b{--hlc:#cadff0}
+.ebmk p,.ebmk .ebh{cursor:pointer}.ebmk p:active,.ebmk .ebh:active{opacity:.7}
+.ebtext .flash{animation:ebfl 1.6s ease}@keyframes ebfl{0%,40%{outline:2px solid var(--rose);outline-offset:4px}100%{outline:2px solid transparent;outline-offset:4px}}
+.ebzoom{position:fixed;inset:0;z-index:9999;background:rgba(25,18,20,.92);display:flex;flex-direction:column}
+.ebzbar{display:flex;justify-content:flex-end;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}.ebzbar button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
+.ebzsc{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}.ebzsc img{display:block;max-width:none;background:#fff;border-radius:6px}
 .stfc{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px 18px;min-height:220px;box-shadow:0 10px 26px rgba(60,30,40,.07);position:relative}
 .stfc:before{content:'';position:absolute;left:18px;right:18px;top:-6px;height:12px;border-radius:12px 12px 0 0;background:var(--rbg);z-index:-1}
 .stfk{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.stfq{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:12px;color:var(--ink)}
@@ -4564,6 +4590,126 @@ Object.assign(A,{
     bShDownload(b);toast('Imagem salva')}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.bsh==='title'&&ui.bSh){ui.bSh.title=t.value;clearTimeout(window._bshT);window._bshT=setTimeout(()=>{const im=document.querySelector('.bshpv img');if(im)im.src=bShCanvas().toDataURL('image/png')},250)}});
+
+/* ====================== E-BOOKS nos Estudos: leitura, destaques e trilha (conteúdo criptografado, só abre na conta dona) ====================== */
+I.ebook=I.ebook||'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>';
+var EB={st:'idle',key:null,cat:null,books:{},load:{},img:{},imgL:{}};
+var EBCOL=[['y','#fbec9c'],['r','#f6c9d3'],['g','#cde6cb'],['b','#cadff0']];
+function ebSt(){const s=stu();s.eb=s.eb||{};s.eb.b=s.eb.b||{};return s.eb}
+function ebBk(id){const b=ebSt().b;b[id]=b[id]||{};const o=b[id];o.read=o.read||{};o.hl=o.hl||{};return o}
+function ebOn(){return EB.st==='ok'&&EB.cat&&EB.cat.length}
+async function ebDec(name){const r=await fetch('/estudos/'+name+'.bin');if(!r.ok)throw new Error('HTTP '+r.status);const buf=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},EB.key,buf.slice(12))}
+async function ebJSON(name){return JSON.parse(new TextDecoder().decode(await ebDec(name)))}
+function ebInit(){if(EB.st!=='idle'||typeof sb==='undefined'||!sb||!state._uid)return;EB.st='busy';
+  (async()=>{try{const {data,error}=await sb.from('study_keys').select('k').maybeSingle();if(error||!data||!data.k){EB.st='none';return}
+    const raw=Uint8Array.from(atob(data.k),c=>c.charCodeAt(0));EB.key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    EB.cat=await ebJSON(data.idx||'index');EB.st='ok';if(ui.screen==='estudos')render()}catch(e){EB.st='err';console.warn('ebooks',e)}})()}
+function ebMeta(id){return (EB.cat||[]).find(b=>b.id===id)}
+function ebLoad(id){if(EB.books[id])return Promise.resolve(EB.books[id]);const m=ebMeta(id);if(!m)return Promise.reject(new Error('livro'));
+  if(!EB.load[id])EB.load[id]=ebJSON(m.f).then(j=>{EB.books[id]=j;return j}).catch(e=>{delete EB.load[id];throw e});return EB.load[id]}
+function ebImgURL(name){if(EB.img[name])return Promise.resolve(EB.img[name]);if(!EB.imgL[name])EB.imgL[name]=ebDec(name).then(b=>EB.img[name]=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(e=>{delete EB.imgL[name];throw e});return EB.imgL[name]}
+function ebPaintImgs(){document.querySelectorAll('img[data-eb]:not([src])').forEach(im=>{ebImgURL(im.dataset.eb).then(u=>{im.src=u;im.classList.add('on')}).catch(()=>{})})}
+function ebTr(id){return stu().tr.find(t=>t.eb===id)}
+function ebLes(id,ci){const tr=ebTr(id);return tr&&(tr.les||[]).find(l=>l.eb&&l.eb.c===ci)}
+function ebIsRead(id,ci){const r=ebBk(id).read[ci];if(r)return r;const l=ebLes(id,ci);return l&&l.done||null}
+function ebProg(id){const m=ebMeta(id);if(!m)return 0;let n=0;for(let i=0;i<m.ch.length;i++)if(ebIsRead(id,i))n++;return n/m.ch.length}
+function ebNHl(id,ci){const h=ebBk(id).hl;if(ci!=null)return Object.keys(h[ci]||{}).length;return Object.values(h).reduce((a,o)=>a+Object.keys(o).length,0)}
+function ebNext(id){const m=ebMeta(id);for(let i=0;i<m.ch.length;i++)if(!ebIsRead(id,i))return i;return 0}
+function ebCover(m,w){return `<span class="ebcov" style="width:${w}px"><img data-eb="${m.cv}" alt=""></span>`}
+function ebPlain(h){return h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&')}
+
+/* ---------- aba E-books ---------- */
+function stEbooks(){setTimeout(ebPaintImgs,0);if(!ebOn())return `<div class="card empty" style="margin-top:14px">abrindo seus e-books…</div>`;
+  const q=(ui.ebQ||'').trim();
+  let h=`<form data-f="ebSearch" class="ebsrch">${ic('search',15)}<input name="q" value="${esc(q)}" placeholder="Buscar nos e-books… ex.: leucina, déficit" autocomplete="off" enterkeyhint="search">${q?`<button type="button" class="iconbtn" data-a="ebQx" aria-label="Limpar">${ic('x',15)}</button>`:''}</form>`;
+  if(q)return h+ebSearchHTML(q);
+  h+=EB.cat.map(m=>{const p=ebProg(m.id),bk=ebBk(m.id),nx=ebNext(m.id),nh=ebNHl(m.id),tr=ebTr(m.id);
+    return `<div class="card ebbook"><button class="ebbh" data-a="ebOpen" data-b="${m.id}">${ebCover(m,64)}<span class="grow"><b>${esc(m.t)}</b><small>${esc(m.a)} · ${m.ch.length} capítulos</small><span class="stbar" style="margin:8px 0 4px"><i style="width:${p*100}%"></i></span><small>${Math.round(p*100)}% lido${nh?` · ${nh} ${nh===1?'destaque':'destaques'}`:''}${tr?' · na trilha':''}</small></span></button>
+      <div class="ebnx"><span class="grow"><small>${p>=1?'leitura concluída ✨':bk.last!=null?'continuar em':'comece por'}</small>${esc(m.ch[p>=1?0:(bk.last!=null&&!ebIsRead(m.id,bk.last)?bk.last:nx)])}</span><button class="btn sm primary" data-a="ebRead" data-b="${m.id}" data-c="${p>=1?0:(bk.last!=null&&!ebIsRead(m.id,bk.last)?bk.last:nx)}">${ic('ebook',14)} Ler</button></div></div>`}).join('');
+  h+=`<div class="small muted" style="margin:10px 4px 0;line-height:1.5">Texto e figuras exatamente como nos e-books originais, só organizados por capítulo. Visíveis apenas na sua conta.</div>`;
+  return h}
+function ebSearchHTML(q){const n=norm(q);if(n.length<3)return `<div class="small muted" style="margin:10px 4px">Digite pelo menos 3 letras.</div>`;
+  const miss=EB.cat.filter(m=>!EB.books[m.id]);if(miss.length){Promise.all(miss.map(m=>ebLoad(m.id))).then(()=>{if(ui.ebQ)render()}).catch(()=>{});return `<div class="card empty" style="margin-top:12px">buscando…</div>`}
+  const out=[];EB.cat.forEach(m=>EB.books[m.id].chapters.forEach((c,ci)=>c.b.forEach((b,bi)=>{if(b.k==='img'||out.length>=60)return;const t=ebPlain(b.h),nt=norm(t),i=nt.indexOf(n);if(i<0)return;
+    const a=Math.max(0,i-60),z=Math.min(t.length,i+n.length+90);out.push({m,ci,bi,s:(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+n.length))+'</mark>'+esc(t.slice(i+n.length,z))+(z<t.length?'…':'')})})));
+  if(!out.length)return `<div class="card empty" style="margin-top:12px">Nada encontrado para “${esc(q)}”.</div>`;
+  return `<div class="small muted" style="margin:12px 4px 6px">${out.length>=60?'60+':out.length} trechos encontrados</div><div class="card" style="margin-top:0;padding:4px 14px">${out.map(r=>`<button class="ebres" data-a="ebRead" data-b="${r.m.id}" data-c="${r.ci}" data-i="${r.bi}"><small>${esc(r.m.s)} · ${esc(r.m.ch[r.ci])}</small><span>${r.s}</span></button>`).join('')}</div>`}
+
+/* ---------- tela do livro ---------- */
+function ebBookScreen(id){const m=ebMeta(id);if(!m){ui.ebB=null;return null}setTimeout(ebPaintImgs,0);
+  const p=ebProg(id),bk=ebBk(id),tr=ebTr(id),tab=ui.ebTab||'caps',nh=ebNHl(id),nx=bk.last!=null&&!ebIsRead(id,bk.last)?bk.last:ebNext(id),dn=m.ch.filter((_,i)=>ebIsRead(id,i)).length;
+  let b=`<button class="hlink" style="margin:4px 0 10px" data-a="ebBack">${ic('chevL',14)} E-books</button>
+  <div class="hero ebhero"><div class="hmain">${ebCover(m,86)}<div><div class="hk s">${esc(m.a)}</div><div class="hT">${esc(m.t)}</div><div class="hS">${dn} de ${m.ch.length} capítulos · ${Math.round(p*100)}%</div></div></div></div>
+  <div class="btnrow" style="margin-top:14px"><button class="btn primary sm" data-a="ebRead" data-b="${id}" data-c="${nx}">${ic('ebook',14)} ${dn?'Continuar':'Começar'}</button>${tr?`<button class="btn soft sm" data-a="stOpenTr" data-id="${tr.id}">${ic('cap',14)} Ver trilha</button>`:`<button class="btn soft sm" data-a="ebMkTr" data-b="${id}">${ic('plus',14)} Criar trilha de estudo</button>`}</div>
+  ${tr?'':`<div class="small muted" style="margin:8px 4px 0;line-height:1.45">A trilha transforma cada capítulo em aula: dá pra estudar com o foco, fazer anotações, cards e revisões D+1, D+7 e D+30.</div>`}
+  <div class="seg" style="margin-top:16px;width:100%"><button class="${tab==='caps'?'on':''}" style="flex:1" data-a="ebTab" data-v="caps">Capítulos</button><button class="${tab==='hl'?'on':''}" style="flex:1" data-a="ebTab" data-v="hl">Destaques${nh?` <span class="stbadge">${nh}</span>`:''}</button></div>`;
+  if(tab==='caps')b+=`<div class="card" style="padding:4px 10px">${m.ch.map((t,i)=>{const r=ebIsRead(id,i),n=ebNHl(id,i),l=ebLes(id,i);return `<div class="stles ${r?'done':''}"><button class="stck" data-a="ebReadTg" data-b="${id}" data-c="${i}" aria-label="Marcar como lido">${r?ic('check',14,2.4):''}</button><button class="grow stlb" data-a="ebRead" data-b="${id}" data-c="${i}"><b>${esc(t)}</b><small>${r?'lido '+dateLabel(r).toLowerCase():'a ler'} · p. ${m.pg[i][0]}${m.pg[i][1]>m.pg[i][0]?'–'+m.pg[i][1]:''}${n?` · ${n} ${n===1?'destaque':'destaques'}`:''}${l&&l.n&&(l.n.s||l.n.c)?' · com anotações':''}</small></button></div>`}).join('')}</div>`;
+  else b+=ebHlList(id);
+  return {h:titleHdr('cap','Estudos',C.lav),b:(stRun()?stRunCard():'')+b}}
+function ebHlList(id){const bk=ebBk(id),book=EB.books[id];if(!ebNHl(id))return `<div class="card empty">Ao ler, ligue o marca-texto e toque nos parágrafos importantes. Eles aparecem aqui reunidos para revisar.</div>`;
+  if(!book){ebLoad(id).then(()=>render()).catch(()=>{});return `<div class="card empty">abrindo…</div>`}
+  return Object.keys(bk.hl).map(Number).sort((a,b)=>a-b).map(ci=>{const o=bk.hl[ci],ks=Object.keys(o).map(Number).sort((a,b)=>a-b);if(!ks.length)return '';const ch=book.chapters[ci];
+    return `<h2 class="sec">${esc(ch.t)}</h2><div class="card" style="margin-top:0;padding:6px 14px">${ks.map(bi=>{const bl=ch.b[bi];if(!bl||bl.k==='img')return '';const t=ebPlain(bl.h);return `<button class="ebres ebhl-${o[bi]}" data-a="ebRead" data-b="${id}" data-c="${ci}" data-i="${bi}"><span>${esc(t.length>260?t.slice(0,260)+'…':t)}</span></button>`}).join('')}</div>`}).join('')}
+
+/* ---------- leitor do capítulo ---------- */
+function ebReader(id,ci){const m=ebMeta(id),book=EB.books[id],st=ebSt(),fs=st.fs||16,bk=ebBk(id);
+  if(!book){ebLoad(id).then(()=>{if(ui.ebB===id)render()}).catch(()=>{const el=document.getElementById('ebText');if(el)el.innerHTML=`<div class="empty">Não consegui abrir agora. Confira a internet e <button class="lnk" data-a="ebRetry">tente de novo</button>.</div>`});
+    return {h:titleHdr('cap','Estudos',C.lav),b:`<button class="hlink" style="margin:4px 0 10px" data-a="ebOpen" data-b="${id}">${ic('chevL',14)} ${esc(m.t)}</button><div class="card" id="ebText"><div class="empty">abrindo o capítulo…</div></div>`}}
+  setTimeout(()=>{ebPaintImgs();if(ui.ebGo!=null){const el=document.getElementById('eb'+ui.ebGo);ui.ebGo=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}},30);
+  const ch=book.chapters[ci],hl=bk.hl[ci]||{},n=m.ch.length,rd=ebIsRead(id,ci),l=ebLes(id,ci),mode=ui.ebHl;
+  const body=ch.b.map((x,i)=>{if(x.k==='img')return `<figure class="ebfig" id="eb${i}"><button data-a="ebZoom" data-n="${x.src}" aria-label="Ampliar figura"><img data-eb="${x.src}" alt="" style="aspect-ratio:${x.w}/${x.hh}"></button></figure>`;
+    const c=hl[i]?' ebhl-'+hl[i]:'',tap=mode?` data-a="ebPar" data-i="${i}"`:'';
+    if(x.k==='h')return `<div class="ebh${c}" id="eb${i}"${tap}>${x.h}</div>`;
+    if(x.k==='cap')return `<p class="ebcap${c}" id="eb${i}"${tap}>${x.h}</p>`;
+    if(x.k==='li')return `<p class="ebli${c}" id="eb${i}"${tap}>${x.h}</p>`;
+    return `<p class="${c.trim()}" id="eb${i}"${tap}>${x.h}</p>`}).join('');
+  const b=`<button class="hlink" style="margin:4px 0 10px" data-a="ebOpen" data-b="${id}">${ic('chevL',14)} ${esc(m.t)}</button>
+  <div class="bbhead"><button class="ib" data-a="ebChap" data-d="-1" ${ci>0?'':'disabled style="opacity:.3"'} aria-label="Capítulo anterior">${ic('chevL',19)}</button><button class="bbsel" data-a="ebOpen" data-b="${id}">${ci+1} de ${n} ${ic('chevD',14)}</button><button class="ib" data-a="ebChap" data-d="1" ${ci<n-1?'':'disabled style="opacity:.3"'} aria-label="Próximo capítulo">${ic('chevR',19)}</button></div>
+  <div class="bbtools ebtools"><button class="btn sm ${mode?'primary':'ghost'}" data-a="ebHlTg">${ic('edit',13)} ${mode?'Marcando':'Marca-texto'}</button>${mode?`<span class="ebcols">${EBCOL.map(([k,c])=>`<button class="ebcol${mode===k?' on':''}" style="background:${c}" data-a="ebHlCol" data-v="${k}" aria-label="Cor"></button>`).join('')}</span>`:''}<span class="grow"></span><button class="ib sm bbfs" data-a="ebFs" data-d="-1" aria-label="Diminuir letra">A<small>−</small></button><button class="ib sm bbfs" data-a="ebFs" data-d="1" aria-label="Aumentar letra">A<small>+</small></button></div>
+  ${mode?`<div class="note bbtip">Toque num parágrafo para marcar. Toque de novo para tirar.</div>`:''}
+  <div class="card ebtext${mode?' ebmk':''}" id="ebText" style="font-size:${fs}px"><div class="ebttl">${esc(ch.t)}</div><div class="small muted" style="margin:-4px 0 14px">${esc(m.t)} · p. ${ch.pg[0]}${ch.pg[1]>ch.pg[0]?'–'+ch.pg[1]:''}</div>${body}</div>
+  <div class="bbfoot"><button class="btn ${rd?'soft':'primary'}" data-a="ebReadTg" data-b="${id}" data-c="${ci}" data-r="1">${ic('check',15)} ${rd?(rd===today()?'Lido hoje':'Lido em '+fmtBR(rd)):'Concluí o capítulo'}</button>${ci<n-1?`<button class="btn ghost" data-a="ebChap" data-d="1">Próximo ${ic('chevR',14)}</button>`:''}</div>
+  <div class="btnrow" style="justify-content:center;margin-top:10px">${l?`<button class="btn soft sm" data-a="sheet" data-s="stLes" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('edit',14)} Anotações</button><button class="btn soft sm" data-a="sheet" data-s="stCard" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('cards',14)} Criar card</button><button class="btn soft sm" data-a="stFocusGo" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('timer',14)} Foco</button>`:`<button class="btn soft sm" data-a="ebMkTr" data-b="${id}">${ic('plus',14)} Criar trilha para anotar e revisar</button>`}</div>`;
+  return {h:titleHdr('cap','Estudos',C.lav),b:(stRun()?stRunCard():'')+b}}
+
+/* ---------- integração com a tela de Estudos ---------- */
+{const _se=S.estudos;S.estudos=()=>{ebInit();if(ui.ebB&&!ui.stTr&&ebOn()){const r=ui.ebC!=null?ebReader(ui.ebB,ui.ebC):ebBookScreen(ui.ebB);if(r)return r}
+  if(ui.stTab==='ebooks'&&!ebOn()&&EB.st!=='busy'&&EB.st!=='idle')ui.stTab='hoje';
+  const r=_se();if(!ebOn()&&EB.st!=='busy')return r;
+  const tab=ui.stTab||'hoje';const btn=`<button class="${tab==='ebooks'?'on':''}" style="flex:1" data-a="stTab" data-v="ebooks">E-books</button>`;
+  r.b=r.b.replace(/(<div class="seg stseg"[^>]*>(?:<button[^>]*>.*?<\/button>){2})/,'$1'+btn);
+  if(tab==='ebooks'){const i=r.b.indexOf('<div class="seg stseg"');const j=r.b.indexOf('</div>',i)+6;r.b=r.b.slice(0,j)+stEbooks()}
+  return r}}
+{const _sl=SH.stLes;SH.stLes=d=>{let h=_sl(d);const tr=stTr(d.t),l=stLes(tr,d.l);if(tr&&tr.eb&&l&&l.eb&&ebOn())h=h.replace('<form data-f="stLes">',`<button class="btn soft full" style="margin:0 0 12px" data-a="ebRead" data-b="${tr.eb}" data-c="${l.eb.c}">${ic('ebook',15)} Ler o capítulo</button><form data-f="stLes">`);return h}}
+
+Object.assign(F,{ebSearch:v=>{ui.ebQ=(v.q||'').trim();render()}});
+Object.assign(A,{
+  ebQx:()=>{ui.ebQ='';render()},
+  ebOpen:d=>{ui.ebB=d.b;ui.ebC=null;ui.ebHl=null;ui.stTr=null;ui.screen='estudos';closeSheet();render();window.scrollTo(0,0)},
+  ebBack:()=>{ui.ebB=null;ui.ebC=null;ui.stTab='ebooks';render();window.scrollTo(0,0)},
+  ebTab:d=>{ui.ebTab=d.v;render()},
+  ebRead:d=>{ui.ebB=d.b;ui.ebC=+d.c;ui.ebGo=d.i!=null?+d.i:null;ui.stTr=null;ui.screen='estudos';ebBk(d.b).last=+d.c;saveQuiet();closeSheet();render();if(d.i==null)window.scrollTo(0,0)},
+  ebChap:d=>{const m=ebMeta(ui.ebB),c=ui.ebC+(+d.d);if(!m||c<0||c>=m.ch.length)return;ui.ebC=c;ebBk(ui.ebB).last=c;saveQuiet();render();window.scrollTo(0,0)},
+  ebRetry:()=>render(),
+  ebFs:d=>{const s=ebSt();s.fs=Math.max(13,Math.min(24,(s.fs||16)+(+d.d)));saveQuiet();const el=document.getElementById('ebText');if(el)el.style.fontSize=s.fs+'px'},
+  ebHlTg:()=>{ui.ebHl=ui.ebHl?null:(ebSt().col||'y');render()},
+  ebHlCol:d=>{ui.ebHl=d.v;ebSt().col=d.v;saveQuiet();render()},
+  ebPar:d=>{if(!ui.ebHl)return;const bk=ebBk(ui.ebB),ci=ui.ebC,i=+d.i;const o=bk.hl[ci]=bk.hl[ci]||{};if(o[i]===ui.ebHl)delete o[i];else o[i]=ui.ebHl;if(!Object.keys(o).length)delete bk.hl[ci];saveQuiet();
+    const el=document.getElementById('eb'+i);if(el){el.className=el.className.replace(/\s*ebhl-\w/g,'');if(o[i])el.classList.add('ebhl-'+o[i])}},
+  ebReadTg:d=>{const id=d.b,ci=+d.c,bk=ebBk(id),l=ebLes(id,ci),was=ebIsRead(id,ci);
+    if(was){delete bk.read[ci];if(l)l.done=null}else{bk.read[ci]=today();if(l&&!l.done)l.done=today()}
+    save();render();if(!was&&d.r){const m=ebMeta(id);toast(ci<m.ch.length-1?'Capítulo concluído 🎓':'E-book concluído! ✨')}},
+  ebMkTr:d=>{const m=ebMeta(d.b);if(!m)return;let tr=ebTr(d.b);if(!tr){const s=stu();tr={id:uid(),name:m.t,type:'livre',area:'E-book · '+m.a,link:'',c:(s.tr.length+3)%STC.length,eb:m.id,created:today(),
+      les:m.ch.map((t,i)=>({id:uid(),t:t.slice(0,120),m:'',eb:{c:i},done:ebBk(m.id).read[i]||null}))};s.tr.push(tr)}
+    save();toast('Trilha criada com '+m.ch.length+' capítulos');render()},
+  ebZoom:d=>{const u=EB.img[d.n];if(!u)return;let ov=document.getElementById('ebZoomOv');if(ov)ov.remove();ov=document.createElement('div');ov.id='ebZoomOv';ov.className='ebzoom';
+    ov.innerHTML=`<div class="ebzbar"><button data-z="-1" aria-label="Diminuir">−</button><button data-z="1" aria-label="Aumentar">+</button><button data-z="x" aria-label="Fechar">${ic('x',20,2)}</button></div><div class="ebzsc"><img src="${u}" alt="" style="width:100%"></div>`;
+    let w=100;ov.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;if(b.dataset.z==='x'){ov.remove();return}w=Math.max(100,Math.min(400,w+(+b.dataset.z)*50));ov.querySelector('img').style.width=w+'%'});document.body.appendChild(ov)}
+});
+{const _tab=A.stTab;A.stTab=d=>{ui.ebB=null;ui.ebC=null;ui.ebHl=null;return _tab(d)}}
+{const _otr=A.stOpenTr;A.stOpenTr=d=>{ui.ebB=null;ui.ebC=null;return _otr(d)}}
+{const _bk=A.stBack;A.stBack=()=>{const tr=stTr(ui.stTr);_bk();if(tr&&tr.eb&&ebOn()){ui.stTab='trilhas'}}}
 </script>
 </body>
 </html>
