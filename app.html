@@ -1280,6 +1280,26 @@ body.bbon .fab{opacity:0;pointer-events:none}
 .bmk span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bmn em{font-family:'Kalam',var(--script);font-style:normal;font-size:14px;color:var(--rose-d)}
 
+/* leitura mais fluida */
+#ebBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:transparent;pointer-events:none}#ebBar i{display:block;height:100%;width:0;background:var(--rose-d);border-radius:0 3px 3px 0;transition:width .15s}
+@media (min-width:900px){#ebBar{left:236px}.ebtext{max-width:720px;margin-left:auto;margin-right:auto}}
+.ebtext{padding:26px 22px 22px;line-height:1.78}
+.ebtext.ebsp{line-height:2}.ebtext.ebsp p{margin-bottom:1.15em}
+.ebtext.ebserif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.ebkick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-d);margin-bottom:6px;font-family:Poppins,system-ui,sans-serif}
+.ebttl{font-size:1.5em;margin-bottom:10px}
+.ebmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);font-family:Poppins,system-ui,sans-serif}.ebmeta span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 10px}
+.ebtext .ebh{position:relative;padding:4px 0 4px 14px;margin:1.8em 0 .8em;font-family:Poppins,system-ui,sans-serif}.ebtext .ebh:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:var(--rose)}
+.ebtext .ebh.up{font-size:.8em;letter-spacing:.06em;line-height:1.5}
+.ebtext .ebol{padding-left:1.6em;text-indent:-1.6em}
+.ebtext .ebn{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose-d);border-radius:5px;padding:0 3px;font-weight:500;white-space:nowrap}
+.ebpg{display:flex;align-items:center;gap:10px;margin:1.4em 0 1.1em;color:var(--muted);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-family:Poppins,system-ui,sans-serif}.ebpg:before,.ebpg:after{content:'';flex:1;height:1px;background:var(--line)}
+.ebfig{margin:1.4em -8px;padding:8px;background:var(--bg);border-radius:14px}.ebfig button{position:relative}
+.ebzh{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:3px 9px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-family:Poppins,system-ui,sans-serif}
+.ebend{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:1.8em;font-family:Poppins,system-ui,sans-serif}
+.ebres1{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--rose-l)}.ebres1 small{display:block;color:var(--muted);font-size:12px}
+.ebnext{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;position:relative;padding-right:40px}.ebnext small{display:block;color:var(--muted);font-size:11.5px}.ebnext b{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.25;display:block;margin-top:2px}.ebnext svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--rose-d)}
+.ebpgs{display:flex;flex-wrap:wrap;gap:6px}.ebres.cur{color:var(--rose-d)}.ebres.cur span{font-weight:500}
 /* ===== menu lateral ===== */
 .sbtop{display:flex;align-items:center;justify-content:space-between}.sbtop .side-logo{display:block;padding:0 8px 18px}
 .sbx{display:none}
@@ -4690,25 +4710,56 @@ function ebHlList(id){const bk=ebBk(id),book=EB.books[id];if(!ebNHl(id))return `
     return `<h2 class="sec">${esc(ch.t)}</h2><div class="card" style="margin-top:0;padding:6px 14px">${ks.map(bi=>{const bl=ch.b[bi];if(!bl||bl.k==='img')return '';const t=ebPlain(bl.h);return `<button class="ebres ebhl-${o[bi]}" data-a="ebRead" data-b="${id}" data-c="${ci}" data-i="${bi}"><span>${esc(t.length>260?t.slice(0,260)+'…':t)}</span></button>`}).join('')}</div>`}).join('')}
 
 /* ---------- leitor do capítulo ---------- */
-function ebReader(id,ci){const m=ebMeta(id),book=EB.books[id],st=ebSt(),fs=st.fs||16,bk=ebBk(id);
+function ebOpt(){const s=ebSt();s.opt=s.opt||{};const o=s.opt;if(o.num==null)o.num=1;if(o.pg==null)o.pg=1;if(!o.sp)o.sp='n';if(!o.ff)o.ff='s';return o}
+var EBNUM=/(\d+(?:[.,]\d+)?(?:\s?(?:-|–|a|e)\s?\d+(?:[.,]\d+)?)?\s?(?:g\/kg|kcal\/kg|ml\/kg|mg\/kg|kcal\/dia|kcal|mg|kg|g|ml|L|%|horas|hora|h|minutos|min|semanas|semana|dias|dia|meses|mês|anos|séries|series|repetições|reps|RM|cm|vezes|x))(?![\wÀ-ú\/])/g;
+function ebNumHL(h){return h.split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:t.replace(EBNUM,'<span class="ebn">$1</span>')).join('')}
+function ebMins(ch){let w=0,f=0;ch.b.forEach(x=>{if(x.k==='img')f++;else w+=ebPlain(x.h).split(/\s+/).length});return {min:Math.max(1,Math.round(w/200+f*0.3)),f}}
+function ebReader(id,ci){const m=ebMeta(id),book=EB.books[id],st=ebSt(),fs=st.fs||16,bk=ebBk(id),o=ebOpt();
   if(!book){ebLoad(id).then(()=>{if(ui.ebB===id)render()}).catch(()=>{const el=document.getElementById('ebText');if(el)el.innerHTML=`<div class="empty">Não consegui abrir agora. Confira a internet e <button class="lnk" data-a="ebRetry">tente de novo</button>.</div>`});
     return {h:titleHdr('cap','Estudos',C.lav),b:`<button class="hlink" style="margin:4px 0 10px" data-a="ebOpen" data-b="${id}">${ic('chevL',14)} ${esc(m.t)}</button><div class="card" id="ebText"><div class="empty">abrindo o capítulo…</div></div>`}}
-  setTimeout(()=>{ebPaintImgs();if(ui.ebGo!=null){const el=document.getElementById('eb'+ui.ebGo);ui.ebGo=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}},30);
-  const ch=book.chapters[ci],hl=bk.hl[ci]||{},n=m.ch.length,rd=ebIsRead(id,ci),l=ebLes(id,ci),mode=ui.ebHl;
-  const body=ch.b.map((x,i)=>{if(x.k==='img')return `<figure class="ebfig" id="eb${i}"><button data-a="ebZoom" data-n="${x.src}" aria-label="Ampliar figura"><img data-eb="${x.src}" alt="" style="aspect-ratio:${x.w}/${x.hh}"></button></figure>`;
-    const c=hl[i]?' ebhl-'+hl[i]:'',tap=mode?` data-a="ebPar" data-i="${i}"`:'';
-    if(x.k==='h')return `<div class="ebh${c}" id="eb${i}"${tap}>${x.h}</div>`;
-    if(x.k==='cap')return `<p class="ebcap${c}" id="eb${i}"${tap}>${x.h}</p>`;
-    if(x.k==='li')return `<p class="ebli${c}" id="eb${i}"${tap}>${x.h}</p>`;
-    return `<p class="${c.trim()}" id="eb${i}"${tap}>${x.h}</p>`}).join('');
-  const b=`<button class="hlink" style="margin:4px 0 10px" data-a="ebOpen" data-b="${id}">${ic('chevL',14)} ${esc(m.t)}</button>
-  <div class="bbhead"><button class="ib" data-a="ebChap" data-d="-1" ${ci>0?'':'disabled style="opacity:.3"'} aria-label="Capítulo anterior">${ic('chevL',19)}</button><button class="bbsel" data-a="ebOpen" data-b="${id}">${ci+1} de ${n} ${ic('chevD',14)}</button><button class="ib" data-a="ebChap" data-d="1" ${ci<n-1?'':'disabled style="opacity:.3"'} aria-label="Próximo capítulo">${ic('chevR',19)}</button></div>
-  <div class="bbtools ebtools"><button class="btn sm ${mode?'primary':'ghost'}" data-a="ebHlTg">${ic('edit',13)} ${mode?'Marcando':'Marca-texto'}</button>${mode?`<span class="ebcols">${EBCOL.map(([k,c])=>`<button class="ebcol${mode===k?' on':''}" style="background:${c}" data-a="ebHlCol" data-v="${k}" aria-label="Cor"></button>`).join('')}</span>`:''}<span class="grow"></span><button class="ib sm bbfs" data-a="ebFs" data-d="-1" aria-label="Diminuir letra">A<small>−</small></button><button class="ib sm bbfs" data-a="ebFs" data-d="1" aria-label="Aumentar letra">A<small>+</small></button></div>
+  const ch=book.chapters[ci],hl=bk.hl[ci]||{},n=m.ch.length,rd=ebIsRead(id,ci),l=ebLes(id,ci),mode=ui.ebHl,tm=ebMins(ch);
+  bk.pos=bk.pos||{};const pos=bk.pos[ci]||0,resume=ui.ebGo==null&&pos>2&&pos<ch.b.length-2&&!ui.ebNoRes;
+  setTimeout(()=>{ebPaintImgs();ebProgUpd();if(ui.ebGo!=null){const el=document.getElementById('eb'+ui.ebGo);ui.ebGo=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}},30);
+  let lastP=ch.b.length?ch.b[0].p:0;
+  const body=ch.b.map((x,i)=>{let pre='';if(o.pg&&x.p&&x.p!==lastP){pre=`<div class="ebpg" id="ebp${x.p}"><span>p. ${x.p}</span></div>`;lastP=x.p}else if(x.p)lastP=x.p;
+    if(x.k==='img')return pre+`<figure class="ebfig" id="eb${i}"><button data-a="ebZoom" data-n="${x.src}" aria-label="Ampliar figura"><img data-eb="${x.src}" alt="" style="aspect-ratio:${x.w}/${x.hh}"><span class="ebzh">${ic('search',12)} toque para ampliar</span></button></figure>`;
+    const c=hl[i]?' ebhl-'+hl[i]:'',tap=mode?` data-a="ebPar" data-i="${i}"`:'',h=o.num&&x.k!=='h'?ebNumHL(x.h):x.h;
+    if(x.k==='h')return pre+`<div class="ebh${c}${ebPlain(x.h).toUpperCase()===ebPlain(x.h)?' up':''}" id="eb${i}"${tap}>${h}</div>`;
+    if(x.k==='cap')return pre+`<p class="ebcap${c}" id="eb${i}"${tap}>${h}</p>`;
+    if(x.k==='li')return pre+`<p class="ebli${c}" id="eb${i}"${tap}>${h}</p>`;
+    const nm=/^(<b>|<i>)*\s*\d+[\)\.]\s/.test(x.h)?' ebol':'';
+    return pre+`<p class="${(c+nm).trim()}" id="eb${i}"${tap}>${h}</p>`}).join('');
+  const nxt=ci<n-1?m.ch[ci+1]:null;
+  const b=`<div id="ebBar"><i></i></div><button class="hlink" style="margin:4px 0 10px" data-a="ebOpen" data-b="${id}">${ic('chevL',14)} ${esc(m.t)}</button>
+  <div class="bbhead"><button class="ib" data-a="ebChap" data-d="-1" ${ci>0?'':'disabled style="opacity:.3"'} aria-label="Capítulo anterior">${ic('chevL',19)}</button><button class="bbsel" data-a="sheet" data-s="ebToc">${ci+1} de ${n} ${ic('chevD',14)}</button><button class="ib" data-a="ebChap" data-d="1" ${ci<n-1?'':'disabled style="opacity:.3"'} aria-label="Próximo capítulo">${ic('chevR',19)}</button></div>
+  <div class="bbtools ebtools"><button class="btn sm ${mode?'primary':'ghost'}" data-a="ebHlTg">${ic('edit',13)} ${mode?'Marcando':'Marca-texto'}</button>${mode?`<span class="ebcols">${EBCOL.map(([k,c])=>`<button class="ebcol${mode===k?' on':''}" style="background:${c}" data-a="ebHlCol" data-v="${k}" aria-label="Cor"></button>`).join('')}</span>`:''}<span class="grow"></span><button class="btn sm ghost" data-a="sheet" data-s="ebSec">${ic('list',13)} Seções</button><button class="ib sm bbfs" data-a="sheet" data-s="ebOpt" aria-label="Leitura">Aa</button></div>
   ${mode?`<div class="note bbtip">Toque num parágrafo para marcar. Toque de novo para tirar.</div>`:''}
-  <div class="card ebtext${mode?' ebmk':''}" id="ebText" style="font-size:${fs}px"><div class="ebttl">${esc(ch.t)}</div><div class="small muted" style="margin:-4px 0 14px">${esc(m.t)} · p. ${ch.pg[0]}${ch.pg[1]>ch.pg[0]?'–'+ch.pg[1]:''}</div>${body}</div>
-  <div class="bbfoot"><button class="btn ${rd?'soft':'primary'}" data-a="ebReadTg" data-b="${id}" data-c="${ci}" data-r="1">${ic('check',15)} ${rd?(rd===today()?'Lido hoje':'Lido em '+fmtBR(rd)):'Concluí o capítulo'}</button>${ci<n-1?`<button class="btn ghost" data-a="ebChap" data-d="1">Próximo ${ic('chevR',14)}</button>`:''}</div>
+  ${resume?`<button class="card ebres1" data-a="ebResume" data-i="${pos}">${ic('ebook',18)}<span class="grow"><b>Continuar de onde parou</b><small>${ch.b[pos]&&ch.b[pos].p?'página '+ch.b[pos].p:'mais abaixo'} · ${Math.round(pos/ch.b.length*100)}% do capítulo</small></span>${ic('chevR',16)}</button>`:''}
+  <div class="card ebtext ${o.sp==='a'?'ebsp':''} ${o.ff==='r'?'ebserif':''}${mode?' ebmk':''}" id="ebText" style="font-size:${fs}px"><div class="ebkick">${esc(m.s)} · capítulo ${ci+1} de ${n}</div><div class="ebttl">${esc(ch.t)}</div><div class="ebmeta"><span>${ic('timer',12)} ~${tm.min} min de leitura</span><span>p. ${ch.pg[0]}${ch.pg[1]>ch.pg[0]?'–'+ch.pg[1]:''}</span>${tm.f?`<span>${tm.f} ${tm.f===1?'figura':'figuras'}</span>`:''}</div>${body}<div class="ebend">fim do capítulo</div></div>
+  <div class="bbfoot"><button class="btn ${rd?'soft':'primary'}" data-a="ebReadTg" data-b="${id}" data-c="${ci}" data-r="1">${ic('check',15)} ${rd?(rd===today()?'Lido hoje':'Lido em '+fmtBR(rd)):'Concluí o capítulo'}</button></div>
+  ${nxt?`<button class="card ebnext" data-a="ebChap" data-d="1"><small>próximo capítulo</small><b>${esc(nxt)}</b>${ic('chevR',18)}</button>`:''}
   <div class="btnrow" style="justify-content:center;margin-top:10px">${l?`<button class="btn soft sm" data-a="sheet" data-s="stLes" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('edit',14)} Anotações</button><button class="btn soft sm" data-a="sheet" data-s="stCard" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('cards',14)} Criar card</button><button class="btn soft sm" data-a="stFocusGo" data-t="${ebTr(id).id}" data-l="${l.id}">${ic('timer',14)} Foco</button>`:`<button class="btn soft sm" data-a="ebMkTr" data-b="${id}">${ic('plus',14)} Criar trilha para anotar e revisar</button>`}</div>`;
   return {h:titleHdr('cap','Estudos',C.lav),b:(stRun()?stRunCard():'')+b}}
+function ebProgUpd(){const t=document.getElementById('ebText'),bar=document.querySelector('#ebBar i');if(!t||!bar)return;const r=t.getBoundingClientRect(),tot=r.height-window.innerHeight*0.6,done=Math.min(1,Math.max(0,-r.top/(tot||1)));bar.style.width=(done*100)+'%'}
+{let tmr=null;window.addEventListener('scroll',()=>{if(ui.screen!=='estudos'||ui.ebC==null||!ui.ebB)return;ebProgUpd();clearTimeout(tmr);tmr=setTimeout(()=>{const els=document.querySelectorAll('#ebText [id^="eb"]:not([id^="ebp"])');let k=0;for(const el of els){if(el.getBoundingClientRect().top>90)break;k=+el.id.slice(2)}const bk=ebBk(ui.ebB);bk.pos=bk.pos||{};if(bk.pos[ui.ebC]!==k){bk.pos[ui.ebC]=k;saveQuiet()}},600)},{passive:true})}
+Object.assign(SH,{
+  ebOpt:()=>{const o=ebOpt(),fs=ebSt().fs||16,sw=(k,v,l)=>`<button class="${o[k]===v?'on':''}" style="flex:1" data-a="ebOptSet" data-k="${k}" data-v="${v}" data-keep="1">${l}</button>`,tg=(k,l,s)=>`<label class="tog" style="align-items:flex-start"><input type="checkbox" ${o[k]?'checked':''} onchange="ebOpt().${k}=this.checked?1:0;saveQuiet();render()"><span>${l}<small class="muted" style="display:block;font-size:12px;line-height:1.4">${s}</small></span></label>`;
+    return `<h3>leitura</h3><div class="fld"><span>Tamanho da letra</span><div style="display:flex;align-items:center;gap:12px"><button class="btn soft sm" data-a="ebFs" data-d="-1" data-keep="1">A−</button><b id="ebFsV" style="min-width:40px;text-align:center">${fs}</b><button class="btn soft sm" data-a="ebFs" data-d="1" data-keep="1">A+</button></div></div>
+    <div class="fld"><span>Letra</span><div class="seg" style="width:100%">${sw('ff','s','Sem serifa')}${sw('ff','r','Serifada (livro)')}</div></div>
+    <div class="fld"><span>Espaço entre as linhas</span><div class="seg" style="width:100%">${sw('sp','n','Normal')}${sw('sp','a','Amplo')}</div></div>
+    ${tg('num','Destacar números e doses','Ex.: 1,6-2,2g/kg, 300-500 kcal, 4-6h. Só muda a cor, o texto continua igual.')}${tg('pg','Mostrar as páginas do e-book','Marca onde começa cada página do PDF original.')}`},
+  ebSec:()=>{const id=ui.ebB,ci=ui.ebC,book=EB.books[id];if(!book)return '';const ch=book.chapters[ci],H=[],P=[];let lp=0;ch.b.forEach((x,i)=>{if(x.k==='h')H.push([i,ebPlain(x.h)]);if(x.k==='img')H.push([i,'Figura · p. '+x.p,1]);if(x.p&&x.p!==lp){P.push([i,x.p]);lp=x.p}});
+    return `<h3>neste capítulo</h3><div class="small muted" style="margin:-6px 0 12px">${esc(ch.t)}</div>${H.length?`<div class="card" style="margin-top:0;padding:4px 14px">${H.map(([i,t,f])=>`<button class="ebres" data-a="ebJump" data-i="${i}">${f?`<small>${ic('search',11)} ${esc(t)}</small>`:`<span>${esc(t)}</span>`}</button>`).join('')}</div>`:''}<div class="fld" style="margin-top:12px"><span>Ir para a página</span><div class="ebpgs">${P.map(([i,p])=>`<button class="chip" data-a="ebJump" data-i="${i}">${p}</button>`).join('')}</div></div>`},
+  ebToc:()=>{const id=ui.ebB,m=ebMeta(id);return `<h3>capítulos</h3><div class="small muted" style="margin:-6px 0 12px">${esc(m.t)}</div><div class="card" style="margin-top:0;padding:4px 10px">${m.ch.map((t,i)=>{const r=ebIsRead(id,i);return `<button class="ebres ${i===ui.ebC?'cur':''}" data-a="ebRead" data-b="${id}" data-c="${i}"><span>${r?'✓ ':''}${esc(t)}</span></button>`}).join('')}</div>`}
+});
+Object.assign(A,{
+  ebOptSet:d=>{ebOpt()[d.k]=d.v;saveQuiet();render();openSheet('ebOpt')},
+  ebJump:d=>{closeSheet();const el=document.getElementById('eb'+d.i);if(el){const y=el.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:y,behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}},
+  ebResume:d=>{ui.ebNoRes=1;A.ebJump(d);const b=document.querySelector('.ebres1');if(b)b.remove()}
+});
+{const _fs=A.ebFs;A.ebFs=d=>{_fs(d);const v=document.getElementById('ebFsV');if(v)v.textContent=ebSt().fs||16}}
+{const _rd=A.ebRead;A.ebRead=d=>{ui.ebNoRes=0;return _rd(d)}}
+{const _ch=A.ebChap;A.ebChap=d=>{ui.ebNoRes=0;return _ch(d)}}
 
 /* ---------- integração com a tela de Estudos ---------- */
 {const _se=S.estudos;S.estudos=()=>{ebInit();if(ui.ebB&&!ui.stTr&&ebOn()){const r=ui.ebC!=null?ebReader(ui.ebB,ui.ebC):ebBookScreen(ui.ebB);if(r)return r}
@@ -4729,7 +4780,7 @@ Object.assign(A,{
   ebRead:d=>{ui.ebB=d.b;ui.ebC=+d.c;ui.ebGo=d.i!=null?+d.i:null;ui.stTr=null;ui.screen='estudos';ebBk(d.b).last=+d.c;saveQuiet();closeSheet();render();if(d.i==null)window.scrollTo(0,0)},
   ebChap:d=>{const m=ebMeta(ui.ebB),c=ui.ebC+(+d.d);if(!m||c<0||c>=m.ch.length)return;ui.ebC=c;ebBk(ui.ebB).last=c;saveQuiet();render();window.scrollTo(0,0)},
   ebRetry:()=>render(),
-  ebFs:d=>{const s=ebSt();s.fs=Math.max(13,Math.min(24,(s.fs||16)+(+d.d)));saveQuiet();const el=document.getElementById('ebText');if(el)el.style.fontSize=s.fs+'px'},
+  ebFs:d=>{const s=ebSt();s.fs=Math.max(13,Math.min(26,(s.fs||16)+(+d.d)));saveQuiet();const el=document.getElementById('ebText');if(el)el.style.fontSize=s.fs+'px'},
   ebHlTg:()=>{ui.ebHl=ui.ebHl?null:(ebSt().col||'y');render()},
   ebHlCol:d=>{ui.ebHl=d.v;ebSt().col=d.v;saveQuiet();render()},
   ebPar:d=>{if(!ui.ebHl)return;const bk=ebBk(ui.ebB),ci=ui.ebC,i=+d.i;const o=bk.hl[ci]=bk.hl[ci]||{};if(o[i]===ui.ebHl)delete o[i];else o[i]=ui.ebHl;if(!Object.keys(o).length)delete bk.hl[ci];saveQuiet();
