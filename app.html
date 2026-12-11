@@ -5475,6 +5475,37 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)G2EB.last=
 #g2ebt.idle{background:var(--g2paper,#fbf8f3);color:var(--muted);border:1px solid var(--line)}
 `;document.head.appendChild(st)})();
 
+
+/* ====================== GO! 2 · fim do Hoje: semana, promessa e combinado do dia ====================== */
+function g2Extra(){const t=today(),ws=weekStart(t),L=['S','T','Q','Q','S','S','D'];let n=0;
+  const dots=[0,1,2,3,4,5,6].map(i=>{const d=addDays(ws,i),ap=d<=t&&(g2Done(d).n>0||gym().logs.some(l=>l.end&&l.date===d));if(ap)n++;return `<span class="${ap?'on':''} ${d===t?'td':''}"><i></i>${L[i]}</span>`}).join('');
+  const week=`<button class="g2card g2wk" data-a="go" data-to="ritmo"><div class="g2row" style="justify-content:space-between"><b>sua semana</b><small>${n?n+' '+(n===1?'dia':'dias')+' em que você apareceu':'a semana tá só começando'}</small></div><div class="g2wkd">${dots}</div></button>`;
+  let pr='';try{const P=prom(),d=P.day&&P.day.d===t?P.day:null;
+    pr=d?`<div class="g2card g2prom"><div class="g2k2">${ic('devo',13)} a promessa de hoje</div><div class="g2pt">“${esc(d.t)}”</div><div class="g2row" style="justify-content:space-between"><small>${esc(d.r)}</small><button class="g2off" data-a="promFav">${P.fav.some(f=>f.r===d.r)?'♥ guardada':'♡ guardar'}</button></div></div>`
+      :`<button class="g2card g2row g2promb" data-a="promDraw"><span class="g2ib" style="background:#fff7e6;color:var(--gold-t,#8c6a2e)">${ic('gem',20)}</span><div class="grow"><b>caixinha de promessas</b><small>toque pra tirar a promessa de hoje</small></div><span class="g2hand" style="font-size:18px">abre!</span></button>`}catch(e){}
+  let cb='';try{const R=[];(g2vb().areas||[]).forEach(a=>(a.rules||[]).forEach(r=>{if((r.text||'').trim())R.push([a.name,r.text])}));
+    if(R.length){const k=Math.floor(parseISO(t).getTime()/864e5)%R.length,[an,rt]=R[k];
+      cb=`<button class="g2card g2comb" data-a="go" data-to="vb"><span class="g2tape"></span><div class="g2k2">combinado do dia · ${esc(an)}</div><div class="g2ct">${esc(rt)}</div><small>do seu 2027</small></button>`}}catch(e){}
+  return `<div class="g2extra">${week}${pr}${cb}</div>`}
+{const _h=S.home;S.home=()=>{const r=_h();const k='</div>\n  </div>';const i=r.b.lastIndexOf('</div>');if(i>0)r.b=r.b.slice(0,i)+g2Extra()+r.b.slice(i);return r}}
+(function(){const st=document.createElement('style');st.textContent=`
+.g2extra{display:flex;flex-direction:column;gap:12px;margin-top:2px}
+.g2extra .g2card{border-radius:18px;padding:14px}
+.g2wk b{font-size:13px;font-weight:500}
+.g2wkd{display:flex;justify-content:space-between;margin-top:10px}
+.g2wkd span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.g2wkd i{width:22px;height:22px;border-radius:999px;border:1.5px dashed var(--line);box-sizing:border-box}
+.g2wkd .on i{background:var(--deep);border:0}
+.g2wkd .td i{outline:2px solid var(--gold,#b8924a);outline-offset:2px}
+.g2wkd .td{color:var(--deep);font-weight:500}
+.g2prom{background:#fff7e6}
+.g2pt{font-family:var(--serif);font-size:17px;line-height:23px;color:var(--deep);margin:8px 0 6px}
+.g2promb b{font-size:13px;font-weight:500}
+.g2comb{transform:rotate(-.8deg);background:var(--g2a);margin-top:6px}
+.g2ct{font-family:'Caveat','Kalam',cursive;font-size:23px;line-height:25px;color:var(--ink);margin:4px 0 2px}
+`;document.head.appendChild(st)})();
+if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
+
 </script>
 </body>
 </html>
