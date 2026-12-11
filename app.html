@@ -1349,6 +1349,59 @@ nav.bar.fabwrap{display:none!important}
   body.sbopen #sbBack{opacity:1;pointer-events:auto}
   .hamb{display:grid;place-items:center;flex:none}
 }
+
+/* ===== menu lateral minimalista (fixo à esquerda) ===== */
+nav.sbnav button.on:after,nav.sbnav button:after{display:none!important;content:none!important}
+nav.sbnav .sbexp{display:none}
+@media (min-width:900px){
+  body{padding-left:224px!important}
+  #ebBar{left:224px!important}
+  nav.bar.sbnav{width:224px!important;padding:26px 14px 14px!important;gap:0!important;background:color-mix(in srgb,#fff 62%,var(--bg))!important;border-right:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+  nav.sbnav .side-logo{padding:0 10px 20px!important}
+  html[data-pal] nav.bar.sbnav .fab,nav.bar.sbnav .fab{height:38px!important;border-radius:12px!important;margin:0 2px 8px!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important;justify-content:flex-start!important;padding:0 12px!important;gap:10px!important;font-weight:400!important}
+  html[data-pal] nav.bar.sbnav .fab svg,nav.bar.sbnav .fab svg{color:var(--rose-d)!important;width:17px;height:17px}html[data-pal] nav.bar.sbnav .fab .fabl{color:var(--ink)!important}
+  nav.sbnav .fab .fabl{font-size:13.5px}
+  html[data-pal] nav.bar.sbnav .fab:hover{background:#fff!important}
+  nav.sbnav .sbsec{font-size:9.5px!important;letter-spacing:.18em!important;opacity:.6!important;padding:18px 12px 6px!important;font-weight:500}
+  nav.sbnav button:not(.fab){position:relative;padding:7px 12px!important;font-size:13.5px!important;border-radius:10px!important;color:var(--muted)!important;background:transparent!important;gap:12px!important}
+  nav.sbnav button:not(.fab) svg{opacity:.85}
+  nav.sbnav button:not(.fab):hover{color:var(--ink)!important;background:color-mix(in srgb,var(--rose-l) 45%,transparent)!important}
+  nav.sbnav button.on{color:var(--ink)!important;font-weight:500;background:color-mix(in srgb,var(--rose-l) 70%,transparent)!important}
+  nav.sbnav button.on svg{color:var(--rose-d);opacity:1}
+  nav.sbnav button.on:before{content:'';position:absolute;left:-14px;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--rose-d)}
+  nav.sbnav .sbfoot{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
+}
+@media (max-width:899px){
+  .hamb{display:none!important}
+  body.hasrail{padding-left:58px!important}
+  body:not(.sbopen) nav.bar.sbnav{transform:none!important;width:58px!important;padding:calc(14px + env(safe-area-inset-top)) 8px calc(12px + env(safe-area-inset-bottom))!important;border-radius:0!important;box-shadow:none!important;border-right:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;background:color-mix(in srgb,#fff 70%,var(--bg))!important;align-items:center!important;scrollbar-width:none}
+  body:not(.sbopen) nav.sbnav::-webkit-scrollbar{display:none}
+  nav.bar.sbnav{transition:width .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s,border-radius .26s!important}
+  body:not(.sbopen) nav.sbnav .sbtop{flex-direction:column}
+  body:not(.sbopen) nav.sbnav .side-logo{padding:0 0 10px!important}
+  body:not(.sbopen) nav.sbnav .side-logo .wm{display:none}
+  body:not(.sbopen) nav.sbnav .side-logo svg{width:30px;height:30px}
+  body:not(.sbopen) nav.sbnav .sbx{display:none!important}
+  body:not(.sbopen) nav.sbnav .sbexp{display:grid!important;place-items:center;width:40px!important;height:34px!important;border:0;background:none!important;color:var(--muted)!important;margin:0 0 4px;flex:none;padding:0!important}
+  body:not(.sbopen) nav.sbnav button:not(.sbexp){width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:12px!important;color:var(--muted)!important;position:relative}
+  body:not(.sbopen) nav.sbnav button span{display:none!important}
+  body:not(.sbopen) nav.sbnav button.on{background:var(--rose-l)!important;color:var(--rose-d)!important}
+  body:not(.sbopen) nav.sbnav button.on:before{content:'';position:absolute;left:-8px;top:11px;bottom:11px;width:2px;border-radius:2px;background:var(--rose-d)}
+  body:not(.sbopen) nav.sbnav .sbsec{font-size:0!important;padding:0!important;height:1px;width:18px;background:var(--line);margin:8px auto!important;opacity:1!important;flex:none}
+  body:not(.sbopen) nav.sbnav .sbfoot{border-top:0!important;padding-top:8px!important}
+  body:not(.sbopen) nav.sbnav .sbme{width:40px!important;padding:0!important;justify-content:center!important}
+  body:not(.sbopen) nav.sbnav .sbme .grow{display:none!important}
+  body:not(.sbopen) nav.sbnav .sbav{width:30px;height:30px;font-size:14px}
+  body.sbopen nav.sbnav .sbexp{display:none!important}
+  body.sbopen nav.bar.sbnav{width:min(280px,82vw)!important;border-radius:0 22px 22px 0!important}
+  body.sbopen nav.sbnav button:not(.fab){font-size:14px!important;padding:9px 12px!important}
+  body.sbopen nav.sbnav button.on{background:color-mix(in srgb,var(--rose-l) 80%,transparent)!important;color:var(--ink)!important;font-weight:500}
+  body.sbopen nav.sbnav button.on svg{color:var(--rose-d)}
+  body.hasrail .gcard .hT{font-size:clamp(16px,4.6vw,22px)!important;hyphens:manual}
+  body.hasrail h1.hi{font-size:clamp(26px,8vw,34px)}
+  body.hasrail .btnrow{flex-wrap:wrap}
+  body.sbopen nav.sbnav .sbsec{font-size:9.5px!important;letter-spacing:.18em!important;opacity:.6!important;padding:16px 12px 4px!important}
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -4861,9 +4914,9 @@ function sbNavHTML(scr,cur){
     ['consultório',[['pacientes','Pacientes','user',isNutri()],['depo','Depoimentos','heart',isNutri()],['ideias','Conteúdo','spark',isNutri()]]]];
   const act=k=>k===scr||(k==='desafio'&&scr==='desafioAdmin')||(k==='alimentacao'&&scr==='cardapio')||(k==='listas'&&scr==='lista');
   const av=state.avatar?`<img src="${state.avatar}" alt="">`:esc((state.name||'A').charAt(0).toUpperCase());
-  return `<div class="sbtop"><div class="side-logo">${logoFull(34)}</div><button class="sbx" data-a="sbClose" aria-label="Fechar menu">${ic('x',20,2)}</button></div>
+  return `<div class="sbtop"><div class="side-logo">${logoFull(34)}</div><button class="sbx" data-a="sbClose" aria-label="Fechar menu">${ic('x',20,2)}</button></div><button class="sbexp" data-a="sbOpen" aria-label="Abrir menu completo">${ic('hamb',20,1.7)}</button>
   <button class="fab" data-a="sheet" data-s="fab" aria-label="Adicionar">${ic('plus',22,2)}<span class="fabl">Adicionar</span></button>
-  ${G.map(([t,L])=>{const it=L.filter(x=>x[3]);if(!it.length)return '';return `<div class="sbsec">${t}</div>`+it.map(([k,l,i])=>`<button class="${act(k)?'on':''}" data-a="go" data-to="${k}">${ic(i,19)}<span>${l}</span></button>`).join('')}).join('')}
+  ${G.map(([t,L])=>{const it=L.filter(x=>x[3]);if(!it.length)return '';return `<div class="sbsec">${t}</div>`+it.map(([k,l,i])=>`<button class="${act(k)?'on':''}" data-a="go" data-to="${k}" title="${l}" aria-label="${l}">${ic(i,19,1.6)}<span>${l}</span></button>`).join('')}).join('')}
   <div class="sbfoot"><button class="sbme ${scr==='menu'?'on':''}" data-a="go" data-to="menu"><span class="sbav">${av}</span><span class="grow"><b>${esc(state.name||'Você')}</b><small>perfil, funções e ajustes</small></span></button></div>`}
 function sbAfterRender(){
   if(!document.getElementById('sbBack')){const d=document.createElement('div');d.id='sbBack';d.addEventListener('click',sbClose);document.body.appendChild(d);
@@ -4871,7 +4924,7 @@ function sbAfterRender(){
   const fm=document.getElementById('fabm');if(fm)fm.style.display=$('#nav').style.display;
   const hi=document.querySelector('#hdr .hicons'),top=hi||document.querySelector('#hdr .top')||document.getElementById('hdr');
   if(top&&!top.querySelector('.hamb')){const b=document.createElement('button');b.className='ib hamb';b.dataset.a='sbOpen';b.setAttribute('aria-label','Abrir menu');b.innerHTML=ic('hamb',21,1.8);top.prepend(b)}
-  document.body.classList.remove('sbopen');if(typeof ebHlBarHide==='function'&&!(ui.screen==='estudos'&&ui.ebC!=null))ebHlBarHide()}
+  document.body.classList.remove('sbopen');document.body.classList.toggle('hasrail',$('#nav').style.display!=='none');if(typeof ebHlBarHide==='function'&&!(ui.screen==='estudos'&&ui.ebC!=null))ebHlBarHide()}
 function sbClose(){document.body.classList.remove('sbopen')}
 Object.assign(A,{sbOpen:()=>{document.body.classList.add('sbopen');const n=$('#nav');const o=n&&n.querySelector('button.on');if(o)o.scrollIntoView({block:'nearest'})},sbClose:()=>sbClose()});
 {let x0=null,y0=null,op=false;
