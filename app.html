@@ -1429,6 +1429,20 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(74px + env(safe-area-
 body.sbtg.sbopen #sbShow{display:none}
 @media (min-width:900px){body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:14px!important}body.sbtg #sbShow{left:182px;top:24px;bottom:auto;width:34px;height:34px;box-shadow:none;background:transparent;border-color:transparent;color:var(--muted)}body.sbtg #sbShow:hover{background:#fff;border-color:var(--line)}body.sbhidden #sbShow{left:18px;top:22px;width:42px;height:42px;background:#fff;border-color:var(--line);color:var(--rose-d);box-shadow:0 6px 18px rgba(58,42,46,.12)}}
 @media (max-width:899px){body.sbtg:not(.sbhidden) #sbShow{left:8px;box-shadow:none;background:transparent;border-color:color-mix(in srgb,var(--line) 80%,transparent)}}
+
+/* rolagem só na lista; rodapé (perfil + esconder) fixo embaixo do trilho */
+nav.bar.sbnav{overflow:hidden!important}
+nav.sbnav .sbscroll{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+nav.sbnav .sbscroll::-webkit-scrollbar{display:none}
+nav.sbnav .sbfoot{flex:none;display:flex;flex-direction:column;gap:6px}
+nav.sbnav .sbtgl{display:none!important}
+body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+@media (max-width:899px){
+  body:not(.sbopen) nav.sbnav .sbscroll{align-items:center}
+  body:not(.sbopen) nav.sbnav .sbfoot{align-items:center;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;padding-top:10px!important;margin-top:6px}
+  body:not(.sbopen) nav.sbnav .sbtgl{display:grid!important;place-items:center;width:40px!important;height:34px!important;padding:0!important;border-radius:12px!important;color:var(--muted)!important;background:transparent!important}
+  body.sbtg:not(.sbhidden) #sbShow{display:none!important}
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -4943,8 +4957,8 @@ function sbNavHTML(scr,cur){
   const av=state.avatar?`<img src="${state.avatar}" alt="">`:esc((state.name||'A').charAt(0).toUpperCase());
   return `<div class="sbtop"><div class="side-logo">${logoFull(34)}</div><button class="sbx" data-a="sbClose" aria-label="Fechar menu">${ic('x',20,2)}</button></div><button class="sbexp" data-a="sbOpen" aria-label="Abrir menu completo">${ic('hamb',20,1.7)}</button><button class="sbhide" data-a="sbHide" title="Esconder menu" aria-label="Esconder menu">${ic('chevL',18,1.7)}<span>Esconder menu</span></button>
   <button class="fab" data-a="sheet" data-s="fab" aria-label="Adicionar">${ic('plus',22,2)}<span class="fabl">Adicionar</span></button>
-  ${G.map(([t,L])=>{const it=L.filter(x=>x[3]);if(!it.length)return '';return `<div class="sbsec">${t}</div>`+it.map(([k,l,i])=>`<button class="${act(k)?'on':''}" data-a="go" data-to="${k}" title="${l}" aria-label="${l}">${ic(i,19,1.6)}<span>${l}</span></button>`).join('')}).join('')}
-  <div class="sbfoot"><button class="sbme ${scr==='menu'?'on':''}" data-a="go" data-to="menu"><span class="sbav">${av}</span><span class="grow"><b>${esc(state.name||'Você')}</b><small>perfil, funções e ajustes</small></span></button></div>`}
+  <div class="sbscroll">${G.map(([t,L])=>{const it=L.filter(x=>x[3]);if(!it.length)return '';return `<div class="sbsec">${t}</div>`+it.map(([k,l,i])=>`<button class="${act(k)?'on':''}" data-a="go" data-to="${k}" title="${l}" aria-label="${l}">${ic(i,19,1.6)}<span>${l}</span></button>`).join('')}).join('')}
+  </div><div class="sbfoot"><button class="sbme ${scr==='menu'?'on':''}" data-a="go" data-to="menu"><span class="sbav">${av}</span><span class="grow"><b>${esc(state.name||'Você')}</b><small>perfil, funções e ajustes</small></span></button><button class="sbtgl" data-a="sbToggle" title="Esconder menu" aria-label="Esconder menu">${ic('chevL',18,1.9)}</button></div>`}
 function sbAfterRender(){
   if(!document.getElementById('sbBack')){const d=document.createElement('div');d.id='sbBack';d.addEventListener('click',sbClose);document.body.appendChild(d);
     const f=document.createElement('nav');f.className='bar fabwrap';f.id='fabm';f.innerHTML=`<button class="fab" data-a="sheet" data-s="fab" aria-label="Adicionar">${ic('plus',26,2)}</button>`;document.body.appendChild(f)}
