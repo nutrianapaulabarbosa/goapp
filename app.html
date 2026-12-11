@@ -5307,6 +5307,95 @@ button.g2card{cursor:pointer;width:100%}
 `;document.head.appendChild(st)})();
 if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
 
+
+/* ====================== GO! 2 · atalhos, Hoje mais sutil, ciclo com humor e intimidade ====================== */
+I.petal2=I.petal||I.heart;
+const G2ALL={saude:['Saúde','heart','go'],devocional:['Bíblia','book','go'],estudos:['Estudos','cap','go'],leitura:['Leitura','flower','go'],habitos:['Hábitos','sprout','go'],treinos:['Treinos','dumb','go'],agenda:['Agenda','cal','go'],tarefas:['Tarefas','task','go'],financas:['Finanças','wallet','go'],listas:['Listas','list','go'],metas:['Metas','target','go'],alimentacao:['Alimentação','apple','go'],semana:['Planejar','planner','go'],vb:['Meu 2027','board','go'],ciclo:['Ciclo','petal2','cyGo'],relatorios:['Relatórios','chart','go']};
+const G2MOD={saude:'saude',devocional:'devocional',estudos:'estudos',leitura:'leitura',habitos:'habitos',treinos:'treinos',financas:'financas',listas:'listas',metas:'metas',semana:'semana'};
+function g2Pins(){const g=g2();if(!Array.isArray(g.pins)){g.pins=['saude','devocional','estudos','leitura'].filter(k=>on(k));if(cyOn())g.pins.splice(1,0,'ciclo');setTimeout(saveQuiet,50)}
+  return g.pins.filter(k=>G2ALL[k]&&(!G2MOD[k]||on(G2MOD[k]))&&(k!=='ciclo'||cyOn()))}
+function g2Short(){const P=g2Pins();return `<div class="g2short" role="navigation" aria-label="Atalhos">${P.map(k=>{const [l,i,a]=G2ALL[k];return `<button data-a="${a}" ${a==='go'?`data-to="${k}"`:''}><span>${ic(i,18,1.6)}</span>${l}</button>`}).join('')}<button class="g2sedit" data-a="go" data-to="gaveta" aria-label="Editar atalhos"><span>${ic('plus',16,1.8)}</span>atalhos</button></div>`}
+{const _h=S.home;S.home=()=>{const r=_h();const k='<div class="g2two">';if(r.b.includes(k))r.b=r.b.replace(k,g2Short()+k);return r}}
+Object.assign(A,{g2Pin:d=>{const g=g2();g2Pins();const i=g.pins.indexOf(d.k);if(i>=0)g.pins.splice(i,1);else g.pins.push(d.k);save(1);toast(i>=0?'Saiu dos atalhos do Hoje':'Fixado nos atalhos do Hoje')}});
+/* gaveta: fixar no Hoje + ciclo */
+G2DRAWER[1][1].splice(2,0,['ciclo','Ciclo','petal2',null]);
+{const _g=S.gaveta;S.gaveta=()=>{const r=_g();const P=g2Pins();
+  r.b=r.b.replace(/<div class="g2app ?"><button class="g2ai" data-a="go" data-to="([a-z0-9]+)"/g,(m,k)=>k==='ciclo'?m.replace('data-a="go" data-to="ciclo"','data-a="cyGo"'):m)
+   .replace(/(data-to="([a-z0-9]+)"[^>]*>[\s\S]*?<\/button><span>[^<]*<\/span>)/g,(m,all,k)=>G2ALL[k]?all+`<button class="g2off g2pin ${P.includes(k)?'on':''}" data-a="g2Pin" data-k="${k}">${P.includes(k)?'★ no Hoje':'☆ fixar no Hoje'}</button>`:all)
+   .replace(/data-a="cyGo"([^>]*)>([\s\S]*?)<\/button><span>Ciclo<\/span>/,(m)=>m+`<button class="g2off g2pin ${P.includes('ciclo')?'on':''}" data-a="g2Pin" data-k="ciclo">${P.includes('ciclo')?'★ no Hoje':'☆ fixar no Hoje'}</button>`)
+   .replace('Toque pra ligar.','Toque pra ligar. A estrela fixa o atalho na tela Hoje.');
+  return r}}
+
+/* ---------- ciclo: humor, libido e relação ---------- */
+const CYHUM=[[1,'difícil'],[2,'pra baixo'],[3,'neutra'],[4,'bem'],[5,'ótima']];
+const CYREL=[['n','não'],['p','sim, com proteção'],['s','sim, sem proteção']];
+const CYLIB=[[1,'baixa'],[2,'normal'],[3,'alta']];
+{const _s=SH.cyLog;SH.cyLog=o=>{const d=o.d||today(),v=cyc().d[d]||{},hum=v.hum||state.mood[d]||0;let r=_s(o);
+  const ch=(name,val,on_,lbl)=>`<label class="pchip ${on_?'on':''}"><input type="radio" name="${name}" value="${val}" ${on_?'checked':''} style="display:none" onchange="this.closest('.pchips').querySelectorAll('.pchip').forEach(e=>e.classList.toggle('on',e.contains(this)&&this.checked))">${lbl}</label>`;
+  const add=`<div class="fld"><span>Humor</span><div class="pchips">${CYHUM.map(([k,l])=>ch('hum',k,hum==k,MFX()[k-1]+' '+l)).join('')}</div></div>
+  <div class="fld cyint"><span>${ic('heart',13)} Vida íntima <small>só você vê</small></span><div class="small muted" style="margin:-2px 0 8px">Relação</div><div class="pchips">${ch('rel','',!v.rel,'não')}${CYREL.slice(1).map(([k,l])=>ch('rel',k,v.rel===k,l)).join('')}</div><div class="small muted" style="margin:10px 0 8px">Libido</div><div class="pchips">${ch('lib','',!v.lib,'não anotar')}${CYLIB.map(([k,l])=>ch('lib',k,v.lib==k,l)).join('')}</div></div>`;
+  const k='<label class="fld"><span>Nota';return r.includes(k)?r.replace(k,add+k):r}}
+{const _f=F.cyLog;F.cyLog=(v,f)=>{const d=v.d,hum=parseInt(v.hum)||0,rel=v.rel||'',lib=parseInt(v.lib)||0;_f(v,f);const c=cyc();
+  if(hum||rel||lib){const rec=c.d[d]||{};if(hum)rec.hum=hum;else delete rec.hum;if(rel)rec.rel=rel;else delete rec.rel;if(lib)rec.lib=lib;else delete rec.lib;c.d[d]=rec}
+  else if(c.d[d]){delete c.d[d].hum;delete c.d[d].rel;delete c.d[d].lib;if(!Object.keys(c.d[d]).length)delete c.d[d]}
+  if(hum)state.mood[d]=hum;saveQuiet();render()}}
+/* bolinha de coração nos dias com relação */
+{const _st=cyStrip;cyStrip=function(i){let h=_st(i);const c=cyc();Object.keys(c.d).forEach(d=>{if(c.d[d].rel)h=h.replace(`data-s="cyLog" data-d="${d}">`,`data-s="cyLog" data-d="${d}"><em class="cyrel" aria-label="relação">♥</em>`)});return h}}
+/* humor antes e depois da menstruação */
+function cyMoodCard(){const c=cyc(),{P}=cyStats();if(!P.length)return '';const t=today(),moodOf=d=>(c.d[d]&&c.d[d].hum)||state.mood[d]||0;
+  const B={pre:[],per:[],pos:[]},R={pre:0,per:0,pos:0,rest:0},L={pre:[],per:[],pos:[]};
+  const days=new Set([...Object.keys(c.d),...Object.keys(state.mood||{})]);
+  const zone=d=>{for(const p of P){const e=p.e||addDays(p.s,(c.cfg.per||5)-1);if(d>=addDays(p.s,-7)&&d<p.s)return 'pre';if(d>=p.s&&d<=e)return 'per';if(d>e&&d<=addDays(e,7))return 'pos'}return null};
+  let relThis=0;const last=P[P.length-1];
+  days.forEach(d=>{if(d>t)return;const z=zone(d),m=moodOf(d),x=c.d[d]||{};if(z&&m)B[z].push(m);if(x.rel){if(z)R[z]++;else R.rest++;if(d>=last.s)relThis++}if(z&&x.lib)L[z].push(x.lib)});
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;const totRel=R.pre+R.per+R.pos+R.rest;
+  const lab={pre:'pré (7 dias antes)',per:'menstruação',pos:'pós (7 dias depois)'};
+  const any=['pre','per','pos'].some(k=>B[k].length);
+  const rows=['pre','per','pos'].map(k=>{const a=avg(B[k]);return `<div class="cymr"><span>${lab[k]}</span><div class="cymb"><i style="width:${a?a/5*100:0}%"></i></div><b>${a?MFX()[Math.round(a)-1]:'—'}</b><small>${B[k].length?B[k].length+'d':''}</small></div>`}).join('');
+  const libs=['pre','per','pos'].filter(k=>L[k].length).map(k=>`${lab[k].split(' ')[0]}: ${['baixa','normal','alta'][Math.round(avg(L[k]))-1]}`).join(' · ');
+  return `<div class="card cymood"><div class="cardHead"><h4>${ic('smile',15)} Humor e intimidade no ciclo</h4></div>
+  ${any?rows:`<div class="small muted" style="line-height:1.5;margin:4px 0 8px">Anote o humor no "como estou hoje" por alguns dias antes e depois da menstruação. Aqui aparece como você costuma ficar em cada momento.</div>`}
+  <div class="cyint2"><div><small>RELAÇÕES NESTE CICLO</small><b>${relThis}</b></div><div><small>NO PRÉ / MENSTRUAÇÃO / PÓS</small><b>${R.pre} · ${R.per} · ${R.pos}</b></div></div>
+  ${libs?`<div class="small muted" style="margin-top:8px">libido mais comum · ${libs}</div>`:''}
+  ${totRel?'':'<div class="small muted" style="margin-top:6px">A relação também se anota no "como estou hoje".</div>'}</div>`}
+{const _cs=cycleScreen;cycleScreen=function(){let b=_cs();const k='<div class="card"><div class="cardHead"><h4>Histórico</h4>';if(cyOn()&&b.includes(k))b=b.replace(k,cyMoodCard()+k);return b}}
+
+(function(){const st=document.createElement('style');st.textContent=`
+/* Hoje mais sutil */
+.g2home{gap:14px}
+.g2home .g2h1{font-size:26px;line-height:31px}
+.g2hero{padding:14px 16px;gap:14px;border-radius:22px}
+.g2hero .g2ring{transform:scale(.76);margin:-10px}
+.g2ht{font-size:20px;line-height:24px}
+.g2hero:before{width:100px;height:100px;right:-28px;top:-28px}
+.g2tiles{gap:8px}
+.g2tile{min-height:92px;padding:11px;border-radius:16px;gap:8px;justify-content:space-between}
+.g2tile>span:last-child{min-width:0}
+.g2tile b{font-size:12px;line-height:15px}.g2tile small{font-size:10px;line-height:13px}
+.g2ti{width:28px;height:28px;border-radius:9px;flex:none}.g2ti svg{width:15px;height:15px}
+.g2ck{top:10px;right:10px;width:18px;height:18px}.g2ck svg{width:10px;height:10px}
+.g2gym,.g2note{min-height:118px;border-radius:18px;padding:13px}
+.g2gym b{font-size:16px;line-height:19px}.g2bars{height:24px}.g2play{width:26px;height:26px}
+.g2one{font-size:20px;line-height:21px}
+.g2short{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}
+.g2short::-webkit-scrollbar{display:none}
+.g2short button{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:54px;font:400 10.5px Poppins,sans-serif;color:var(--ink);text-align:center}
+.g2short button span{width:40px;height:40px;border-radius:14px;background:var(--g2paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.g2short .g2sedit{color:var(--muted)}.g2short .g2sedit span{border-style:dashed;color:var(--muted);background:transparent}
+.g2pin.on{color:var(--deep);text-decoration:none;font-weight:500}
+
+/* ciclo */
+.cyd{position:relative}.cyrel{position:absolute;top:2px;right:5px;font-style:normal;font-size:9px;color:#d9708f;line-height:1}
+.cyint{background:var(--rose-l,#f3e6e2);border-radius:16px;padding:12px}
+.cyint>span small{font-weight:300;color:var(--muted);margin-left:6px}
+.cymr{display:grid;grid-template-columns:118px 1fr 24px 26px;align-items:center;gap:8px;padding:6px 0;font-size:12px}
+.cymb{height:8px;border-radius:99px;background:var(--rose-l,#f3e6e2);overflow:hidden}.cymb i{display:block;height:100%;background:var(--deep);border-radius:99px}
+.cymr b{font-weight:400;font-size:15px;text-align:center}.cymr small{color:var(--muted);font-size:10px}
+.cyint2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cyint2 small{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}.cyint2 b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--deep)}
+`;document.head.appendChild(st)})();
+if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
+
 </script>
 </body>
 </html>
