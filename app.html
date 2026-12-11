@@ -5456,6 +5456,25 @@ function g2EbLast(){try{if(!EB||!EB.cat)return null;let best=null;EB.cat.forEach
 `;document.head.appendChild(st)})();
 if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
 
+
+/* ====================== GO! 2 · tempo de estudo automático nos e-books ====================== */
+const G2EB={sec:0,last:Date.now(),timer:null,b:null};
+['touchstart','scroll','keydown','mousemove','click'].forEach(ev=>document.addEventListener(ev,()=>{G2EB.last=Date.now()},{passive:true,capture:true}));
+function g2EbReading(){return ui.screen==='estudos'&&!!ui.ebB&&ui.ebC!=null&&!document.hidden&&!stRun()}
+function g2EbSes(b){const s=stu(),d=today(),id='eb-'+d+'-'+b;let x=s.ses.find(z=>z.id===id);if(!x){x={id,d,min:0,tid:null,lid:null,eb:b};s.ses.push(x)}return x}
+function g2EbChip(){let c=document.getElementById('g2ebt');const on_=ui.screen==='estudos'&&ui.ebB&&ui.ebC!=null&&!stRun();if(!on_){if(c)c.remove();return}
+  if(!c){c=document.createElement('div');c.id='g2ebt';c.setAttribute('role','status');document.body.appendChild(c)}
+  const x=stu().ses.find(z=>z.id==='eb-'+today()+'-'+ui.ebB),m=(x?x.min:0),idle=Date.now()-G2EB.last>5*60000;
+  c.className=idle?'idle':'';c.innerHTML=`${ic('clock',13,1.8)}<span>${idle?'pausado, toque pra continuar':m<1?'contando seu estudo':m+' min estudando hoje'}</span>`}
+function g2EbTick(){if(g2EbReading()&&Date.now()-G2EB.last<5*60000){if(G2EB.b!==ui.ebB){G2EB.b=ui.ebB;G2EB.sec=0}G2EB.sec+=15;if(G2EB.sec>=60){G2EB.sec-=60;const x=g2EbSes(ui.ebB);x.min+=1;saveQuiet()}}g2EbChip()}
+if(!G2EB.timer)G2EB.timer=setInterval(g2EbTick,15000);
+{const _r=render;render=function(){_r.apply(this,arguments);try{if(ui.screen==='estudos'&&ui.ebB){G2EB.last=Date.now()}g2EbChip()}catch(e){}}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)G2EB.last=Date.now();g2EbChip()});
+(function(){const st=document.createElement('style');st.textContent=`
+#g2ebt{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--deep,#5e1b2c);color:#fff;font:400 11px Poppins,sans-serif;box-shadow:0 6px 16px rgba(94,27,44,.2);pointer-events:none}
+#g2ebt.idle{background:var(--g2paper,#fbf8f3);color:var(--muted);border:1px solid var(--line)}
+`;document.head.appendChild(st)})();
+
 </script>
 </body>
 </html>
