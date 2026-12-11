@@ -5460,9 +5460,9 @@ if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
 /* ====================== GO! 2 · tempo de estudo automático nos e-books ====================== */
 const G2EB={sec:0,last:Date.now(),timer:null,b:null};
 ['touchstart','scroll','keydown','mousemove','click'].forEach(ev=>document.addEventListener(ev,()=>{G2EB.last=Date.now()},{passive:true,capture:true}));
-function g2EbReading(){return ui.screen==='estudos'&&!!ui.ebB&&ui.ebC!=null&&!document.hidden&&!stRun()}
+function g2EbReading(){return ui.screen==='estudos'&&!!ui.ebB&&ui.ebC!=null&&!!document.getElementById('ebText')&&!document.hidden&&!stRun()}
 function g2EbSes(b){const s=stu(),d=today(),id='eb-'+d+'-'+b;let x=s.ses.find(z=>z.id===id);if(!x){x={id,d,min:0,tid:null,lid:null,eb:b};s.ses.push(x)}return x}
-function g2EbChip(){let c=document.getElementById('g2ebt');const on_=ui.screen==='estudos'&&ui.ebB&&ui.ebC!=null&&!stRun();if(!on_){if(c)c.remove();return}
+function g2EbChip(){let c=document.getElementById('g2ebt');const on_=ui.screen==='estudos'&&ui.ebB&&ui.ebC!=null&&!!document.getElementById('ebText')&&!stRun();if(!on_){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='g2ebt';c.setAttribute('role','status');document.body.appendChild(c)}
   const x=stu().ses.find(z=>z.id==='eb-'+today()+'-'+ui.ebB),m=(x?x.min:0),idle=Date.now()-G2EB.last>5*60000;
   c.className=idle?'idle':'';c.innerHTML=`${ic('clock',13,1.8)}<span>${idle?'pausado, toque pra continuar':m<1?'contando seu estudo':m+' min estudando hoje'}</span>`}
@@ -5503,6 +5503,99 @@ function g2Extra(){const t=today(),ws=weekStart(t),L=['S','T','Q','Q','S','S','D
 .g2promb b{font-size:13px;font-weight:500}
 .g2comb{transform:rotate(-.8deg);background:var(--g2a);margin-top:6px}
 .g2ct{font-family:'Caveat','Kalam',cursive;font-size:23px;line-height:25px;color:var(--ink);margin:4px 0 2px}
+`;document.head.appendChild(st)})();
+if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
+
+
+/* ====================== GO! 2 · Levar pra prática (e-books + Claude) e Caderno de prática ====================== */
+I.sparkle2='<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
+function cad(){const s=stu();s.cad=s.cad||{};return s.cad}
+function g2CurBlock(){const els=document.querySelectorAll('#ebText [id^="eb"]:not([id^="ebp"])');let k=0;for(const el of els){if(el.getBoundingClientRect().top>110)break;const n=+el.id.slice(2);if(!isNaN(n))k=n}return k}
+function g2PageInfo(b,c,k){const book=EB.books&&EB.books[b];if(!book)return null;const ch=book.chapters[+c];if(!ch)return null;const blk=ch.b[Math.min(k,ch.b.length-1)]||ch.b[0];const p=blk&&blk.p||0;
+  let L=p?ch.b.filter(x=>x.p===p):ch.b.slice(Math.max(0,k-6),k+14);
+  const txt=L.filter(x=>x.k!=='img').map(x=>ebPlain(x.h||'')).join('\n').trim();
+  const head=[...ch.b.slice(0,Math.max(1,k+1))].reverse().find(x=>x.k==='h');
+  return {p,txt,chTxt:ch.b.filter(x=>x.k!=='img').map(x=>ebPlain(x.h||'')).join('\n').trim(),chName:(ebMeta(b).ch||[])[+c]||('capítulo '+(+c+1)),sec:head?ebPlain(head.h):''}}
+const G2PR={res:'RESUMO: os pontos principais do trecho, em até 6 tópicos curtos.',apl:'NA MINHA PRÁTICA: como aplicar no consultório (condutas, perguntas pra fazer na consulta, ajustes no plano alimentar e no acompanhamento). Separe o que tem evidência científica forte do que é mais opinião do autor, e avise se algo não se aplica ao meu público.',pac:'PRA EXPLICAR PRO PACIENTE: uma explicação curta, acolhedora e sem jargão, pronta pra eu mandar no WhatsApp, sem promessa de resultado.'};
+function g2Prompt(o){const m=ebMeta(o.b),pi=o.pi,parts=(o.want||['res','apl','pac']).map(k=>G2PR[k]);
+  return `Sou nutricionista clínica e atendo com o Método REVela: emagrecimento e recomposição corporal sem dieta restritiva. Meu público é principalmente de mulheres de 25 a 45 anos, com rotina corrida, que já tentaram várias dietas, mas também atendo homens.
+
+Estou estudando o e-book "${m.title||m.t}" (${pi.chName}${o.scope==='pag'&&pi.p?', página '+pi.p:''}). Com base no trecho abaixo, responda em português do Brasil, usando exatamente estes títulos, nesta ordem:
+
+${parts.join('\n\n')}
+${o.q?`\nMinha dúvida ou caso (sem identificar a paciente): ${o.q}\n`:''}
+TRECHO:
+${o.scope==='cap'?pi.chTxt:pi.txt}`}
+function g2PratFab(){let f=document.getElementById('g2prat');const on_=ui.screen==='estudos'&&ui.ebB&&ui.ebC!=null&&!!document.getElementById('ebText')&&!document.getElementById('ov')?.classList.contains('show');
+  if(!on_){if(f)f.remove();return}
+  if(!f){f=document.createElement('button');f.id='g2prat';f.setAttribute('data-a','g2PratOpen');f.innerHTML=`${ic('sparkle2',16,1.6)}<span>levar pra prática</span>`;document.body.appendChild(f)}}
+{const _r=render;render=function(){_r.apply(this,arguments);try{g2PratFab()}catch(e){}}}
+{const _o=openSheet;openSheet=function(){const r=_o.apply(this,arguments);const f=document.getElementById('g2prat');if(f)f.remove();return r}}
+{const _c=closeSheet;closeSheet=function(){const r=_c.apply(this,arguments);setTimeout(()=>{try{g2PratFab()}catch(e){}},60);return r}}
+function g2Parse(t){const map=[['res',/(^|\n)\s*[#*\s]*resumo\b[^\n]*\n?/i],['apl',/(^|\n)\s*[#*\s]*na minha pr[aá]tica\b[^\n]*\n?/i],['pac',/(^|\n)\s*[#*\s]*pra explicar pro paciente\b[^\n]*\n?/i]];
+  const pos=map.map(([k,re])=>{const m=re.exec(t);return m?{k,i:m.index,e:m.index+m[0].length}:null}).filter(Boolean).sort((a,b)=>a.i-b.i);
+  const o={};if(!pos.length){o.apl=t.trim();return o}
+  pos.forEach((x,j)=>{o[x.k]=t.slice(x.e,j+1<pos.length?pos[j+1].i:t.length).replace(/^[\s:—–-]+/,'').trim()});return o}
+function g2Copy(t){try{navigator.clipboard.writeText(t);return true}catch(e){}try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return true}catch(e){return false}}
+const g2Md=t=>esc(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-•*]\s+/gm,'• ').replace(/\n/g,'<br>');
+function g2CadBlock(e,k,l,opts){if(!e[k])return '';return `<div class="g2cb ${k}"><div class="g2row" style="justify-content:space-between"><span class="g2k2">${l}</span>${k==='pac'?`<button class="g2off" data-a="g2CadCopy" data-b="${opts.b}" data-id="${opts.id}">copiar pra mandar</button>`:''}</div><div class="g2cbt">${g2Md(e[k])}</div></div>`}
+SH.g2Prat=d=>{const m=ebMeta(d.b),pi=g2PageInfo(d.b,d.c,+d.k||0);if(!pi)return '<div class="empty">Abra o capítulo primeiro.</div>';
+  const id=d.c+'.'+(pi.p||('b'+d.k)),e=(cad()[d.b]||{})[id];
+  return `<div class="g2 g2pr"><div class="g2k2">${esc(m.title||m.t)}</div><h3 style="margin:2px 0 0">${pi.p?'página '+pi.p:esc(pi.sec||pi.chName)}</h3><small>${esc(pi.chName)}${pi.sec&&pi.p?' · '+esc(pi.sec):''}</small>
+  <form data-f="g2PratGo" class="g2card" style="margin-top:6px"><input type="hidden" name="b" value="${d.b}"><input type="hidden" name="c" value="${d.c}"><input type="hidden" name="k" value="${d.k||0}">
+  <b>1. Pedir pro Claude</b>
+  <div class="pchips" style="margin:10px 0 8px">${[['pag',pi.p?'esta página':'este trecho'],['cap','o capítulo inteiro']].map(([v,l],i)=>`<label class="pchip ${i?'':'on'}"><input type="radio" name="scope" value="${v}" ${i?'':'checked'} style="display:none" onchange="this.closest('.pchips').querySelectorAll('.pchip').forEach(e=>e.classList.toggle('on',e.contains(this)))">${l}</label>`).join('')}</div>
+  <div class="pchips" style="margin-bottom:10px">${[['res','resumo'],['apl','na minha prática'],['pac','explicar pro paciente']].map(([v,l])=>`<label class="pchip on"><input type="checkbox" name="w_${v}" checked style="display:none" onchange="this.parentNode.classList.toggle('on',this.checked)">${l}</label>`).join('')}</div>
+  <textarea name="q" rows="2" class="g2ta" placeholder="Algum caso ou dúvida? Ex.: paciente que treina à noite e chega com muita fome (sem o nome dela)"></textarea>
+  <button class="g2btn" style="margin-top:10px">${ic('sparkle2',16,1.6)} abrir no Claude</button>
+  <small style="display:block;margin-top:8px;line-height:1.45">O pedido já vai copiado. Se o Claude abrir sem o texto, é só colar.</small></form>
+  <form data-f="g2PratSave" class="g2card"><input type="hidden" name="b" value="${d.b}"><input type="hidden" name="id" value="${id}"><input type="hidden" name="c" value="${d.c}"><input type="hidden" name="p" value="${pi.p||''}"><input type="hidden" name="k" value="${d.k||0}">
+  <b>2. Guardar no caderno</b><small style="display:block;margin:4px 0 10px">Copie a resposta do Claude e cole aqui. Eu separo sozinha em resumo, prática e paciente.</small>
+  <div class="g2row" style="gap:8px;margin-bottom:8px"><button type="button" class="btn sm" data-a="g2Paste">${ic('copy',14)} colar</button><small>ou escreva com as suas palavras</small></div>
+  <textarea name="t" rows="5" class="g2ta" id="g2pt" placeholder="cole a resposta aqui"></textarea>
+  <button class="g2btn" style="margin-top:10px">salvar no caderno</button></form>
+  ${e?`<div class="g2card"><b>Já está no seu caderno</b>${g2CadBlock(e,'res','resumo',{b:d.b,id})}${g2CadBlock(e,'apl','na minha prática',{b:d.b,id})}${g2CadBlock(e,'pac','pra explicar pro paciente',{b:d.b,id})}</div>`:''}
+  <button class="vbadd2" data-a="g2CadOpen">abrir o caderno de prática</button></div>`};
+Object.assign(F,{
+  g2PratGo:v=>{const want=['res','apl','pac'].filter(k=>v['w_'+k]);if(!want.length)return toast('Escolha pelo menos uma coisa');const pi=g2PageInfo(v.b,v.c,+v.k||0);if(!pi)return;
+    const pr=g2Prompt({b:v.b,pi,scope:v.scope||'pag',want,q:(v.q||'').trim()});g2Copy(pr);
+    const url=pr.length<6500?'https://claude.ai/new?q='+encodeURIComponent(pr):'https://claude.ai/new';window.open(url,'_blank');toast(pr.length<6500?'Pedido enviado pro Claude':'Pedido copiado: é só colar no Claude')},
+  g2PratSave:v=>{const t=(v.t||'').trim();if(!t)return toast('Cole a resposta primeiro');const o=g2Parse(t),C=cad();C[v.b]=C[v.b]||{};const old=C[v.b][v.id]||{};
+    C[v.b][v.id]=Object.assign(old,o,{c:+v.c,p:+v.p||0,k:+v.k||0,at:today()});save(1);toast('Guardado no caderno de prática');openSheet('g2Prat',{b:v.b,c:v.c,k:v.k})}});
+Object.assign(A,{
+  g2PratOpen:()=>{if(!ui.ebB||ui.ebC==null)return;openSheet('g2Prat',{b:ui.ebB,c:ui.ebC,k:g2CurBlock()})},
+  g2Paste:async()=>{try{const t=await navigator.clipboard.readText();const ta=document.getElementById('g2pt');if(ta&&t){ta.value=t;ta.focus()}else toast('Nada copiado ainda')}catch(e){toast('Toque e segure no campo e escolha Colar')}},
+  g2CadCopy:d=>{const e=(cad()[d.b]||{})[d.id];if(e&&e.pac&&g2Copy(e.pac.replace(/\*\*/g,'')))toast('Explicação copiada')},
+  g2CadOpen:()=>{closeSheet();ui.screen='caderno';render();window.scrollTo(0,0)},
+  g2CadDel:d=>{const C=cad();if(!C[d.b]||!C[d.b][d.id])return;const s0=snap();delete C[d.b][d.id];save(1);toast('Apagado do caderno',s0)},
+  g2CadQ:d=>{ui.cadQ=d.v||'';render()}});
+S.caderno=()=>{const C=cad(),q=norm(ui.cadQ||'');const items=[];Object.entries(C).forEach(([b,o])=>Object.entries(o).forEach(([id,e])=>items.push({b,id,e})));
+  const f=items.filter(x=>!q||norm([x.e.res,x.e.apl,x.e.pac].join(' ')).includes(q));
+  const byB={};f.forEach(x=>{(byB[x.b]=byB[x.b]||[]).push(x)});
+  const h=`<div class="top g2top"><button class="ib" data-a="go" data-to="estudos" aria-label="Voltar">${ic('chevL',20)}</button>${hIcons()}</div>`;
+  const b=`<div class="g2 g2cad"><div class="g2hi"><div class="g2date">estudos · ${items.length} ${items.length===1?'página':'páginas'}</div><h1 class="g2h1">caderno <em>de prática</em></h1><span class="g2hand">do livro pro consultório</span></div>
+  ${items.length?`<input class="g2in g2search" placeholder="buscar: proteína, déficit, fome…" value="${esc(ui.cadQ||'')}" oninput="clearTimeout(window._cq);window._cq=setTimeout(()=>{ui.cadQ=this.value;render();const i=document.querySelector('.g2search');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`:''}
+  ${Object.entries(byB).map(([bid,L])=>{const m=ebMeta(bid)||{};L.sort((a,c)=>(a.e.c-c.e.c)||(a.e.p-c.e.p));return `<div class="g2sec">${esc(m.title||m.t||bid)}</div>${L.map(({id,e})=>`<details class="g2card g2ce"><summary><div class="grow"><b>${e.p?'página '+e.p:'trecho'} · ${esc(((m.ch||[])[e.c])||'cap. '+(e.c+1))}</b><small>${esc((e.res||e.apl||'').replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,90))}…</small></div>${ic('chevD',16)}</summary>
+    ${g2CadBlock(e,'res','resumo',{b:bid,id})}${g2CadBlock(e,'apl','na minha prática',{b:bid,id})}${g2CadBlock(e,'pac','pra explicar pro paciente',{b:bid,id})}
+    <div class="g2row" style="justify-content:space-between;margin-top:10px"><button class="btn sm" data-a="ebRead" data-b="${bid}" data-c="${e.c}" data-i="${e.k||0}">${ic('book',14)} voltar pro livro</button><button class="g2off" data-a="g2CadDel" data-b="${bid}" data-id="${id}">apagar</button></div></details>`).join('')}`}).join('')||`<div class="g2card"><small style="line-height:1.5;display:block">${items.length?'Nada encontrado com essa busca.':'Abra um e-book e toque em <b>levar pra prática</b>. O que você guardar aparece aqui, separado por livro, com a explicação pronta pra mandar pras pacis.'}</small></div>`}
+  </div>`;return {h,b}};
+/* atalho do caderno na tela de estudos */
+{const _st=S.estudos;S.estudos=()=>{const r=_st();if(ui.stTr||(ui.stTab||'hoje')!=='hoje'||ui.ebB)return r;let n=0;Object.values(cad()).forEach(o=>n+=Object.keys(o).length);
+  const card=`<button class="g2card g2row g2cadc" data-a="g2CadOpen"><span class="g2ib">${ic('sparkle2',20,1.6)}</span><div class="grow"><b>Caderno de prática</b><small>${n?n+(n===1?' página guardada':' páginas guardadas')+' · resumo, prática e paciente':'do livro pro consultório, com a ajuda do Claude'}</small></div>${ic('chevR',16)}</button>`;
+  const k='<div class="hero">';r.b=r.b.includes(k)?r.b.replace(k,card+k):card+r.b;return r}}
+(function(){const st=document.createElement('style');st.textContent=`
+#g2prat{all:unset;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:41;display:flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:var(--deep,#5e1b2c);color:#fff;font:500 13px Poppins,sans-serif;box-shadow:0 10px 24px rgba(94,27,44,.3);cursor:pointer}
+#g2prat svg{color:var(--g2gold,#d2b27a)}
+.g2pr{gap:12px}.g2pr h3{font-family:var(--serif);font-weight:400;color:var(--deep);font-size:24px}
+.g2ta{all:unset;box-sizing:border-box;display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:300 14px/20px Poppins,sans-serif;color:var(--ink);background:var(--bg);white-space:pre-wrap}
+.g2pr .g2btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.g2cb{margin-top:10px;padding:12px;border-radius:14px;background:var(--bg)}
+.g2cb.pac{background:#fff7e6}
+.g2cbt{font-size:13px;line-height:20px;color:var(--ink);margin-top:6px;font-weight:300}.g2cbt b{font-weight:500}
+.g2cadc{margin-bottom:12px}
+.g2ce summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}.g2ce summary::-webkit-details-marker{display:none}
+.g2ce summary b{display:block;font-size:13px;font-weight:500}.g2ce[open] summary svg{transform:rotate(180deg)}
+.g2search{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--g2paper)}
 `;document.head.appendChild(st)})();
 if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
 
