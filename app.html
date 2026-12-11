@@ -1402,6 +1402,24 @@ nav.sbnav .sbexp{display:none}
   body.hasrail .btnrow{flex-wrap:wrap}
   body.sbopen nav.sbnav .sbsec{font-size:9.5px!important;letter-spacing:.18em!important;opacity:.6!important;padding:16px 12px 4px!important}
 }
+
+/* esconder menu */
+nav.sbnav .sbhide{display:flex!important;align-items:center}
+#sbShow{display:none}
+body.sbhidden nav.bar.sbnav{transform:translateX(-110%)!important;pointer-events:none}
+body.sbhidden.sbopen nav.bar.sbnav{transform:none!important;pointer-events:auto}
+body.sbhidden{padding-left:0!important}
+body.sbhidden #sbShow{display:grid;place-items:center;position:fixed;z-index:58;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,#fff 85%,var(--bg));color:var(--rose-d);box-shadow:0 6px 18px rgba(58,42,46,.12);left:14px;bottom:calc(22px + env(safe-area-inset-bottom));cursor:pointer;padding:0}
+body.sbhidden.sbopen #sbShow{display:none}
+@media (min-width:900px){
+  body.sbhidden #ebBar{left:0!important}
+  nav.bar.sbnav .sbhide{position:absolute!important;top:27px;right:12px;width:30px!important;height:30px!important;padding:0!important;justify-content:center!important;border-radius:9px!important;color:var(--muted)!important;background:transparent!important}nav.bar.sbnav .sbhide span{display:none!important}nav.bar.sbnav .sbhide:before{display:none!important}
+  body.sbhidden #sbShow{left:18px;top:22px;bottom:auto}
+}
+@media (max-width:899px){
+  body:not(.sbopen) nav.sbnav .sbhide span{display:none!important}body:not(.sbopen) nav.sbnav .sbhide{width:40px!important;height:30px!important;justify-content:center!important;padding:0!important;color:var(--muted)!important;margin:0 0 2px!important;flex:none}
+  body.sbopen nav.sbnav .sbhide{display:none!important}
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -4914,7 +4932,7 @@ function sbNavHTML(scr,cur){
     ['consultório',[['pacientes','Pacientes','user',isNutri()],['depo','Depoimentos','heart',isNutri()],['ideias','Conteúdo','spark',isNutri()]]]];
   const act=k=>k===scr||(k==='desafio'&&scr==='desafioAdmin')||(k==='alimentacao'&&scr==='cardapio')||(k==='listas'&&scr==='lista');
   const av=state.avatar?`<img src="${state.avatar}" alt="">`:esc((state.name||'A').charAt(0).toUpperCase());
-  return `<div class="sbtop"><div class="side-logo">${logoFull(34)}</div><button class="sbx" data-a="sbClose" aria-label="Fechar menu">${ic('x',20,2)}</button></div><button class="sbexp" data-a="sbOpen" aria-label="Abrir menu completo">${ic('hamb',20,1.7)}</button>
+  return `<div class="sbtop"><div class="side-logo">${logoFull(34)}</div><button class="sbx" data-a="sbClose" aria-label="Fechar menu">${ic('x',20,2)}</button></div><button class="sbexp" data-a="sbOpen" aria-label="Abrir menu completo">${ic('hamb',20,1.7)}</button><button class="sbhide" data-a="sbHide" title="Esconder menu" aria-label="Esconder menu">${ic('chevL',18,1.7)}<span>Esconder menu</span></button>
   <button class="fab" data-a="sheet" data-s="fab" aria-label="Adicionar">${ic('plus',22,2)}<span class="fabl">Adicionar</span></button>
   ${G.map(([t,L])=>{const it=L.filter(x=>x[3]);if(!it.length)return '';return `<div class="sbsec">${t}</div>`+it.map(([k,l,i])=>`<button class="${act(k)?'on':''}" data-a="go" data-to="${k}" title="${l}" aria-label="${l}">${ic(i,19,1.6)}<span>${l}</span></button>`).join('')}).join('')}
   <div class="sbfoot"><button class="sbme ${scr==='menu'?'on':''}" data-a="go" data-to="menu"><span class="sbav">${av}</span><span class="grow"><b>${esc(state.name||'Você')}</b><small>perfil, funções e ajustes</small></span></button></div>`}
@@ -4930,6 +4948,14 @@ Object.assign(A,{sbOpen:()=>{document.body.classList.add('sbopen');const n=$('#n
 {let x0=null,y0=null,op=false;
   document.addEventListener('touchstart',e=>{const t=e.touches[0];op=document.body.classList.contains('sbopen');if(window.innerWidth>=900||document.querySelector('.ov'))return x0=null;if(op||t.clientX<22){x0=t.clientX;y0=t.clientY}else x0=null},{passive:true});
   document.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;if(dy>60)return;if(!op&&dx>60)A.sbOpen();else if(op&&dx<-60)sbClose()},{passive:true})}
+
+/* esconder / mostrar o menu lateral (lembra a escolha neste aparelho) */
+function sbHidden(){try{return localStorage.getItem('go-sbhide')==='1'}catch(e){return false}}
+function sbApplyHide(){const h=sbHidden(),navOn=$('#nav')&&$('#nav').style.display!=='none';document.body.classList.toggle('sbhidden',h&&navOn);
+  let b=document.getElementById('sbShow');if(!b){b=document.createElement('button');b.id='sbShow';b.dataset.a='sbShow';b.setAttribute('aria-label','Mostrar menu');b.title='Mostrar menu';b.innerHTML=ic('hamb',20,1.8);document.body.appendChild(b)}}
+Object.assign(A,{sbHide:()=>{try{localStorage.setItem('go-sbhide','1')}catch(e){}document.body.classList.remove('sbopen');sbApplyHide();toast('Menu escondido. Toque no ≡ no canto pra trazer de volta')},
+  sbShow:()=>{try{localStorage.removeItem('go-sbhide')}catch(e){}sbApplyHide()}});
+{const _sar=sbAfterRender;sbAfterRender=function(){_sar.apply(this,arguments);sbApplyHide()}}
 </script>
 </body>
 </html>
