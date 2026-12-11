@@ -5180,6 +5180,7 @@ sbNavHTML=function(){return ''};
 (function(){const st=document.createElement('style');st.textContent=`
 :root{--g2a:#f3e6e2;--g2b:#eadbc0;--g2c:#efe6da;--g2paper:#fbf8f3;--g2gold:#d2b27a}
 body.g2on{padding-bottom:110px}
+body.g2on #main{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
 body:has(#ov.show) #g2bar,#ov.show~#g2bar{display:none!important}
 body.g2on #nav{display:none!important}
 body.g2on #main,body.g2on #hdr{margin-left:auto!important;margin-right:auto!important}
@@ -5393,6 +5394,65 @@ function cyMoodCard(){const c=cyc(),{P}=cyStats();if(!P.length)return '';const t
 .cymr b{font-weight:400;font-size:15px;text-align:center}.cymr small{color:var(--muted);font-size:10px}
 .cyint2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .cyint2 small{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}.cyint2 b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--deep)}
+`;document.head.appendChild(st)})();
+if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
+
+
+/* ====================== GO! 2 · Tempo com Deus (devocional enxuto) e Estudos "continuar" ====================== */
+function g2BibName(id){const x=(typeof BB!=='undefined'?BB:[]).find(b=>b[0]===id);return x?x[1]:id}
+function g2BibCh(id){const x=(typeof BB!=='undefined'?BB:[]).find(b=>b[0]===id);return x?x[2]:0}
+{const _dv=S.devocional;S.devocional=()=>{const r=_dv();const t=today();
+  if(ui.devoTab!=='hoje'||(ui.devoDate&&ui.devoDate!==t)||ui.g2DevoFull)return r;
+  const b=bib(),last=b.last||{b:'pv',c:1},tot=g2BibCh(last.b)||1,e=dEntry(t);
+  const hAnc=g2Anch().find(x=>/devoc|biblia|deus|oracao/.test(norm(x.name))),done=hAnc?hDone(hAnc,t):hasDevo(t);
+  let nHl=0;Object.values(b.hl||{}).forEach(o=>nHl+=Object.keys(o||{}).length);
+  const notes=[];Object.entries(b.notes||{}).forEach(([k,L])=>(L||[]).forEach(n=>notes.push({k,n})));notes.sort((a,c)=>(c.n.at||'').localeCompare(a.n.at||''));
+  const nb=notes.slice(0,4).map(({k,n},i)=>{const [bk,ch]=k.split('.');return `<button class="g2bil" style="transform:rotate(${i%2?1.6:-1.4}deg);background:${i%2?'var(--g2a)':'#fff7e6'}" data-a="g2BibGo" data-b="${bk}" data-c="${ch}" data-v="${n.v}"><span class="g2tape g2tapeg"></span><small>${esc(g2BibName(bk))} ${ch}:${n.v}${n.to&&n.to!==n.v?'-'+n.to:''}</small><span>${esc(n.text)}</span></button>`}).join('');
+  const tabs=`<div class="seg g2seg">${[['hoje','Hoje'],['biblia','Bíblia'],['diario','Diário'],['conquistas','Conquistas']].map(([k,l])=>`<button class="${k==='hoje'?'on':''}" data-a="devoTab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  r.b=`${tabs}<div class="g2 g2devo">
+  <div class="g2row" style="justify-content:space-between"><div><div class="g2date">tempo com Deus</div><h1 class="g2h1">um versículo <em>por vez</em></h1></div><span class="g2pill2 ${done?'on':''}">${done?ic('check',12,3)+' feito hoje':ic('star2',12,1.6)+' 1 versículo já conta'}</span></div>
+  <div class="g2hero g2bibc"><span class="g2spark">${ic('star2',16,1.4)}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><div class="g2k">continuar a leitura</div><div class="g2ht" style="font-size:24px">${esc(g2BibName(last.b))} ${last.c}</div><div class="g2row" style="gap:10px"><div class="g2bar" style="flex:1;margin:0;background:rgba(255,255,255,.2)"><i style="width:${Math.round(last.c/tot*100)}%;background:var(--g2gold)"></i></div><small style="color:#fff;opacity:.85">cap. ${last.c} de ${tot}</small></div><button class="g2bbtn" data-a="g2BibGo" data-b="${last.b}" data-c="${last.c}">${ic('book',16,1.8)} abrir a Bíblia</button></div></div>
+  <div class="g2row" style="justify-content:space-between"><b style="font-size:14px;font-weight:500">Suas anotações</b><small>${nHl} ${nHl===1?'grifo':'grifos'} · ${notes.length} ${notes.length===1?'nota':'notas'}</small></div>
+  ${nb?`<div class="g2bils">${nb}</div>`:`<div class="g2card"><small>Grife um versículo ou escreva na margem da Bíblia. Suas notas aparecem aqui como bilhetinhos.</small></div>`}
+  <label class="g2falou"><span class="sr">O que Deus falou comigo hoje</span><textarea rows="1" data-g2devo="${t}" placeholder="o que Deus falou comigo hoje…">${esc(e.understood||'')}</textarea><small>opcional</small></label>
+  <button class="g2lnk" data-a="g2DevoFull">abrir o devocional completo (versículo, oração, aplicação…)</button>
+  </div>`;
+  return r}}
+{const _t=A.devoTab;A.devoTab=d=>{ui.g2DevoFull=false;return _t(d)}}
+{const _g=A.go;A.go=d=>{if(d.to==='devocional')ui.g2DevoFull=false;return _g(d)}}
+Object.assign(A,{
+  g2BibGo:d=>{const t=today(),h=g2Anch().find(x=>/devoc|biblia|deus|oracao/.test(norm(x.name)));if(h&&!hDone(h,t)){h.log[t]=Date.now();state.activeDays[t]=true}bGoTo(d.b,d.c,d.v||0)},
+  g2DevoFull:()=>{ui.g2DevoFull=true;render();window.scrollTo(0,0)}});
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.g2devo)return;const d=el.dataset.g2devo,en=dEntry(d);en.understood=el.value;try{devoMarkHabit(d)}catch(er){}saveQuiet();el.style.height='auto';el.style.height=el.scrollHeight+'px'});
+
+/* Estudos: continuar de onde parou */
+function g2EbLast(){try{if(!EB||!EB.cat)return null;let best=null;EB.cat.forEach(m=>{const bk=ebBk(m.id),ds=Object.values(bk.read||{}).filter(x=>typeof x==='string').sort();const when=ds[ds.length-1]||'';if(bk.last!=null&&(!best||when>best.when))best={m,bk,when}});return best}catch(e){return null}}
+{const _st=S.estudos;S.estudos=()=>{const r=_st();if(ui.stTr||(ui.stTab||'hoje')!=='hoje'||ui.ebB)return r;const L=g2EbLast();if(!L)return r;const {m,bk,when}=L,p=Math.round(ebProg(m.id)*100),nh=Object.keys(bk.hl||{}).length,hs=bk.hs?Object.values(bk.hs).reduce((a,o)=>a+Object.keys(o||{}).length,0):0;
+  const ch=m.ch&&m.ch[bk.last]?m.ch[bk.last]:'capítulo '+(bk.last+1);
+  const card=`<button class="g2card g2row g2cont" data-a="ebRead" data-b="${m.id}" data-c="${bk.last}"><span class="g2book"><b>${esc(m.title||m.t||'')}</b><i></i></span><div class="grow"><div class="g2k2">continuar</div><b style="font-size:15px;font-weight:500;line-height:20px">${esc(ch)}</b><div class="g2row" style="gap:8px;margin-top:6px"><div class="g2bar thin" style="flex:1;margin:0"><i style="width:${p}%"></i></div><small>${p}%</small></div><small>${nh+hs?(nh+hs)+' grifos · ':''}${when?'parou em '+fmtD(when):''}</small></div></button>`;
+  const k='<div class="hero">';r.b=r.b.includes(k)?r.b.replace(k,card+k):card+r.b;return r}}
+
+(function(){const st=document.createElement('style');st.textContent=`
+.g2seg{margin-bottom:14px}
+.g2devo .g2h1{font-size:26px;line-height:31px}
+.g2pill2{display:inline-flex;align-items:center;gap:6px;background:var(--g2a);border-radius:999px;padding:7px 12px;font-size:11px;color:var(--rose-d);flex:none}
+.g2pill2.on{background:var(--deep);color:#fff}
+.g2bibc{align-items:stretch}
+.g2bbtn{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--bg);color:var(--deep);font:500 13px Poppins,sans-serif}
+.g2bils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding-top:6px}
+.g2bil{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:16px;padding:14px 13px 15px;box-shadow:0 6px 14px rgba(94,27,44,.08);display:flex;flex-direction:column;gap:6px}
+.g2bil small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-d);font-weight:500}
+.g2bil>span:last-child{font-family:'Kalam',cursive;font-size:14px;line-height:19px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.g2tapeg{background:rgba(184,146,74,.35);width:52px;margin-left:-26px;transform:rotate(4deg)}
+.g2falou{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;border:1px dashed var(--line);background:var(--g2paper)}
+.g2falou textarea{all:unset;flex:1;font-family:'Kalam',cursive;font-size:15px;line-height:20px;color:var(--ink);white-space:pre-wrap;min-height:20px}
+.g2falou textarea::placeholder{color:var(--muted)}
+.g2lnk{all:unset;cursor:pointer;text-align:center;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.g2cont{margin-bottom:14px;gap:14px}
+.g2book{width:62px;height:84px;border-radius:9px;background:var(--deep);flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:8px;box-sizing:border-box}
+.g2book b{font-family:var(--serif);font-weight:400;font-size:10px;line-height:12px;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.g2book i{height:1px;background:var(--g2gold)}
 `;document.head.appendChild(st)})();
 if(typeof ui!=='undefined'&&ui.ready)try{render()}catch(e){}
 
