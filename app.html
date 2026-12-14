@@ -1443,6 +1443,40 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
   body:not(.sbopen) nav.sbnav .sbtgl{display:grid!important;place-items:center;width:40px!important;height:34px!important;padding:0!important;border-radius:12px!important;color:var(--muted)!important;background:transparent!important}
   body.sbtg:not(.sbhidden) #sbShow{display:none!important}
 }
+
+/* ===== GO! no notebook: menu lateral + home em duas colunas ===== */
+#g2bar .g2blogo,#g2bar .g2ml{display:none}
+@media (min-width:1000px){
+  body.g2on{padding-left:240px!important;padding-bottom:40px!important}
+  body.g2on #main{padding-bottom:60px!important}
+  #g2bar{left:0!important;top:0!important;bottom:0!important;transform:none!important;width:240px!important;height:100vh!important;border-radius:0!important;border:0!important;border-right:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;box-shadow:none!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;padding:28px 16px 24px!important;gap:2px!important;background:color-mix(in srgb,#fff 50%,var(--bg))!important}
+  #g2bar .g2blogo{display:flex!important;flex-direction:row!important;align-items:center;width:auto!important;padding:0 10px 30px!important;gap:0!important}
+  #g2bar .g2blogo .wm{color:var(--deep)}
+  #g2bar button:not(.g2blogo){flex-direction:row!important;justify-content:flex-start!important;width:auto!important;gap:12px!important;font-size:14px!important;padding:11px 14px!important;border-radius:12px;color:var(--muted);letter-spacing:.005em;position:relative}
+  #g2bar button:not(.g2blogo):not(.g2mid):hover{background:color-mix(in srgb,var(--rose-l) 55%,transparent);color:var(--ink)}
+  #g2bar button.on:not(.g2mid){background:color-mix(in srgb,var(--rose-l) 85%,transparent);color:var(--deep)!important;font-weight:500}
+  #g2bar button.on:not(.g2mid):before{content:'';position:absolute;left:-16px;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--deep)}
+  #g2bar .g2mid{order:9;margin:auto 0 0!important;height:46px!important;width:auto!important;border-radius:14px!important;border:0!important;justify-content:center!important;gap:10px!important;box-shadow:0 8px 20px rgba(94,27,44,.22)!important;color:#fff!important;font-size:14px!important}
+  #g2bar .g2mid .g2ml{display:inline}
+  body.g2on #hdr .g2logo{visibility:hidden}
+  body.g2on #main,body.g2on #hdr{max-width:1080px!important;padding-left:48px!important;padding-right:48px!important}
+  .g2{max-width:880px!important}
+  .g2.g2home{max-width:1080px!important;display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:28px;row-gap:16px;align-items:start;grid-auto-flow:row dense}
+  .g2home>*{min-width:0}
+  .g2home>.g2hi{grid-column:1/-1}
+  .g2home>.g2close{grid-column:2}
+  .g2home>.g2hero,.g2home>.g2tiles,.g2home>.g2short,.g2home>.g2two{grid-column:1}
+  .g2home>.g2extra{grid-column:2;grid-row:span 4}
+  .g2home .g2h1{font-size:38px;line-height:44px}
+  .g2home .g2hand1{position:absolute;right:0;bottom:4px;margin:0}
+}
+
+#g2bar .g2bsec,#g2bar .g2bpin{display:none}
+@media (min-width:1000px){
+  #g2bar .g2bsec{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:.7;padding:22px 14px 6px;font-weight:500}
+  #g2bar .g2bpin{display:flex!important;font-size:13.5px!important;padding:8px 14px!important}
+  .g2home>.g2short{display:none!important}
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -5171,7 +5205,7 @@ Object.assign(A,{
 const G2TABS=[['home','Hoje','home'],['treinos','Treino','dumb'],['noite','','moon'],['ritmo','Semana','chart'],['gaveta','Gaveta','grid']];
 function g2TabOf(s){if(['home','treinos','noite','ritmo','gaveta'].includes(s))return s;if(s==='vb')return 'ritmo';return 'gaveta'}
 function g2Bar(){let b=document.getElementById('g2bar');if(!b){b=document.createElement('nav');b.id='g2bar';b.setAttribute('aria-label','Navegação');document.body.appendChild(b)}
-  const cur=g2TabOf(ui.screen);b.innerHTML=G2TABS.map(([k,l,i])=>k==='noite'?`<button class="g2mid ${cur===k?'on':''}" data-a="go" data-to="noite" aria-label="Fechar o dia">${ic('moon',21,1.8)}</button>`:`<button class="${cur===k?'on':''}" data-a="go" data-to="${k}" aria-label="${l}">${ic(i,22,1.7)}<span>${l}</span></button>`).join('');return b}
+  const cur=g2TabOf(ui.screen);b.innerHTML=`<button class="g2blogo" data-a="go" data-to="home" aria-label="GO!">${logoFull(30)}</button>`+G2TABS.map(([k,l,i])=>k==='noite'?`<button class="g2mid ${cur===k?'on':''}" data-a="go" data-to="noite" aria-label="Fechar o dia">${ic('moon',21,1.8)}<span class="g2ml">fechar o dia</span></button>`:`<button class="${cur===k?'on':''}" data-a="go" data-to="${k}" aria-label="${l}">${ic(i,22,1.7)}<span>${l}</span></button>`).join('')+(()=>{try{const P=g2Pins();if(!P.length)return '';return `<div class="g2bsec">atalhos</div>`+P.map(k=>{const [l,i,a]=G2ALL[k];return `<button class="g2bpin ${ui.screen===k?'on':''}" data-a="${a}" ${a==='go'?`data-to="${k}"`:''} aria-label="${l}">${ic(i,18,1.6)}<span>${l}</span></button>`}).join('')}catch(e){return ''}})();return b}
 sbNavHTML=function(){return ''};
 {const _sar=sbAfterRender;sbAfterRender=function(){try{_sar.apply(this,arguments)}catch(e){}document.querySelectorAll('#hdr .hamb').forEach(x=>x.remove());const fm=document.getElementById('fabm');if(fm)fm.style.display='none';document.body.classList.remove('hasrail','sbtg','sbhidden','sbopen');document.body.classList.add('g2on');const sh=document.getElementById('sbShow');if(sh)sh.style.display='none';g2Bar().style.display=''}}
 {const _r=render;render=function(){_r.apply(this,arguments);const n=document.getElementById('nav'),b=document.getElementById('g2bar');if(n&&n.style.display==='none'){if(b)b.style.display='none';document.body.classList.remove('g2on')}}}
