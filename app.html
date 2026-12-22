@@ -1607,6 +1607,7 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
   .y7pl .y7foco{grid-column:1}.y7pl .y7agd{grid-column:2}
   .y7h1{font-size:48px}
 }
+.y7back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:11px 14px;border-radius:14px;border:1px solid #E8DCCB;background:#FBF7F3;color:#8B6A5B;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5111,7 +5112,7 @@ I.hamb='<path d="M4 7h16M4 12h16M4 17h10"/>';
 function sbNavHTML(scr,cur){
   const dz=typeof DZ!=='undefined'&&DZ&&DZ.c;
   const G=[
-    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
+    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
     ['corpo e saúde',[['saude','Saúde','heart',on('saude')],['treinos','Treinos','dumb',on('treinos')],['alimentacao','Alimentação','apple',1]]],
     ['crescimento',[['estudos','Estudos','cap',on('estudos')],['leitura','Leitura','book',on('leitura')],['devocional','Devocional','devo',on('devocional')],['metas','Metas e selos','target',on('metas')],['desafio','Desafio','trophy',!!dz]]],
     ['organização',[['financas','Finanças','wallet',on('financas')],['listas','Listas','list',on('listas')]]],
@@ -5273,7 +5274,7 @@ Object.assign(A,{
   y27del:d=>{const s=snap(),Y=y7();Y.goals=Y.goals.filter(x=>x.id!==d.id);ui.screen='y27';save(1);toast('Meta apagada',s)},
   y27mode:d=>{state.settings.g27=d.v==='1';save(1);toast(d.v==='1'?'Início com o GO! 2027':'Início clássico de volta')},
   y27cover:()=>y7coverPick()});
-{const _hy=S.home;S.home=()=>{if(g27On()){try{return y7Home()}catch(e){try{goErr(e,'y7Home')}catch(_){}}}return _hy()}}
+{const _hy=S.home;S.home=()=>{if(g27On()){try{return y7Home()}catch(e){try{goErr(e,'y7Home')}catch(_){}}}const r=_hy();if(r&&(state.settings||{}).g27===false&&typeof r.b==='string')r.b=`<button class="y7back" data-a="y27mode" data-v="1">${ic('target',15)} Voltar pro GO! 2027</button>`+r.b;return r}}
 {const _rr=render;render=function(){try{if(state&&state._uid===NUTRI_UID&&state.onboarded&&!(state.settings||{})._r27){state.settings._r27=1;state.settings.palette='rosa27';if(state.settings.g27==null)state.settings.g27=true;state.updatedAt=Date.now();writeLocal();setTimeout(()=>{try{pushRemote()}catch(e){}},1200)}}catch(e){}return _rr.apply(this,arguments)}}
 const Y7FR=["Disciplina é lembrar do que você quer.","Você não precisa de motivação. Precisa do próximo passo.","O corpo que você quer está nas escolhas de hoje.","Constância vence intensidade.","Quem você quer ser em dezembro começa hoje.","Sua rotina é o seu futuro em câmera lenta.","Você já passou por dias piores e chegou até aqui.","Comece com o que tem. Ajuste no caminho.","Cada check de hoje é um voto na mulher que você está virando.","Não espere segunda-feira. Hoje também conta.","Cuidar de você é base, não luxo.","Quando cansar, descanse. Só não desista.","Faça hoje o que o seu eu de amanhã vai agradecer.","Devagar também chega.","Sua única concorrente é quem você foi ontem.","O que você repete, você vira.","Coragem é fazer mesmo com medo.","Você não precisa ver a escada toda. Só o próximo degrau.","Dias ruins não apagam semanas boas.","Promessa feita a si mesma também é promessa.","Menos culpa, mais constância.","Planejar é cuidar do seu tempo com carinho.","Ninguém vai viver os seus sonhos por você.","Seu ritmo é válido.","Escolha o que te aproxima, não o que te distrai.","Hoje: um pouco melhor que ontem.","Foco no processo. O resultado vem.","Uma coisa de cada vez, bem feita.","Seja a mulher que cumpre o que combina com ela mesma.","Grandes metas, passos pequenos.","A vida que você quer cabe numa rotina possível.","Respira. Você está no caminho.","Sem segredo: o simples, feito todo dia.","Termine o dia orgulhosa de uma coisa só.","Recomeçar também é avançar.","Você é capaz de coisas que ainda nem imagina.","Deus no centro, o resto se organiza.","Feito todo dia vence perfeito de vez em quando.","Você não está atrasada. Está no seu tempo.","Seja gentil com você e firme com seus planos."];
 const SF_KEY='go-selfie-cache';
