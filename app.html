@@ -1663,6 +1663,11 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
 .qsstrip.txt{flex-direction:column;gap:6px;text-align:left}
 .qsstrip.txt span{width:auto;max-width:none;background:none;box-shadow:none;padding:0;transform:none}
 @media (min-width:1000px){.qsgrid{columns:4;column-gap:22px}.qsplay{flex-direction:row;align-items:center}.qspph{height:100%;padding:40px}.qsptx{flex:0 0 38%;text-align:left}.qsdots{position:absolute;left:0;right:0;bottom:0}}
+.y7pl .qshome{border-top:0;padding-top:0}
+.y7pl .qsstrip{overflow-x:auto;scrollbar-width:none;padding:12px 6px 10px}
+.y7pl .qsstrip::-webkit-scrollbar{display:none}
+.y7pl .qsstrip span{width:28%;max-width:130px}
+@media (min-width:1000px){.y7pl .qshome{grid-column:1/-1}.y7pl .qsstrip span{width:150px;max-width:150px}.y7pl .y7scrap{grid-row:3 / span 2}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5404,8 +5409,8 @@ Object.assign(A,{
   qsDel:d=>{const s=snap(),Y=y7();Y.board=qsL().filter(x=>x.id!==d.id);closeSheet();save(1);toast('Tirado do quadro',s);if(sb&&session)sb.storage.from('diario').remove([`${session.user.id}/sonhos/${d.id}.jpg`]).catch(()=>{})},
   qsPlay:()=>qsPlay(),
   qsWall:()=>{qsWall().catch(e=>{toast('Não consegui montar a imagem agora');try{goErr(e,'qsWall')}catch(_){}})}});
-{const _yh=y7Home;y7Home=function(){const r=_yh();try{const L=qsL();qsFetch();const ph=L.filter(d=>qsSrc(d)).slice(0,6);const card=`<section class="y7sec qshome"><div class="y7hd"><h2>Quadro dos sonhos</h2><button class="y7lnk" data-a="go" data-to="sonhos">${L.length?'ver o quadro':'montar'}</button></div>${ph.length?`<button class="qsstrip" data-a="go" data-to="sonhos">${ph.map((d,i)=>`<span style="--r:${[-3,2,-1.5,2.5,-2,1.5][i]}deg"><img src="${qsSrc(d)}" alt=""></span>`).join('')}</button>`:L.length?`<button class="qsstrip txt" data-a="go" data-to="sonhos">${L.slice(0,3).map(d=>`<span class="y7pt">${esc(d.title)}</span>`).join('')}</button>`:`<button class="qsstrip txt" data-a="sheet" data-s="sonho"><span class="y7pt">Cole aqui o que você quer viver em 2027 ✦</span></button>`}</section>`;
-  const k=r.b.indexOf('<section class="y7sec"><div class="y7hd"><h2>Metas');r.b=k>=0?r.b.slice(0,k)+card+r.b.slice(k):r.b.replace(/<\/div>$/,card+'</div>')}catch(e){}return r}}
+{const _yh=y7Home;y7Home=function(){const r=_yh();try{const L=qsL();qsFetch();const ph=L.filter(d=>qsSrc(d)).slice(0,12);const card=`<section class="y7sec qshome"><div class="y7hd"><h2>Quadro dos sonhos</h2><button class="y7lnk" data-a="go" data-to="sonhos">${L.length?'ver o quadro':'montar'}</button></div>${ph.length?`<button class="qsstrip" data-a="go" data-to="sonhos">${ph.map((d,i)=>`<span style="--r:${[-3,2,-1.5,2.5,-2,1.5][i%6]}deg"><img src="${qsSrc(d)}" alt=""></span>`).join('')}</button>`:L.length?`<button class="qsstrip txt" data-a="go" data-to="sonhos">${L.slice(0,3).map(d=>`<span class="y7pt">${esc(d.title)}</span>`).join('')}</button>`:`<button class="qsstrip txt" data-a="sheet" data-s="sonho"><span class="y7pt">Cole aqui o que você quer viver em 2027 ✦</span></button>`}</section>`;
+  const mk='<div class="y7 y7pl">';r.b=r.b.indexOf(mk)===0?mk+card+r.b.slice(mk.length):card+r.b}catch(e){}return r}}
 </script>
 </body>
 </html>
