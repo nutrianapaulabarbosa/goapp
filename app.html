@@ -1608,6 +1608,61 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
   .y7h1{font-size:48px}
 }
 .y7back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:11px 14px;border-radius:14px;border:1px solid #E8DCCB;background:#FBF7F3;color:#8B6A5B;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+/* ===== Quadro dos sonhos ===== */
+.qs{display:flex;flex-direction:column;gap:16px;padding-bottom:120px}
+.qs button{font:inherit;color:inherit;cursor:pointer}
+.qsbar{display:flex;align-items:center;gap:12px;font-size:12px;color:#8B6A5B}
+.qsbar i{flex:1;height:4px;border-radius:2px;background:#EDE3DA;overflow:hidden}.qsbar b{display:block;height:100%;background:#8B6A5B;border-radius:2px}
+.qsacts{display:flex;gap:8px;flex-wrap:wrap}
+.qsbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #E8DCCB;background:#FBF7F3;border-radius:20px;padding:9px 14px;font-size:13px!important;color:#5E4B42!important}
+.qsbtn.p{background:#8B6A5B;border-color:#8B6A5B;color:#fff!important}
+.qschips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+.qschips button{flex:none;border:1px solid #E8DCCB;background:transparent;border-radius:16px;padding:5px 12px;font-size:12px!important;color:#6E5A50!important}
+.qschips button.on{background:#EFD9D5;border-color:#E2C9C1;color:#4A3A33!important}
+.qsgrid{columns:2;column-gap:16px;padding:6px 4px}
+.qsc{break-inside:avoid;display:block;width:100%;margin:0 0 18px;border:0;padding:0;text-align:left;position:relative;transform:rotate(var(--r));background:none}
+.qsc img{display:block;width:100%;height:auto;min-height:120px;object-fit:cover;background:#EFE6DF}
+.qspola{background:#fff;padding:8px 8px 12px;box-shadow:0 8px 20px rgba(110,82,72,.15)}
+.qsfoto img{border-radius:14px}
+.qsfoto{transform:none}
+.qscap{display:block;padding:8px 2px 0}
+.qsc small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8B6A5B;font-weight:500}
+.qstt{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.15;color:#4A3A33;margin-top:2px}
+.qsnota{background:#EFD9D5;padding:22px 14px 16px;box-shadow:0 8px 18px rgba(110,82,72,.12);min-height:120px}
+.qsnota:nth-child(3n){background:#E5E9DE}.qsnota:nth-child(4n){background:#EDE3D3}
+.qsnota .qstt{font-size:22px}
+.qstape{position:absolute;left:50%;top:-8px;width:58px;height:17px;margin-left:-29px;background:rgba(232,220,203,.88);transform:rotate(-3deg);z-index:1}
+.qsgb{display:block;margin-top:8px;font-size:10px;color:#6E5A50}.qsgb>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qsgb i{display:block;height:3px;border-radius:2px;background:rgba(139,106,91,.18);margin-top:4px;overflow:hidden}.qsgb b{display:block;height:100%;background:#8B6A5B}
+.qsc.dn img{filter:saturate(.85)}
+.qsstamp{position:absolute;right:-6px;top:-6px;width:64px;height:64px;border-radius:50%;border:1.5px solid #8B6A5B;background:rgba(251,247,243,.94);color:#8B6A5B;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(12deg);line-height:1.3;z-index:2}
+.qsstamp b{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;letter-spacing:0;font-weight:500;text-transform:none}
+.qsempty{background:#FBF7F3;border:1px dashed #D9C8BC;border-radius:18px;padding:26px 20px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.qsempty small{font-size:13px;color:#6E5A50;line-height:1.55}
+.qspick{display:block;width:100%;aspect-ratio:16/10;border:1px dashed #D9C8BC;border-radius:16px;background:#F6EEE8;overflow:hidden;margin-bottom:14px;padding:0;cursor:pointer;font:inherit;color:#8B6A5B}
+.qspick img{width:100%;height:100%;object-fit:cover;display:block}
+.qspick span{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;font-size:13px}
+.qsdone{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:14px;color:#4A3A33}
+.qsdone input{width:18px;height:18px;accent-color:#8B6A5B}
+.qsdel{display:block;margin:10px auto 0;background:none;border:0;color:#8B6A5B;font:inherit;font-size:12px;cursor:pointer;padding:8px}
+.qsplay{position:fixed;inset:0;z-index:9999;background:#F6EEE8;display:flex;flex-direction:column;cursor:pointer;animation:qsin .35s ease}
+@keyframes qsin{from{opacity:0}to{opacity:1}}
+.qspph{flex:1;min-height:0;padding:max(20px,env(safe-area-inset-top)) 20px 0}
+.qspph img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
+.qsptx{padding:20px 28px 10px;text-align:center}
+.qsptx small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8B6A5B}
+.qsptx h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:34px;line-height:1.1;margin:8px 0 0;color:#4A3A33}
+.qsptx p{font-size:14px;color:#6E5A50;margin:10px auto 0;max-width:420px;line-height:1.5}
+.qsptx em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;color:#8B6A5B;border:1px solid #8B6A5B;border-radius:12px;padding:3px 10px}
+.qsdots{display:flex;justify-content:center;gap:6px;padding:10px 0 max(26px,env(safe-area-inset-bottom))}
+.qsdots i{width:6px;height:6px;border-radius:50%;background:#E2C9C1}.qsdots i.on{background:#8B6A5B;width:18px;border-radius:3px}
+.qsx{position:absolute;right:28px;top:max(28px,calc(env(safe-area-inset-top) + 8px));width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,247,243,.9);color:#4A3A33;display:grid;place-items:center;cursor:pointer}
+.qsstrip{display:flex;gap:10px;width:100%;background:none;border:0;padding:10px 4px 6px;overflow:hidden;cursor:pointer}
+.qsstrip span{flex:none;width:30%;max-width:120px;background:#fff;padding:5px 5px 14px;box-shadow:0 6px 14px rgba(110,82,72,.13);transform:rotate(var(--r))}
+.qsstrip img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.qsstrip.txt{flex-direction:column;gap:6px;text-align:left}
+.qsstrip.txt span{width:auto;max-width:none;background:none;box-shadow:none;padding:0;transform:none}
+@media (min-width:1000px){.qsgrid{columns:4;column-gap:22px}.qsplay{flex-direction:row;align-items:center}.qspph{height:100%;padding:40px}.qsptx{flex:0 0 38%;text-align:left}.qsdots{position:absolute;left:0;right:0;bottom:0}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5112,7 +5167,7 @@ I.hamb='<path d="M4 7h16M4 12h16M4 17h10"/>';
 function sbNavHTML(scr,cur){
   const dz=typeof DZ!=='undefined'&&DZ&&DZ.c;
   const G=[
-    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
+    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['sonhos','Quadro dos sonhos','spark',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
     ['corpo e saúde',[['saude','Saúde','heart',on('saude')],['treinos','Treinos','dumb',on('treinos')],['alimentacao','Alimentação','apple',1]]],
     ['crescimento',[['estudos','Estudos','cap',on('estudos')],['leitura','Leitura','book',on('leitura')],['devocional','Devocional','devo',on('devocional')],['metas','Metas e selos','target',on('metas')],['desafio','Desafio','trophy',!!dz]]],
     ['organização',[['financas','Finanças','wallet',on('financas')],['listas','Listas','list',on('listas')]]],
@@ -5287,6 +5342,70 @@ SH.y27note=()=>{const t=today(),nt=(y7().note||{})[t]||'';return `<h3>pensamento
 F.y27note=v=>{const Y=y7(),t=today();Y.note=Y.note||{};const n=String(v.n||'').trim();if(n)Y.note[t]=n;else delete Y.note[t];closeSheet();save(1)};
 Object.assign(A,{y27day:d=>{ui.screen='agenda';ui.agView='dia';ui.selDay=d.d;render();window.scrollTo(0,0)},y27selfie:()=>sfPick()});
 {const _rp=render;render=function(){try{if(state&&state._uid===NUTRI_UID&&state.onboarded&&!(state.settings||{})._p27){state.settings._p27=1;state.settings._r27=1;state.settings.palette='plan27';if(state.settings.g27==null)state.settings.g27=true;state.updatedAt=Date.now();writeLocal();setTimeout(()=>{try{pushRemote()}catch(e){}},1200)}}catch(e){}return _rp.apply(this,arguments)}}
+
+/* ================= Quadro dos sonhos 2027 ================= */
+const QS_CATS=['Corpo','Carreira','Fé','Casa','Viagens','Amor','Finanças','Eu'];
+const QS_KEY='go-board-cache';
+function qsL(){const Y=y7();Y.board=Y.board||[];return Y.board}
+function qsCache(){try{return JSON.parse(localStorage.getItem(QS_KEY)||'{}')}catch(e){return {}}}
+function qsPut(id,url){const c=qsCache();c[id]=url;const ks=Object.keys(c);while(ks.length>24){delete c[ks.shift()]}try{localStorage.setItem(QS_KEY,JSON.stringify(c))}catch(e){}}
+function qsSrc(d){if(!d.img)return '';const c=qsCache();if(c[d.id])return c[d.id];ui.qsUrl=ui.qsUrl||{};return ui.qsUrl[d.id]||''}
+function qsFetch(){if(!sb||!session)return;ui.qsUrl=ui.qsUrl||{};ui._qsReq=ui._qsReq||{};const c=qsCache(),need=qsL().filter(d=>d.img&&d.img!=='local'&&!c[d.id]&&!ui.qsUrl[d.id]&&!ui._qsReq[d.id]);if(!need.length)return;need.forEach(d=>ui._qsReq[d.id]=1);
+  sb.storage.from('diario').createSignedUrls(need.map(d=>d.img),6*3600).then(({data})=>{(data||[]).forEach((x,i)=>{if(x&&x.signedUrl)ui.qsUrl[need[i].id]=x.signedUrl});if(ui.screen==='sonhos'||ui.screen==='home')render()}).catch(()=>{})}
+function qsResize(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(file)})}
+function qsUpload(d,full){if(!sb||!session)return;fetch(full).then(r=>r.blob()).then(b=>{const p=`${session.user.id}/sonhos/${d.id}.jpg`;return sb.storage.from('diario').upload(p,b,{contentType:'image/jpeg',upsert:true}).then(({error})=>{if(error){toast('A foto ficou só neste aparelho por enquanto');try{goErr(error,'qsUpload')}catch(_){}}else{const x=qsL().find(z=>z.id===d.id);if(x){x.img=p;save(1)}}})}).catch(e=>{try{goErr(e,'qsUpload')}catch(_){}})}
+function qsGoalBar(d){const g=d.goal&&y7().goals.find(x=>x.id===d.goal);if(!g)return '';const c=y7calc(g);return `<span class="qsgb"><span>${esc(g.title)}</span><i><b style="width:${Math.max(3,Math.round(c.pct*100))}%"></b></i></span>`}
+function qsCard(d,i){const src=qsSrc(d),v=src?(i%3===0?'pola':i%3===1?'foto':'pola'):'nota',rot=[-2.5,1.8,-1.2,2.4,-1.8,1.2][i%6];
+  const stamp=d.done?`<span class="qsstamp">realizado<br><b>${d.doneAt?parseISO(d.doneAt).getDate()+'/'+(parseISO(d.doneAt).getMonth()+1):'✦'}</b></span>`:'';
+  if(v==='nota')return `<button class="qsc qsnota ${d.done?'dn':''}" style="--r:${rot}deg" data-a="sheet" data-s="sonho" data-id="${d.id}"><span class="qstape"></span><small>${esc(d.cat||'sonho')}</small><span class="qstt">${esc(d.title)}</span>${qsGoalBar(d)}${stamp}</button>`;
+  return `<button class="qsc qs${v} ${d.done?'dn':''}" style="--r:${rot}deg" data-a="sheet" data-s="sonho" data-id="${d.id}">${v==='pola'?'<span class="qstape"></span>':''}<img src="${src}" alt="" loading="lazy"><span class="qscap"><small>${esc(d.cat||'sonho')}</small><span class="qstt">${esc(d.title)}</span>${qsGoalBar(d)}</span>${stamp}</button>`}
+S.sonhos=()=>{qsFetch();const L=qsL(),f=ui.qsCat||'',ano=new Date().getFullYear()<2027?2027:new Date().getFullYear();
+  const cats=QS_CATS.filter(c=>L.some(d=>d.cat===c)),show=L.filter(d=>!f||d.cat===f),dn=L.filter(d=>d.done).length;
+  const h=`<div class="top"><div class="grow" style="min-width:0"><div class="eyebrow">${ano}</div><h1 class="hi">Quadro dos <span class="script">sonhos</span></h1></div>${hIcons()}</div>`;
+  const bar=L.length?`<div class="qsbar"><span>${dn} de ${L.length} realizado${L.length===1?'':'s'}</span><i><b style="width:${Math.round(dn/L.length*100)}%"></b></i></div>`:'';
+  const acts=`<div class="qsacts"><button class="qsbtn p" data-a="sheet" data-s="sonho">${ic('plus',14)} Novo sonho</button>${L.length?`<button class="qsbtn" data-a="qsPlay">${ic('play',13)} Contemplar</button><button class="qsbtn" data-a="qsWall">${ic('download',14)} Papel de parede</button>`:''}</div>`;
+  const chips=cats.length>1?`<div class="qschips"><button class="${!f?'on':''}" data-a="qsCat" data-c="">Tudo</button>${cats.map(c=>`<button class="${f===c?'on':''}" data-a="qsCat" data-c="${c}">${c}</button>`).join('')}</div>`:'';
+  const grid=show.length?`<div class="qsgrid">${show.map(qsCard).join('')}</div>`:`<div class="qsempty"><span class="y7pt">Tudo o que você quer viver em ${ano} começa aqui.</span><small>Adicione uma foto que te faça sentir o sonho, uma frase curta e, se quiser, ligue a uma meta. O GO! mostra o quanto você já andou.</small></div>`;
+  return {h,b:`<div class="qs">${bar}${acts}${chips}${grid}</div>`}};
+SH.sonho=d=>{const x=qsL().find(z=>z.id===d.id)||{},src=x.id?qsSrc(x):'';ui.qsTmp=null;const G=y7().goals;
+  return `<h3>${x.id?'meu sonho':'novo sonho'}</h3><form data-f="sonho">${hid('id',x.id)}
+  <button type="button" class="qspick" data-a="qsPic">${src?`<img id="qsPrev" src="${src}" alt="">`:`<img id="qsPrev" alt="" style="display:none">`}<span id="qsPh" style="${src?'display:none':''}">${ic('camera',20)} Escolher foto</span></button>
+  ${fld('O sonho',`<input name="title" required maxlength="70" value="${esc(x.title||'')}" placeholder="Ex.: Consultório cheio e CLT no passado">`)}
+  ${fld('Por que isso importa pra mim',`<textarea name="why" rows="2" maxlength="200" placeholder="Opcional, mas ajuda nos dias difíceis">${esc(x.why||'')}</textarea>`)}
+  <div class="two">${fld('Área',`<select name="cat">${QS_CATS.map(c=>`<option ${x.cat===c?'selected':''}>${c}</option>`).join('')}</select>`)}${fld('Ligar a uma meta',`<select name="goal"><option value="">Nenhuma</option>${G.map(g=>`<option value="${g.id}" ${x.goal===g.id?'selected':''}>${esc(g.title)}</option>`).join('')}</select>`)}</div>
+  ${x.id?`<label class="qsdone"><input type="checkbox" name="done" ${x.done?'checked':''}> Realizei esse sonho ✦</label>`:''}
+  <button class="btn primary full">Colar no quadro</button>${x.id?`<button type="button" class="qsdel" data-a="qsDel" data-id="${x.id}">Tirar do quadro</button>`:''}</form>`};
+F.sonho=v=>{const L=qsL(),title=(v.title||'').trim();if(!title){toast('Escreva o sonho');return}let x=L.find(z=>z.id===v.id);const isNew=!x;if(!x)x={id:uid(),created:today()};
+  x.title=title;x.why=(v.why||'').trim();x.cat=v.cat||'Eu';x.goal=v.goal||'';const wasDone=x.done;x.done=!!v.done;if(x.done&&!wasDone)x.doneAt=today();if(!x.done)x.doneAt=null;
+  const tmp=ui.qsTmp;if(tmp){qsPut(x.id,tmp.thumb);x.img=x.img||'local';if(ui.qsUrl)delete ui.qsUrl[x.id]}
+  if(isNew)L.push(x);ui.qsTmp=null;closeSheet();save(1);if(tmp)qsUpload(x,tmp.full);toast(x.done&&!wasDone?'Sonho realizado! Que orgulho ✦':isNew?'Colado no quadro ✦':'Sonho atualizado')};
+function qsPlay(){const L=qsL().filter(d=>qsSrc(d)||d.title);if(!L.length)return;let i=0,tm=null;const o=document.createElement('div');o.className='qsplay';document.body.appendChild(o);
+  const draw=()=>{const d=L[i],src=qsSrc(d);o.innerHTML=`<div class="qspph">${src?`<img src="${src}" alt="">`:''}</div><div class="qsptx"><small>${esc(d.cat||'sonho')} · ${i+1} de ${L.length}</small><h2>${esc(d.title)}</h2>${d.why?`<p>${esc(d.why)}</p>`:''}${d.done?'<em>realizado ✦</em>':''}</div><div class="qsdots">${L.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="qsx" aria-label="Fechar">${ic('x',20)}</button>`;o.querySelector('.qsx').onclick=e=>{e.stopPropagation();close()}};
+  const next=()=>{i=(i+1)%L.length;draw()},close=()=>{clearInterval(tm);o.remove()};o.onclick=next;draw();tm=setInterval(next,6000)}
+async function qsWall(){const L=qsL().filter(d=>qsSrc(d)).slice(0,8);if(!L.length){toast('Adicione fotos aos sonhos primeiro');return}toast('Montando seu papel de parede…');
+  try{await Promise.all([document.fonts.load('500 120px "Cormorant Garamond"'),document.fonts.load('italic 500 60px "Cormorant Garamond"'),document.fonts.load('400 30px Jost')])}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#F6EEE8';x.fillRect(0,0,W,H);const gr=x.createLinearGradient(0,0,0,700);gr.addColorStop(0,'#EFD9D5');gr.addColorStop(1,'#F6EEE8');x.fillStyle=gr;x.fillRect(0,0,W,700);
+  x.fillStyle='#4A3A33';x.textAlign='center';x.font='500 150px "Cormorant Garamond", Georgia, serif';x.fillText(String(new Date().getFullYear()<2027?2027:new Date().getFullYear()),W/2,300);x.fillStyle='#8B6A5B';x.font='italic 500 64px "Cormorant Garamond", Georgia, serif';x.fillText('meu quadro dos sonhos',W/2,380);
+  const imgs=await Promise.all(L.map(d=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=qsSrc(d)})));
+  const cols=2,gap=36,mx=90,cw=(W-mx*2-gap)/cols,rows=Math.ceil(L.length/cols),ch=Math.min(560,(H-520-160-gap*(rows-1))/rows-56);
+  L.forEach((d,k)=>{const im=imgs[k],cx=mx+(k%cols)*(cw+gap),cy=470+Math.floor(k/cols)*(ch+56+gap);x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate(((k%2?1:-1)*(1+k%3))*Math.PI/180);x.translate(-(cx+cw/2),-(cy+ch/2));
+    x.shadowColor='rgba(110,82,72,.18)';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#fff';x.fillRect(cx-14,cy-14,cw+28,ch+28+56);x.shadowColor='transparent';
+    if(im){const s=Math.max(cw/im.width,ch/im.height),sw=cw/s,sh=ch/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,cx,cy,cw,ch)}else{x.fillStyle='#EFE6DF';x.fillRect(cx,cy,cw,ch)}
+    x.fillStyle='#4A3A33';x.font='italic 500 34px "Cormorant Garamond", Georgia, serif';x.textAlign='center';let t=d.title;while(x.measureText(t).width>cw-10&&t.length>4)t=t.slice(0,-2);if(t!==d.title)t=t.trim()+'…';x.fillText(t,cx+cw/2,cy+ch+44);x.restore()});
+  x.fillStyle='#8B6A5B';x.font='400 28px Jost, sans-serif';x.textAlign='center';x.fillText('Sem segredo: o simples, feito todo dia.',W/2,H-110);
+  let blob;try{blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}catch(e){blob=null}
+  if(!blob){toast('Não consegui montar a imagem com essas fotos. Tente de novo em instantes.');return}
+  const file=new File([blob],'quadro-dos-sonhos.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Meu quadro dos sonhos'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='quadro-dos-sonhos.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Papel de parede baixado ✦')}
+Object.assign(A,{
+  qsCat:d=>{ui.qsCat=d.c||'';render()},
+  qsPic:()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const full=await qsResize(f,1400,.82),thumb=await qsResize(f,600,.72);ui.qsTmp={full,thumb};const p=document.getElementById('qsPrev'),ph=document.getElementById('qsPh');if(p){p.src=thumb;p.style.display=''}if(ph)ph.style.display='none'}catch(e){toast('Não consegui abrir essa foto')}};i.click()},
+  qsDel:d=>{const s=snap(),Y=y7();Y.board=qsL().filter(x=>x.id!==d.id);closeSheet();save(1);toast('Tirado do quadro',s);if(sb&&session)sb.storage.from('diario').remove([`${session.user.id}/sonhos/${d.id}.jpg`]).catch(()=>{})},
+  qsPlay:()=>qsPlay(),
+  qsWall:()=>{qsWall().catch(e=>{toast('Não consegui montar a imagem agora');try{goErr(e,'qsWall')}catch(_){}})}});
+{const _yh=y7Home;y7Home=function(){const r=_yh();try{const L=qsL();qsFetch();const ph=L.filter(d=>qsSrc(d)).slice(0,6);const card=`<section class="y7sec qshome"><div class="y7hd"><h2>Quadro dos sonhos</h2><button class="y7lnk" data-a="go" data-to="sonhos">${L.length?'ver o quadro':'montar'}</button></div>${ph.length?`<button class="qsstrip" data-a="go" data-to="sonhos">${ph.map((d,i)=>`<span style="--r:${[-3,2,-1.5,2.5,-2,1.5][i]}deg"><img src="${qsSrc(d)}" alt=""></span>`).join('')}</button>`:L.length?`<button class="qsstrip txt" data-a="go" data-to="sonhos">${L.slice(0,3).map(d=>`<span class="y7pt">${esc(d.title)}</span>`).join('')}</button>`:`<button class="qsstrip txt" data-a="sheet" data-s="sonho"><span class="y7pt">Cole aqui o que você quer viver em 2027 ✦</span></button>`}</section>`;
+  const k=r.b.indexOf('<section class="y7sec"><div class="y7hd"><h2>Metas');r.b=k>=0?r.b.slice(0,k)+card+r.b.slice(k):r.b.replace(/<\/div>$/,card+'</div>')}catch(e){}return r}}
 </script>
 </body>
 </html>
