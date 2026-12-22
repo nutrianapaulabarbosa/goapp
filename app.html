@@ -1668,6 +1668,35 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
 .y7pl .qsstrip::-webkit-scrollbar{display:none}
 .y7pl .qsstrip span{width:28%;max-width:130px}
 @media (min-width:1000px){.y7pl .qshome{grid-column:1/-1}.y7pl .qsstrip span{width:150px;max-width:150px}.y7pl .y7scrap{grid-row:3 / span 2}}
+/* ===== Roda da vida ===== */
+.rd{display:flex;flex-direction:column;gap:16px;padding-bottom:120px}
+.rd button{font:inherit;color:inherit;cursor:pointer}
+.rdtop{display:flex;flex-direction:column;gap:18px}
+.rdwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rdw{max-width:100%;width:100%;height:auto;overflow:visible}
+.rdleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:11px;color:#6E5A50}
+.rdleg span{display:inline-flex;align-items:center;gap:6px}.rdleg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.rdleg i.ds{border-top:1.5px dashed #6E5A50;border-radius:0;height:0;width:14px}
+.rdside{display:flex;flex-direction:column;gap:16px}
+.rdfoco{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EDE3DA}.rdfoco:last-child{border-bottom:0}
+.rddot{width:12px;height:12px;border-radius:4px;flex:none}
+.rdins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rdins div{background:#FBF7F3;border:1px solid #EFE4DA;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.rdins small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8B6A5B;font-weight:500}
+.rdins b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:19px;line-height:1.15;color:#4A3A33}
+.rdins span{font-size:11px;color:#6E5A50}
+.rdq{margin-bottom:16px}
+.rdqh{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8B6A5B;font-weight:500;margin-bottom:6px}.rdqh i{width:9px;height:9px;border-radius:3px}
+.rdsl{display:grid;grid-template-columns:minmax(0,1fr) 120px 22px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #EDE3DA}
+.rdsl span{display:flex;flex-direction:column;min-width:0}.rdsl b{font-weight:400;font-size:14px;color:#4A3A33}.rdsl small{font-size:11px;color:#9A877C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdsl input{width:100%;margin:0;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:#E8DCCB;outline:none}.rdsl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#8B6A5B;border:3px solid #FBF7F3;box-shadow:0 1px 4px rgba(74,58,51,.3)}.rdsl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#8B6A5B;border:3px solid #FBF7F3}.rdsl em{font-style:normal;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;text-align:right;color:#4A3A33}
+.rdfc{display:flex;flex-wrap:wrap;gap:6px}
+.rdfc label{cursor:pointer}.rdfc input{position:absolute;opacity:0;pointer-events:none}
+.rdfc span{display:inline-block;border:1px solid #E8DCCB;border-radius:16px;padding:5px 11px;font-size:12px;color:#6E5A50}
+.rdfc input:checked+span{background:#8B6A5B;border-color:#8B6A5B;color:#fff}
+.rdhome{display:flex;align-items:center;gap:12px;width:100%;background:#FBF7F3;border:1px solid #EFE4DA;border-radius:16px;padding:8px 14px 8px 8px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.rdhome svg{flex:none}.rdhome svg text{display:none}
+@media (min-width:1000px){.rdtop{flex-direction:row;align-items:flex-start;gap:40px}.rdwrap{flex:0 0 440px;position:sticky;top:20px}.rdw{width:440px}.rdside{flex:1;min-width:0;max-width:560px}.y7pl .rdhome{grid-column:1/-1}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5172,7 +5201,7 @@ I.hamb='<path d="M4 7h16M4 12h16M4 17h10"/>';
 function sbNavHTML(scr,cur){
   const dz=typeof DZ!=='undefined'&&DZ&&DZ.c;
   const G=[
-    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['sonhos','Quadro dos sonhos','spark',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
+    ['dia a dia',[['home','Início','home',1],['y27','Metas 2027','target',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['sonhos','Quadro dos sonhos','spark',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['roda','Roda da vida','sun',g27On()||state._uid===NUTRI_UID||(state.settings||{}).g27===false],['agenda','Agenda','cal',1],['semana','Planejar','planner',on('semana')],['tarefas','Tarefas','task',1],['habitos','Hábitos','sprout',on('habitos')],['rapido','Adição rápida','bolt',1]]],
     ['corpo e saúde',[['saude','Saúde','heart',on('saude')],['treinos','Treinos','dumb',on('treinos')],['alimentacao','Alimentação','apple',1]]],
     ['crescimento',[['estudos','Estudos','cap',on('estudos')],['leitura','Leitura','book',on('leitura')],['devocional','Devocional','devo',on('devocional')],['metas','Metas e selos','target',on('metas')],['desafio','Desafio','trophy',!!dz]]],
     ['organização',[['financas','Finanças','wallet',on('financas')],['listas','Listas','list',on('listas')]]],
@@ -5411,6 +5440,42 @@ Object.assign(A,{
   qsWall:()=>{qsWall().catch(e=>{toast('Não consegui montar a imagem agora');try{goErr(e,'qsWall')}catch(_){}})}});
 {const _yh=y7Home;y7Home=function(){const r=_yh();try{const L=qsL();qsFetch();const ph=L.filter(d=>qsSrc(d)).slice(0,12);const card=`<section class="y7sec qshome"><div class="y7hd"><h2>Quadro dos sonhos</h2><button class="y7lnk" data-a="go" data-to="sonhos">${L.length?'ver o quadro':'montar'}</button></div>${ph.length?`<button class="qsstrip" data-a="go" data-to="sonhos">${ph.map((d,i)=>`<span style="--r:${[-3,2,-1.5,2.5,-2,1.5][i%6]}deg"><img src="${qsSrc(d)}" alt=""></span>`).join('')}</button>`:L.length?`<button class="qsstrip txt" data-a="go" data-to="sonhos">${L.slice(0,3).map(d=>`<span class="y7pt">${esc(d.title)}</span>`).join('')}</button>`:`<button class="qsstrip txt" data-a="sheet" data-s="sonho"><span class="y7pt">Cole aqui o que você quer viver em 2027 ✦</span></button>`}</section>`;
   const mk='<div class="y7 y7pl">';r.b=r.b.indexOf(mk)===0?mk+card+r.b.slice(mk.length):card+r.b}catch(e){}return r}}
+/* ================= Roda da vida ================= */
+const RD_Q=[['Pessoal','#8B6A5B'],['Profissional','#9FAE93'],['Relacionamentos','#D2AFA6'],['Qualidade de vida','#C4A98F']];
+const RD_A=[['saude','Saúde',0,'disposição, sono, corpo'],['intel','Intelecto',0,'estudos, leitura, aprender'],['emoc','Emocional',0,'paz, ansiedade, autoestima'],['prop','Propósito',1,'realização no que faço'],['fin','Finanças',1,'dinheiro, reserva, dívidas'],['contr','Contribuição',1,'impacto na vida dos outros'],['fam','Família',2,'presença e convivência'],['amor','Amor',2,'relacionamento a dois'],['soc','Social',2,'amizades, rede'],['lazer','Lazer',3,'hobbies, descanso, diversão'],['plen','Plenitude',3,'felicidade, gratidão'],['fe','Espiritualidade',3,'tempo com Deus']];
+function rdS(){const Y=y7();Y.roda=Y.roda||{ev:[]};Y.roda.ev=Y.roda.ev||[];return Y.roda}
+const rdAvg=e=>{const v=RD_A.map(a=>+((e.v||{})[a[0]])||0);return v.reduce((s,x)=>s+x,0)/v.length};
+const rdMes=m=>{const d=parseISO(m+'-01');return MES[d.getMonth()]+' de '+d.getFullYear()};
+function rdWheel(e,prev,size){const R=140,P=Math.PI/180,pt=(r,a)=>[(r*Math.cos(a*P)).toFixed(1),(r*Math.sin(a*P)).toFixed(1)];
+  const sec=(r,a0,a1)=>{const[x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return `M0,0L${x0},${y0}A${r},${r} 0 0 1 ${x1},${y1}Z`},arc=(r,a0,a1)=>{const[x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return `M${x0},${y0}A${r},${r} 0 0 1 ${x1},${y1}`};
+  let g='';[2,4,6,8,10].forEach(k=>g+=`<circle r="${R*k/10}" fill="none" stroke="#E8DCCB" stroke-width="${k===10?1.2:.7}"/>`);
+  RD_A.forEach((a,i)=>{const a0=-90+i*30+1.2,a1=a0+30-2.4,col=RD_Q[a[2]][1],v=e?(+e.v[a[0]]||0):0,fo=e&&(e.foco||[]).includes(a[0]);
+    g+=`<path d="${sec(R,a0,a1)}" fill="${col}" fill-opacity=".1"/>`;if(v>0)g+=`<path d="${sec(R*v/10,a0,a1)}" fill="${col}" fill-opacity="${fo?1:.82}"/>`;
+    const pv=prev?(+prev.v[a[0]]||0):0;if(pv>0)g+=`<path d="${arc(R*pv/10,a0,a1)}" fill="none" stroke="#4A3A33" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".55"/>`;
+    const am=a0+13.8,[lx,ly]=pt(R+12,am),anc=Math.abs(+lx)<12?'middle':+lx>0?'start':'end';g+=`<text x="${lx}" y="${(+ly+3.5).toFixed(1)}" text-anchor="${anc}" font-size="13" font-family="Jost,sans-serif" fill="${fo?'#4A3A33':'#6E5A50'}" font-weight="${fo?500:400}">${a[1]}</text>`;
+    if(v>=2){const[nx,ny]=pt(R*v/10-11,am);g+=`<text x="${nx}" y="${(+ny+4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="Jost,sans-serif" fill="#fff" font-weight="500">${v}</text>`}});
+  const av=e?rdAvg(e):0;g+=`<circle r="27" fill="#FBF7F3" stroke="#E8DCCB"/><text y="6" text-anchor="middle" font-size="22" font-family="Cormorant Garamond,Georgia,serif" font-weight="500" fill="#4A3A33">${e?y7n(av):'–'}</text>`;
+  return `<svg class="rdw" width="${size}" height="${size}" viewBox="-200 -200 400 400" role="img" aria-label="Roda da vida">${g}</svg>`}
+S.roda=()=>{const R=rdS(),ev=[...R.ev].sort((a,b)=>a.m<b.m?-1:1),sel=ui.rdM&&ev.find(e=>e.m===ui.rdM)||ev[ev.length-1],ix=sel?ev.indexOf(sel):-1,prev=ix>0?ev[ix-1]:null,cur=ym(today());
+  const h=`<div class="top"><div class="grow" style="min-width:0"><div class="eyebrow">equilíbrio</div><h1 class="hi">Roda da <span class="script">vida</span></h1></div>${hIcons()}</div>`;
+  if(!sel)return {h,b:`<div class="rd"><div class="rdwrap">${rdWheel(null,null,320)}</div><div class="qsempty"><span class="y7pt">Como está cada área da sua vida hoje?</span><small>Dê uma nota de 0 a 10 pra 12 áreas. Leva 2 minutos. Todo mês você refaz e vê o que cresceu, e escolhe 1 ou 2 áreas pra cuidar com carinho.</small><button class="y7btn" data-a="sheet" data-s="roda">${ic('plus',14)} Fazer minha primeira roda</button></div></div>`};
+  const sc=RD_A.map(a=>({a,v:+sel.v[a[0]]||0,d:prev?(+sel.v[a[0]]||0)-(+prev.v[a[0]]||0):0})),top=[...sc].sort((x,y)=>y.v-x.v).slice(0,2),low=[...sc].sort((x,y)=>x.v-y.v).slice(0,2),up=[...sc].filter(x=>x.d>0).sort((x,y)=>y.d-x.d)[0];
+  const foco=(sel.foco||[]).map(k=>RD_A.find(a=>a[0]===k)).filter(Boolean);
+  const focoH=`<section class="y7sec"><div class="y7hd"><h2>Foco do mês</h2><button class="y7lnk" data-a="sheet" data-s="roda" data-m="${sel.m}">mudar</button></div>${foco.length?foco.map(a=>{const v=+sel.v[a[0]]||0,G=y7().goals.filter(g=>g.area===a[0]);return `<div class="rdfoco"><span class="rddot" style="background:${RD_Q[a[2]][1]}"></span><span class="y7t"><span>${a[1]} · ${v} de 10</span><small>${G.length?G.map(g=>esc(g.title)).join(' · '):'Que tal uma meta pequena pra essa área?'}</small></span>${G.length?`<button class="y7lnk" data-a="y27open" data-id="${G[0].id}">ver meta</button>`:`<button class="qsbtn" data-a="sheet" data-s="y27goal" data-area="${a[0]}" data-t="${esc(a[1])}">${ic('plus',13)} meta</button>`}</div>`}).join(''):`<div class="y7empty">Escolha 1 ou 2 áreas pra cuidar neste mês.</div>`}</section>`;
+  const ins=`<section class="y7sec"><div class="y7hd"><h2>O que a roda mostra</h2></div><div class="rdins"><div><small>mais forte</small><b>${top.map(x=>x.a[1]).join(' e ')}</b></div><div><small>pede atenção</small><b>${low.map(x=>x.a[1]).join(' e ')}</b></div>${prev?`<div><small>vs. ${MES[parseISO(prev.m+'-01').getMonth()]}</small><b>${up?`${up.a[1]} subiu ${up.d}`:'Tudo estável'}</b><span>média ${y7n(rdAvg(prev))} → ${y7n(rdAvg(sel))}</span></div>`:''}</div>${sel.nota?`<div class="y7note" style="margin-top:12px">${esc(sel.nota)}</div>`:''}</section>`;
+  const hist=ev.length>1?`<section class="y7sec"><div class="y7hd"><h2>Meses</h2></div><div class="qschips">${ev.map(e=>`<button class="${e===sel?'on':''}" data-a="rdM" data-m="${e.m}">${MES[parseISO(e.m+'-01').getMonth()].slice(0,3)} · ${y7n(rdAvg(e))}</button>`).join('')}</div></section>`:'';
+  const legend=`<div class="rdleg">${RD_Q.map(q=>`<span><i style="background:${q[1]}"></i>${q[0]}</span>`).join('')}${prev?'<span><i class="ds"></i>mês anterior</span>':''}</div>`;
+  const acts=`<div class="qsacts">${sel.m===cur?`<button class="qsbtn" data-a="sheet" data-s="roda" data-m="${cur}">${ic('edit',13)} Ajustar ${MES[parseISO(cur+'-01').getMonth()]}</button>`:`<button class="qsbtn p" data-a="sheet" data-s="roda" data-m="${cur}">${ic('plus',13)} Avaliar ${MES[parseISO(cur+'-01').getMonth()]}</button>`}</div>`;
+  return {h,b:`<div class="rd"><div class="rdtop"><div class="rdwrap"><div class="y7cap" style="text-align:center">${rdMes(sel.m)}</div>${rdWheel(sel,prev,330)}${legend}</div><div class="rdside">${acts}${focoH}${ins}${hist}</div></div></div>`}};
+SH.roda=d=>{const R=rdS(),m=d.m||ym(today()),e=R.ev.find(x=>x.m===m),last=[...R.ev].sort((a,b)=>a.m<b.m?-1:1).filter(x=>x.m<m).pop(),base=e||last||{v:{}},fo=(e&&e.foco)||[];
+  return `<h3>roda de ${rdMes(m)}</h3><div class="small muted" style="margin:-6px 0 14px">De 0 a 10, como está cada área hoje? Sem julgamento, só uma foto do momento.</div><form data-f="roda">${hid('m',m)}${RD_Q.map((q,qi)=>`<div class="rdq"><div class="rdqh"><i style="background:${q[1]}"></i>${q[0]}</div>${RD_A.filter(a=>a[2]===qi).map(a=>{const v=base.v[a[0]]!=null?base.v[a[0]]:5;return `<label class="rdsl"><span><b>${a[1]}</b><small>${a[3]}</small></span><input type="range" min="0" max="10" step="1" name="v_${a[0]}" value="${v}" style="accent-color:${q[1]}" oninput="this.nextElementSibling.textContent=this.value"><em>${v}</em></label>`}).join('')}</div>`).join('')}
+  <div class="rdq"><div class="rdqh">Foco do mês · escolha até 2</div><div class="rdfc">${RD_A.map(a=>`<label><input type="checkbox" name="f_${a[0]}" ${fo.includes(a[0])?'checked':''} onchange="const c=this.form.querySelectorAll('.rdfc input:checked');if(c.length>2)this.checked=false"><span>${a[1]}</span></label>`).join('')}</div></div>
+  ${fld('Uma nota pra você mesma',`<textarea name="nota" rows="2" maxlength="240" placeholder="O que essa roda te diz?">${esc((e&&e.nota)||'')}</textarea>`)}<button class="btn primary full">Salvar minha roda</button></form>`};
+F.roda=v=>{const R=rdS(),m=v.m||ym(today());let e=R.ev.find(x=>x.m===m);if(!e){e={m};R.ev.push(e)}e.d=today();e.v={};RD_A.forEach(a=>e.v[a[0]]=Math.max(0,Math.min(10,+v['v_'+a[0]]||0)));e.foco=RD_A.filter(a=>v['f_'+a[0]]).map(a=>a[0]).slice(0,2);e.nota=(v.nota||'').trim();ui.rdM=m;closeSheet();save(1);toast('Roda salva ✦')};
+A.rdM=d=>{ui.rdM=d.m;render()};
+{const _sg=SH.y27goal;SH.y27goal=d=>{let s=_sg(d);if(!d.id&&d.t)s=s.replace('name="title" required maxlength="60" value=""',`name="title" required maxlength="60" value="${esc(d.t)}: "`);if(d.area)s=s.replace('<form data-f="y27goal">',`<form data-f="y27goal"><input type="hidden" name="area" value="${esc(d.area)}">`);return s}}
+{const _fg=F.y27goal;F.y27goal=v=>{const n=y7().goals.length;_fg(v);if(v.area){const g=y7().goals.find(x=>x.id===ui.y27id);if(g&&!g.area){g.area=v.area;save(1)}}}}
+{const _yh2=y7Home;y7Home=function(){const r=_yh2();try{const t=today(),m=ym(t),R=rdS();if(!R.ev.some(e=>e.m===m)&&parseISO(t).getDate()<=10){const card=`<button class="rdhome" data-a="go" data-to="roda">${rdWheel([...R.ev].sort((a,b)=>a.m<b.m?-1:1).pop()||null,null,58)}<span class="y7t"><span>Sua roda da vida de ${MES[parseISO(t).getMonth()]}</span><small>${R.ev.length?'2 minutos pra ver o que mudou':'2 minutos pra uma foto do seu momento'}</small></span>${ic('chevR',16)}</button>`;const k=r.b.indexOf('<section class="y7sec y7foco">');if(k>=0)r.b=r.b.slice(0,k)+card+r.b.slice(k)}}catch(e){}return r}}
 </script>
 </body>
 </html>
