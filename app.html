@@ -1768,6 +1768,17 @@ body.sbtg:not(.sbhidden) nav.bar.sbnav{padding-bottom:calc(12px + env(safe-area-
   .y7v2 .y7sec{grid-column:auto}
   .y7v2 .qsvi{width:104px}
 }
+
+.y7habs .y7hb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EDE3DA}
+.y7habs .y7hb:last-child{border-bottom:0}
+.y7hk{width:20px;height:20px;border-radius:6px;border:1.5px solid #B9A396;background:#fff;display:grid;place-items:center;flex:none;color:#fff!important;padding:0;cursor:pointer}
+.y7hk.on{background:#9FAE93;border-color:#9FAE93}
+.y7hi2{width:30px;height:30px;border-radius:50%;background:#EFE6DF;color:#8B6A5B;display:grid;place-items:center;flex:none}
+.y7hb.dn .y7hi2{background:#E5E9DE;color:#5E6B55}
+.y7hb.dn .y7t>span{text-decoration:line-through;color:#A8968C;font-weight:300}
+.y7sk{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#B07A55;white-space:nowrap;flex:none}
+.y7sk.z{color:#B9A396}
+@media (min-width:1000px){.y7v2 .y7habs{grid-column:2!important}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5378,13 +5389,14 @@ function y7Home(){
   const C=2*Math.PI*16,rg=(p,col,big,lab,act)=>`<button class="y7mr" ${act}><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#EADFD6" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(Math.max(.02,Math.min(1,p))*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 20 20)"/></svg><span><b>${big}</b><small>${lab}</small></span></button>`;
   const w=state.water[t]||0,wg=state.settings.waterGoal||2000,gw=gym().logs.filter(l=>l.end&&l.date>=ws&&l.date<=addDays(ws,6)).length,tg=G.find(g=>g.src==='treinos'),tq=tg?Math.max(1,y7calc(tg,t,'semana').q):3;
   const hs=on('habitos')?doHabits().filter(x=>sched(x,t)&&!isWater(x)):[],hd=hs.filter(x=>hDone(x,t)).length;
-  const bem=`<section class="y7bem2"><div class="y7rings2">${rg(w/wg,'#8B6A5B',y7n(w/1000)+' L','água',`data-a="water" data-n="${state.settings.cup||250}"`)}${rg(gw/Math.max(tq,gw||1),'#9FAE93',`${gw}/${Math.max(tq,gw)}`,'treinos',`data-a="go" data-to="treinos"`)}${rg(hs.length?hd/hs.length:0,'#D2AFA6',`${hd}/${hs.length}`,'hábitos',`data-a="go" data-to="habitos"`)}</div>${hs.length?`<div class="y7chips">${hs.map(x=>{const dn=hDone(x,t),q=isQty(x);return `<button class="y7chip ${dn?'on':''}" ${q?`data-a="sheet" data-s="hQty" data-id="${x.id}"`:`data-a="habitDay" data-id="${x.id}" data-d="${t}"`}>${dn?ic('check',12,2.6):''}${esc(x.name)}</button>`}).join('')}</div>`:''}</section>`;
+  const bem=`<section class="y7bem2"><div class="y7rings2">${rg(w/wg,'#8B6A5B',y7n(w/1000)+' L','água',`data-a="water" data-n="${state.settings.cup||250}"`)}${rg(gw/Math.max(tq,gw||1),'#9FAE93',`${gw}/${Math.max(tq,gw)}`,'treinos',`data-a="go" data-to="treinos"`)}${rg(hs.length?hd/hs.length:0,'#D2AFA6',`${hd}/${hs.length}`,'hábitos',`data-a="go" data-to="habitos"`)}</div></section>`;
+  const habs=hs.length?`<section class="y7sec y7habs"><div class="y7hd"><span class="y7lab">Hábitos · ${hd} de ${hs.length}</span><button class="y7lnk" data-a="go" data-to="habitos">ver todos</button></div>${hs.map(x=>{const dn=hDone(x,t),q=isQty(x),sk=hStreak(x),act=q?`data-a="sheet" data-s="hQty" data-id="${x.id}"`:`data-a="habitDay" data-id="${x.id}" data-d="${t}"`;return `<div class="y7hb ${dn?'dn':''}"><button class="y7hk ${dn?'on':''}" ${act} aria-label="Marcar ${esc(x.name)}">${dn?ic('check',12,2.8):''}</button><span class="y7hi2">${ic(habitIcon(x),15)}</span><button class="y7t" ${act}><span>${esc(x.name)}</span><small>${q?`${fmtQ(hAmt(x,t))} de ${fmtQ(x.qty,x.unit)}`:x.when?esc(x.when):''}</small></button><span class="y7sk ${sk?'':'z'}">${ic('flame',12)}${sk?`${sk} dia${sk===1?'':'s'}`:'comece hoje'}</span></div>`}).join('')}</section>`:'';
   const evU=eventsOn(t).filter(e=>!e.time);
   const tar=tkRest.length||evU.length?`<section class="y7sec"><div class="y7hd"><span class="y7lab">Também hoje</span><button class="y7lnk" data-a="go" data-to="tarefas">ver tudo</button></div>${evU.map(e=>`<div class="y7row"><span class="y7dot"></span><span class="y7t"><span>${esc(e.title)}</span><small>o dia todo</small></span></div>`).join('')}${tkRest.slice(0,6).map(tkRow).join('')}</section>`:'';
   const metas=G.length?`<section class="y7sec"><div class="y7hd"><span class="y7lab">Metas ${ano}</span><button class="y7lnk" data-a="go" data-to="y27">ver todas</button></div>${G.map(g=>{const c=y7calc(g,t),col=Y7C[(g.c||0)%Y7C.length];return `<button class="y7g" data-a="y27open" data-id="${g.id}"><span class="y7gl"><span>${esc(g.title)}</span><small>${y7n(c.total)} de ${y7n(c.tg)}</small></span><span class="y7bar"><i style="width:${Math.max(2,Math.round(c.pct*100))}%;background:${col}"></i></span></button>`}).join('')}</section>`:'';
   const insp=state.settings.inspo||'versiculo',vR=vSug(t),vT=insp==='versiculo'?(VTXT[vR]||''):'';
   const ver=vT?`<button class="y7ver" data-a="go" data-to="devocional">“${esc(vT.trim())}”<small>${esc(vR)}</small></button>`:'';
-  return {h,b:`<div class="y7 y7pl y7v2">${week}${dz?`<div class="y7full">${dz}</div>`:''}${page}<!--qs-->${diario}${bem}<!--rd-->${tar}${metas}${ver}</div>`};
+  return {h,b:`<div class="y7 y7pl y7v2">${week}${dz?`<div class="y7full">${dz}</div>`:''}${page}<!--qs-->${diario}${bem}${habs}<!--rd-->${tar}${metas}${ver}</div>`};
 }
 S.y27=()=>{const t=today(),G=y7().goals,ano=new Date().getFullYear()<2027?2027:new Date().getFullYear();
   const h=`<div class="top"><div class="grow" style="min-width:0"><div class="eyebrow">meu ano</div><h1 class="hi">Metas <span class="script">${ano}</span></h1></div>${hIcons()}</div>`;
